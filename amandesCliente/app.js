@@ -26,27 +26,24 @@ function waUrl(text) {
 }
 
 const SKETCHES = {
-  torta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 19v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 15c2.5 1.5 4.5-1.5 7 0s4.5-1.5 7 0"/><line x1="12" y1="11" x2="12" y2="7"/><circle cx="12" cy="5.5" r="1"/></svg>`,
-  tarta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2 5H5l-2-5z"/><path d="M4 14c1.5-2.5 3.5-2.5 5 0 1.5-2.5 3.5-2.5 5 0 1.5-2.5 3.5-2.5 5 0"/></svg>`,
-  budin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M6 18l1-7a5 5 0 0 1 10 0l1 7"/><path d="M8.5 11.5c1.5 1.5 3-1 4.5.5s2.5-1 3.5 0"/></svg>`,
-  candy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="5"/><line x1="12" y1="15" x2="12" y2="21"/><path d="M9.5 9.5c1-1.2 4-1.2 5 0"/></svg>`,
-  bocadito: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="7" rx="2"/><path d="M6 11c1.5-3 10.5-3 12 0"/></svg>`,
-  alfajor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="7" ry="3"/><path d="M5 9v3c0 1.6 3.1 3 7 3s7-1.4 7-3V9"/><path d="M5 12v3c0 1.6 3.1 3 7 3s7-1.4 7-3v-3"/></svg>`,
-  cookie: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="9.5" r="0.8"/><circle cx="14.5" cy="10" r="0.8"/><circle cx="11" cy="14.5" r="0.8"/><circle cx="14.5" cy="14" r="0.8"/></svg>`,
-  muffin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h12l-1.5 7h-9L6 13z"/><path d="M5 13a7 7 0 0 1 14 0"/></svg>`,
-  shot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10l-1.3 14H8.3L7 5z"/><line x1="7.5" y1="10" x2="16.5" y2="10"/><line x1="8" y1="14.5" x2="16" y2="14.5"/></svg>`
+  torta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 19v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 15c2.5 1.5 4.5-1.5 7 0s4.5-1.5 7 0"/><line x1="12" y1="11" x2="12" y2="7"/><circle cx="12" cy="5.5" r="1"/></svg>`,
+  tarta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2 5H5l-2-5z"/><path d="M4 14c1.5-2.5 3.5-2.5 5 0 1.5-2.5 3.5-2.5 5 0 1.5-2.5 3.5-2.5 5 0"/></svg>`,
+  budin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M6 18l1-7a5 5 0 0 1 10 0l1 7"/><path d="M8.5 11.5c1.5 1.5 3-1 4.5.5s2.5-1 3.5 0"/></svg>`,
+  candy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="5"/><line x1="12" y1="15" x2="12" y2="21"/><path d="M9.5 9.5c1-1.2 4-1.2 5 0"/></svg>`,
+  bocadito: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="7" rx="2"/><path d="M6 11c1.5-3 10.5-3 12 0"/></svg>`,
+  alfajor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="7" ry="3"/><path d="M5 9v3c0 1.6 3.1 3 7 3s7-1.4 7-3V9"/><path d="M5 12v3c0 1.6 3.1 3 7 3s7-1.4 7-3v-3"/></svg>`,
+  cookie: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="9.5" r="0.8"/><circle cx="14.5" cy="10" r="0.8"/><circle cx="11" cy="14.5" r="0.8"/><circle cx="14.5" cy="14" r="0.8"/></svg>`,
+  muffin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h12l-1.5 7h-9L6 13z"/><path d="M5 13a7 7 0 0 1 14 0"/></svg>`,
+  shot: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5h10l-1.3 14H8.3L7 5z"/><line x1="7.5" y1="10" x2="16.5" y2="10"/><line x1="8" y1="14.5" x2="16" y2="14.5"/></svg>`
 };
 
 const SECTIONS = [
-  { id: "tortas", title: "Tortas", sub: "Medidas, rellenos, Hamburgués, Rogel y Cheesecake", icon: SKETCHES.torta, desc: "Elegí el cuadro según medida y rellenos, Budín Hamburgués, Rogel o Cheesecake. Podés pedir decorado básico liso o decoración desarrollada a cotizar." },
-  { id: "tartas", title: "Tartas", sub: "Variedades artesanales", icon: SKETCHES.tarta, desc: "Tartas artesanales elaboradas con base crocante, relleno, base y caja." },
-  { id: "budines", title: "Budines", sub: "Formato redondo o lingote", icon: SKETCHES.budin, desc: "Budines caseros disponibles en formato redondo o lingote." },
-  { id: "candybar", title: "Candy Bar", sub: "Sin decoración o con decoración a cotizar", icon: SKETCHES.candy, desc: "Elegí sin decoración (decorado básico liso) o decoración más desarrollada a cotizar por WhatsApp." },
-  { id: "bocaditos", title: "Bocaditos", sub: "Bandejas por 24 unidades · Hasta 3 gustos", icon: SKETCHES.bocadito, desc: "Bandejas por 24 unidades. Elegí hasta 3 gustos por bandeja." },
-  { id: "alfajorcitos", title: "Alfajorcitos", sub: "Maicena, Chocolate y Vainilla", icon: SKETCHES.alfajor, desc: "Alfajor de maicena x24, alfajor de chocolate x12 y vainilla clásico con cobertura de chocolate x12." },
-  { id: "cookies", title: "Cookies", sub: "Vainilla o chocolate · x12", icon: SKETCHES.cookie, desc: "Cookies x12 de vainilla o chocolate. Podés adjuntar una imagen de la decoración." },
-  { id: "muffins", title: "Muffins", sub: "Sin decoración o con decoración a cotizar", icon: SKETCHES.muffin, desc: "Cupcakes artesanales ($2.000 c/u). Elegí sin decoración (decorado básico liso) o decoración más desarrollada a cotizar." },
-  { id: "shots", title: "Shots", sub: "Hasta 3 gustos por pedido", icon: SKETCHES.shot, desc: "Vasitos individuales ($3.000 c/u). Elegí hasta 3 gustos por pedido." }
+  { id: "tortas", title: "Tortas", sub: "Medidas, rellenos, Hamburgués, Rogel y Cheesecake", icon: SKETCHES.torta, desc: "Elegí medida y rellenos, Budín Hamburgués, Rogel o Cheesecake. Podés pedir decorado básico liso o decoración a cotizar." },
+  { id: "tartas", title: "Tartas", sub: "Variedades artesanales", icon: SKETCHES.tarta, desc: "Tartas artesanales con base crocante, relleno, base y caja." },
+  { id: "budines", title: "Budines", sub: "Redondo o lingote", icon: SKETCHES.budin, desc: "Budines caseros disponibles en formato redondo o lingote." },
+  { id: "candybar", title: "Candy Bar", sub: "Trufas, paletas, popcakes y Oreos", icon: SKETCHES.candy, desc: "Elegí decorado básico liso o decoración más desarrollada a cotizar por WhatsApp." },
+  { id: "alfajores_bocaditos_shots", title: "Alfajores, Bocaditos y Shots", sub: "Alfajores, bandejas x24 y vasitos", icon: SKETCHES.alfajor, desc: "Alfajores de maicena, chocolate y vainilla, bandejas de 24 bocaditos y shots individuales (hasta 3 gustos)." },
+  { id: "cookies_muffins", title: "Cookies y Muffins", sub: "Cookies x12 y cupcakes", icon: SKETCHES.cookie, desc: "Cookies x12 de vainilla o chocolate (con opción de subir foto) y cupcakes por unidad." }
 ];
 
 const TORTA_FILLINGS = [
@@ -92,7 +89,7 @@ const SHOTS_TASTES_INFO = [
 ];
 
 const PRODUCTS = [
-  /* TORTAS */
+  /* 1. TORTAS */
   { id: "torta_16_2r", category: "tortas", icon: SKETCHES.torta, name: "Torta N° 16 · 2 rellenos", price: 63000, priceLabel: "$63.000", shortDesc: "Rinde 14/15 porciones · Bizcochuelo de vainilla o chocolate con 2 rellenos.", detail: "Bizcochuelo de vainilla o chocolate con 2 rellenos a elección, bandeja y caja.", type: "torta_deco_box", fillingsCount: 2, sizeCode: "16", adminProductId: "torta_vai_16" },
   { id: "torta_16_3r", category: "tortas", icon: SKETCHES.torta, name: "Torta N° 16 · 3 rellenos", price: 70000, priceLabel: "$70.000", shortDesc: "Rinde 14/15 porciones · Bizcochuelo de vainilla o chocolate con 3 rellenos.", detail: "Bizcochuelo de vainilla o chocolate con 3 rellenos a elección, bandeja y caja.", type: "torta_deco_box", fillingsCount: 3, sizeCode: "16", adminProductId: "torta_vai_16" },
   { id: "torta_20_2r", category: "tortas", icon: SKETCHES.torta, name: "Torta N° 20 · 2 rellenos", price: 78000, priceLabel: "$78.000", shortDesc: "Rinde 20/21 porciones · Bizcochuelo de vainilla o chocolate con 2 rellenos.", detail: "Bizcochuelo de vainilla o chocolate con 2 rellenos a elección, bandeja y caja.", type: "torta_deco_box", fillingsCount: 2, sizeCode: "20", adminProductId: "torta_vai_20" },
@@ -105,7 +102,7 @@ const PRODUCTS = [
   { id: "rogel", category: "tortas", icon: SKETCHES.tarta, name: "Rogel", price: 55000, priceLabel: "$55.000", shortDesc: "Capas crocantes de masa intercaladas con abundante dulce de leche y merengue italiano.", detail: "Capas crocantes de masa intercaladas con abundante dulce de leche y merengue italiano.", type: "torta_deco_simple", adminProductId: "rogel" },
   { id: "cheesecake_torta", category: "tortas", icon: SKETCHES.tarta, name: "Cheesecake", price: 58000, priceLabel: "$58.000", shortDesc: "Base crocante, crema suave de queso y salsa de frutos rojos.", detail: "Base crocante, crema suave de queso y salsa de frutos rojos.", type: "torta_deco_simple", adminProductId: "cheesecake" },
 
-  /* TARTAS */
+  /* 2. TARTAS */
   { id: "pastaflora", category: "tartas", icon: SKETCHES.tarta, name: "Pastaflora", price: 30000, priceLabel: "$30.000", shortDesc: "Base crocante rellena con membrillo o batata a elección.", detail: "Base crocante rellena con dulce de membrillo o batata.", type: "choice", choiceLabel: "Elegí el dulce", choices: ["Membrillo", "Batata"], adminProductId: "pastaflora" },
   { id: "cheesecake", category: "tartas", icon: SKETCHES.tarta, name: "Cheesecake", price: 58000, priceLabel: "$58.000", shortDesc: "Base crocante, crema suave de queso y salsa de frutos rojos.", detail: "Base crocante, crema suave de queso y salsa de frutos rojos.", type: "simple", adminProductId: "cheesecake" },
   { id: "brownie", category: "tartas", icon: SKETCHES.tarta, name: "Tarta Brownie", price: 35000, priceLabel: "$35.000", shortDesc: "Base húmeda de brownie de chocolate semiamargo, dulce de leche y merengue.", detail: "Base húmeda de chocolate semiamargo con dulce de leche, merengue y agregado opcional.", type: "choice", choiceLabel: "Agregado opcional", choices: ["Clásico", "Con Rocklets", "Con Nueces", "Con Almendras"], adminProductId: "brownie" },
@@ -123,7 +120,7 @@ const PRODUCTS = [
   { id: "tarta_cata", category: "tartas", icon: SKETCHES.tarta, name: "Tarta Cata", price: 35000, priceLabel: "$35.000", shortDesc: "Base crocante de chocolate, dulce de leche con sal marina, crema chocotorta y ganache.", detail: "Base crocante de chocolate con dulce de leche y pizca de sal marina, crema chocotorta y ganache.", type: "simple", adminProductId: "tarta_cata" },
   { id: "tarta_franui", category: "tartas", icon: SKETCHES.tarta, name: "Tarta Franui", price: 35000, priceLabel: "$35.000", shortDesc: "Base crocante, dulce de leche, ganache blanco, ganache negro y Franui.", detail: "Base crocante con dulce de leche, ganache blanco, ganache negro y Franui.", type: "simple", adminProductId: "tarta_franui" },
 
-  /* BUDINES */
+  /* 3. BUDINES */
   { id: "b_limon", category: "budines", icon: SKETCHES.budin, name: "Budín de Limón", price: 24000, priceLabel: "$24.000", shortDesc: "Budín húmedo perfumado con ralladura de limón y glaseado cítrico.", detail: "Budín artesanal esponjoso con ralladura de limón y glaseado.", type: "budin_shape", adminProductId: "b_limon" },
   { id: "b_vai_chips", category: "budines", icon: SKETCHES.budin, name: "Budín con Chips", price: 24000, priceLabel: "$24.000", shortDesc: "Budín de vainilla con chips de chocolate.", detail: "Budín clásico de vainilla con chips de chocolate.", type: "budin_shape", adminProductId: "b_vai_chips" },
   { id: "b_marmola", category: "budines", icon: SKETCHES.budin, name: "Budín Marmolado", price: 24000, priceLabel: "$24.000", shortDesc: "Combinación de masa de vainilla y cacao con baño de chocolate.", detail: "Budín marmolado de vainilla y cacao con baño de chocolate.", type: "budin_shape", adminProductId: "b_marmola" },
@@ -133,28 +130,22 @@ const PRODUCTS = [
   { id: "b_manzana", category: "budines", icon: SKETCHES.budin, name: "Budín de Manzana", price: 24000, priceLabel: "$24.000", shortDesc: "Budín húmedo con trozos de manzana.", detail: "Budín casero esponjoso con trozos de manzana.", type: "budin_shape", adminProductId: "b_manzana" },
   { id: "b_hamburg", category: "budines", icon: SKETCHES.budin, name: "Budín Hamburgués", price: 26000, priceLabel: "$26.000", shortDesc: "Budín húmedo con chocolate semiamargo, nueces y un toque de oporto.", detail: "Budín tradicional con chocolate semiamargo, nueces y un toque de oporto.", type: "budin_shape", adminProductId: "b_hamburg" },
 
-  /* CANDY BAR */
+  /* 4. CANDY BAR */
   { id: "cajita_trufas_15", category: "candybar", icon: SKETCHES.candy, name: "Cajita de Trufas x15", price: 9000, priceLabel: "$9.000", type: "deco_toggle", adminProductId: "cajita_trufas_15" },
   { id: "paleta_trufa", category: "candybar", icon: SKETCHES.candy, name: "Paleta Trufa", price: 2000, priceLabel: "$2.000 c/u", type: "deco_toggle", adminProductId: "paleta_trufa" },
   { id: "popcake", category: "candybar", icon: SKETCHES.candy, name: "Popcake", price: 1500, priceLabel: "$1.500 c/u", type: "deco_toggle", adminProductId: "popcake" },
   { id: "oreos_banadas", category: "candybar", icon: SKETCHES.candy, name: "Oreos Bañadas", price: 2000, priceLabel: "$2.000 c/u", type: "deco_toggle", adminProductId: "oreos_banadas" },
 
-  /* BOCADITOS */
-  { id: "bocaditos_24", category: "bocaditos", icon: SKETCHES.bocadito, name: "Bocaditos x24", price: 30000, priceLabel: "$30.000", shortDesc: "Bandeja de 24 bocaditos · Elegí hasta 3 gustos.", detail: "Bandeja de 24 bocaditos artesanales. Elegí hasta 3 gustos por bandeja.", type: "bocaditos_multi", adminProductId: "bocaditos_24" },
+  /* 5. ALFAJORES, BOCADITOS Y SHOTS */
+  { id: "alfa_maicena", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor de Maicena x24", price: 17000, priceLabel: "$17.000", shortDesc: "24 alfajorcitos tiernos de maicena con dulce de leche y coco.", detail: "Tapitas suaves de maicena rellenas con dulce de leche y coco.", type: "simple", adminProductId: "alfa_maicena" },
+  { id: "alfa_chocolate", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor de Chocolate x12", price: 15000, priceLabel: "$15.000", shortDesc: "12 alfajorcitos de chocolate rellenos con dulce de leche y bañados en chocolate.", detail: "Tapitas de chocolate rellenas con dulce de leche y cubiertas con baño de chocolate.", type: "simple", adminProductId: "alfa_chocolate" },
+  { id: "alfa_vainilla_choco", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor Vainilla Clásico con cobertura de chocolate x12", price: 15000, priceLabel: "$15.000", shortDesc: "12 alfajorcitos de vainilla clásica rellenos con dulce de leche y cobertura de chocolate.", detail: "Tapitas clásicas de vainilla rellenas con dulce de leche y cobertura de chocolate.", type: "simple", adminProductId: "alfa_chocolate" },
+  { id: "bocaditos_24", category: "alfajores_bocaditos_shots", icon: SKETCHES.bocadito, name: "Bocaditos x24", price: 30000, priceLabel: "$30.000", shortDesc: "Bandeja de 24 bocaditos · Elegí hasta 3 gustos.", detail: "Bandeja de 24 bocaditos artesanales. Elegí hasta 3 gustos por bandeja.", type: "bocaditos_multi", adminProductId: "bocaditos_24" },
+  { id: "shot_unidad", category: "alfajores_bocaditos_shots", icon: SKETCHES.shot, name: "Shots", price: 3000, priceLabel: "$3.000 c/u", shortDesc: "Vasitos individuales · Elegí hasta 3 gustos por pedido.", detail: "Vasitos individuales con los sabores de la casa. Elegí hasta 3 gustos por pedido.", type: "shots", adminProductId: "shot_unidad" },
 
-  /* ALFAJORCITOS */
-  { id: "alfa_maicena", category: "alfajorcitos", icon: SKETCHES.alfajor, name: "Alfajor de Maicena x24", price: 17000, priceLabel: "$17.000", shortDesc: "24 alfajorcitos tiernos de maicena con dulce de leche y coco.", detail: "Tapitas suaves de maicena rellenas con dulce de leche y coco.", type: "simple", adminProductId: "alfa_maicena" },
-  { id: "alfa_chocolate", category: "alfajorcitos", icon: SKETCHES.alfajor, name: "Alfajor de Chocolate x12", price: 15000, priceLabel: "$15.000", shortDesc: "12 alfajorcitos de chocolate rellenos con dulce de leche y bañados en chocolate.", detail: "Tapitas de chocolate rellenas con dulce de leche y cubiertas con baño de chocolate.", type: "simple", adminProductId: "alfa_chocolate" },
-  { id: "alfa_vainilla_choco", category: "alfajorcitos", icon: SKETCHES.alfajor, name: "Alfajor Vainilla Clásico con cobertura de chocolate x12", price: 15000, priceLabel: "$15.000", shortDesc: "12 alfajorcitos de vainilla clásica rellenos con dulce de leche y cobertura de chocolate.", detail: "Tapitas clásicas de vainilla rellenas con dulce de leche y cobertura de chocolate.", type: "simple", adminProductId: "alfa_chocolate" },
-
-  /* COOKIES */
-  { id: "galle_deco", category: "cookies", icon: SKETCHES.cookie, name: "Cookies x12", price: 30000, priceLabel: "$30.000", shortDesc: "12 cookies de vainilla o chocolate · Subí una imagen con la decoración que querés.", detail: "12 cookies artesanales de vainilla o chocolate decoradas con pasta ballina.", type: "cookies_upload", adminProductId: "galle_deco" },
-
-  /* MUFFINS */
-  { id: "cupcakes_20", category: "muffins", icon: SKETCHES.muffin, name: "Cupcakes", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Elegí sin decoración (decorado básico liso) o decoración desarrollada a cotizar.", detail: "Cupcakes artesanales esponjosos por unidad.", type: "deco_toggle", adminProductId: "cupcakes_20" },
-
-  /* SHOTS */
-  { id: "shot_unidad", category: "shots", icon: SKETCHES.shot, name: "Shots", price: 3000, priceLabel: "$3.000 c/u", shortDesc: "Vasitos individuales · Elegí hasta 3 gustos por pedido.", detail: "Vasitos individuales con los sabores de la casa. Elegí hasta 3 gustos por pedido.", type: "shots", adminProductId: "shot_unidad" }
+  /* 6. COOKIES Y MUFFINS */
+  { id: "galle_deco", category: "cookies_muffins", icon: SKETCHES.cookie, name: "Cookies x12", price: 30000, priceLabel: "$30.000", shortDesc: "12 cookies de vainilla o chocolate · Subí una imagen con la decoración que querés.", detail: "12 cookies artesanales de vainilla o chocolate decoradas con pasta ballina.", type: "cookies_upload", adminProductId: "galle_deco" },
+  { id: "cupcakes_20", category: "cookies_muffins", icon: SKETCHES.muffin, name: "Cupcakes", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Elegí sin decoración (decorado básico liso) o decoración desarrollada a cotizar.", detail: "Cupcakes artesanales esponjosos por unidad.", type: "deco_toggle", adminProductId: "cupcakes_20" }
 ];
 
 let currentCat = "tortas";
@@ -249,7 +240,7 @@ function renderCatalog() {
       </div>
       <div class="prod-block-foot">
         <span>Elegir opciones y cantidad</span>
-        <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12" />
           <polyline points="13 6 19 12 13 18" />
         </svg>
@@ -598,23 +589,59 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", async () =
   renderOrderReview();
 });
 
+function buildCartItemRow(item) {
+  const row = document.createElement("div");
+  row.className = "review-item";
+  const priceDisplay = item.needsQuote ? "A cotizar" : formatARS(item.totalPrice);
+  row.innerHTML = `
+    <div>
+      <strong>${item.qty}x ${item.title}</strong>
+      <p>${item.details || "Selección clásica"}</p>
+    </div>
+    <div class="review-item-actions">
+      <span>${priceDisplay}</span>
+      <button type="button" class="btn-remove">Quitar</button>
+    </div>
+  `;
+  row.querySelector(".btn-remove").addEventListener("click", () => {
+    cart = cart.filter(x => x.rowId !== item.rowId);
+    renderOrderReview();
+  });
+  return row;
+}
+
 function renderOrderReview() {
   const totalUnits = cart.reduce((a, b) => a + b.qty, 0);
   const listSum = cart.reduce((a, b) => a + b.totalPrice, 0);
   const hasQuote = hasDevelopedDecorationItem();
 
-  document.getElementById("top-cart-count").textContent = String(totalUnits);
+  const totalLabelText = hasQuote
+    ? (listSum > 0 ? `${formatARS(listSum)} + a cotizar` : "A cotizar")
+    : formatARS(listSum);
+
+  const topCountEl = document.getElementById("top-cart-count");
+  const topTotalEl = document.getElementById("top-cart-total");
+  if (topCountEl) topCountEl.textContent = String(totalUnits);
+  if (topTotalEl) topTotalEl.textContent = totalLabelText;
 
   const emptyEl = document.getElementById("live-order-empty");
   const listEl = document.getElementById("live-order-list");
   const footEl = document.getElementById("live-order-footer");
   const stickyBar = document.getElementById("sticky-bar");
 
+  const drawerEmptyEl = document.getElementById("drawer-order-empty");
+  const drawerListEl = document.getElementById("drawer-order-list");
+  const drawerFootEl = document.getElementById("drawer-order-footer");
+
   if (cart.length === 0) {
     emptyEl?.classList.remove("hidden");
     listEl?.classList.add("hidden");
     footEl?.classList.add("hidden");
     stickyBar?.classList.add("hidden");
+
+    drawerEmptyEl?.classList.remove("hidden");
+    drawerListEl?.classList.add("hidden");
+    drawerFootEl?.classList.add("hidden");
     return;
   }
 
@@ -623,43 +650,46 @@ function renderOrderReview() {
   footEl?.classList.remove("hidden");
   stickyBar?.classList.remove("hidden");
 
-  const totalLabelText = hasQuote
-    ? (listSum > 0 ? `${formatARS(listSum)} + a cotizar` : "A cotizar")
-    : formatARS(listSum);
+  drawerEmptyEl?.classList.add("hidden");
+  drawerListEl?.classList.remove("hidden");
+  drawerFootEl?.classList.remove("hidden");
 
   document.getElementById("sticky-count").textContent = `${totalUnits} ${totalUnits === 1 ? "unidad" : "unidades"}`;
   document.getElementById("sticky-total").textContent = totalLabelText;
-  document.getElementById("review-subtotal-label").textContent = hasQuote
+
+  const subLabel = hasQuote
     ? "Incluye decoración desarrollada a cotizar por WhatsApp"
     : "Subtotal (10% de descuento en efectivo al finalizar)";
+
+  document.getElementById("review-subtotal-label").textContent = subLabel;
   document.getElementById("live-order-total").textContent = totalLabelText;
 
+  const drawerSubLabel = document.getElementById("drawer-subtotal-label");
+  const drawerTotalEl = document.getElementById("drawer-order-total");
+  if (drawerSubLabel) drawerSubLabel.textContent = subLabel;
+  if (drawerTotalEl) drawerTotalEl.textContent = totalLabelText;
+
   listEl.innerHTML = "";
+  if (drawerListEl) drawerListEl.innerHTML = "";
+
   cart.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "review-item";
-    const priceDisplay = item.needsQuote ? "A cotizar" : formatARS(item.totalPrice);
-    row.innerHTML = `
-      <div>
-        <strong>${item.qty}x ${item.title}</strong>
-        <p>${item.details || "Selección clásica"}</p>
-      </div>
-      <div class="review-item-actions">
-        <span>${priceDisplay}</span>
-        <button type="button" class="btn-remove">Quitar</button>
-      </div>
-    `;
-    row.querySelector(".btn-remove").addEventListener("click", () => {
-      cart = cart.filter(x => x.rowId !== item.rowId);
-      renderOrderReview();
-    });
-    listEl.appendChild(row);
+    listEl.appendChild(buildCartItemRow(item));
+    if (drawerListEl) drawerListEl.appendChild(buildCartItemRow(item));
   });
 }
 
-document.getElementById("open-cart-top-btn")?.addEventListener("click", () => {
-  document.getElementById("live-order-review")?.scrollIntoView({ behavior: "smooth" });
-});
+function openMyOrderDrawer() {
+  renderOrderReview();
+  document.getElementById("my-order-drawer")?.classList.remove("hidden");
+}
+
+function closeMyOrderDrawer() {
+  document.getElementById("my-order-drawer")?.classList.add("hidden");
+}
+
+document.getElementById("open-cart-top-btn")?.addEventListener("click", openMyOrderDrawer);
+document.getElementById("close-drawer-btn")?.addEventListener("click", closeMyOrderDrawer);
+document.getElementById("my-order-drawer-bg")?.addEventListener("click", closeMyOrderDrawer);
 
 const MONTH_NAMES = [
   "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -756,8 +786,8 @@ function updateCheckoutTotals() {
 
   paySection?.classList.remove("hidden");
   quoteBox?.classList.add("hidden");
-  if (titleEl) titleEl.textContent = "Finalizar pedido e ir a pagar";
-  if (submitBtn) submitBtn.textContent = "Confirmar y enviar pedido";
+  if (titleEl) titleEl.textContent = "Ir a pagar y finalizar pedido";
+  if (submitBtn) submitBtn.textContent = "Confirmar y finalizar pedido";
 
   const listSum = cart.reduce((a, b) => a + b.totalPrice, 0);
   const method = getSelectedPaymentMethod();
@@ -785,8 +815,9 @@ document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
   radio.addEventListener("change", updateCheckoutTotals);
 });
 
-document.getElementById("go-to-checkout-btn")?.addEventListener("click", () => {
+function openCheckoutModal() {
   if (cart.length === 0) return;
+  closeMyOrderDrawer();
   minDateObj = getMinPickupDate();
   selectedDateISO = toISO(minDateObj);
   calViewYear = minDateObj.getFullYear();
@@ -798,7 +829,11 @@ document.getElementById("go-to-checkout-btn")?.addEventListener("click", () => {
   document.getElementById("checkout-done")?.classList.add("hidden");
   updateCheckoutTotals();
   document.getElementById("checkout-modal")?.classList.remove("hidden");
-});
+}
+
+document.getElementById("go-to-checkout-btn")?.addEventListener("click", openCheckoutModal);
+document.getElementById("drawer-go-pay-btn")?.addEventListener("click", openCheckoutModal);
+document.getElementById("sticky-pay-btn")?.addEventListener("click", openCheckoutModal);
 
 document.getElementById("close-checkout-btn")?.addEventListener("click", () => document.getElementById("checkout-modal")?.classList.add("hidden"));
 document.getElementById("checkout-modal-bg")?.addEventListener("click", () => document.getElementById("checkout-modal")?.classList.add("hidden"));
@@ -823,7 +858,6 @@ async function sendOrderToSupabaseInbox(orderId, payloadOrder) {
       .upsert({ id: orderId, order_data: payloadOrder }, { onConflict: "id" });
     if (!error) return true;
 
-    // Respaldo: intentar insert directo si upsert falla por política
     const { error: insertError } = await sbClient
       .from("amandes_orders_inbox")
       .insert({ id: orderId, order_data: payloadOrder });
@@ -903,7 +937,7 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
   const syncedCloud = await sendOrderToSupabaseInbox(orderId, payloadOrder);
 
   submitBtn.disabled = false;
-  submitBtn.textContent = quoteOnly ? "Enviar pedido e ir a WhatsApp" : "Confirmar y enviar pedido";
+  submitBtn.textContent = quoteOnly ? "Enviar pedido e ir a WhatsApp" : "Confirmar y finalizar pedido";
 
   const lines = cart.map(i => `- ${i.qty}x ${i.title} (${i.details || "Selección clásica"})`).join("\n");
   const waMessage = quoteOnly
