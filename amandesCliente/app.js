@@ -38,12 +38,12 @@ const SKETCHES = {
 };
 
 const SECTIONS = [
-  { id: "tortas", title: "Tortas", sub: "Medidas, rellenos, Hamburgués, Rogel y Cheesecake", icon: SKETCHES.torta, desc: "Elegí medida y rellenos, Budín Hamburgués, Rogel o Cheesecake. Podés pedir decorado básico liso o decoración a cotizar." },
-  { id: "tartas", title: "Tartas", sub: "Variedades artesanales", icon: SKETCHES.tarta, desc: "Tartas artesanales con base crocante, relleno, base y caja." },
-  { id: "budines", title: "Budines", sub: "Redondo o lingote", icon: SKETCHES.budin, desc: "Budines caseros disponibles en formato redondo o lingote." },
-  { id: "candybar", title: "Candy Bar", sub: "Trufas, paletas, popcakes y Oreos", icon: SKETCHES.candy, desc: "Elegí decorado básico liso o decoración más desarrollada a cotizar por WhatsApp." },
-  { id: "alfajores_bocaditos_shots", title: "Alfajores, Bocaditos y Shots", sub: "Alfajores, bandejas x24 y vasitos", icon: SKETCHES.alfajor, desc: "Alfajores de maicena, chocolate y vainilla, bandejas de 24 bocaditos y shots individuales (hasta 3 gustos)." },
-  { id: "cookies_muffins", title: "Cookies y Muffins", sub: "Cookies x12 y cupcakes", icon: SKETCHES.cookie, desc: "Cookies x12 de vainilla o chocolate (con opción de subir foto) y cupcakes por unidad." }
+  { id: "tortas", title: "Tortas", icon: SKETCHES.torta, desc: "Elegí medida y rellenos, Budín Hamburgués, Rogel o Cheesecake. Podés pedir decorado básico liso o decoración a cotizar." },
+  { id: "tartas", title: "Tartas", icon: SKETCHES.tarta, desc: "Tartas artesanales con base crocante, relleno, base y caja." },
+  { id: "budines", title: "Budines", icon: SKETCHES.budin, desc: "Budines caseros disponibles en formato redondo o lingote." },
+  { id: "candybar", title: "Candy Bar", icon: SKETCHES.candy, desc: "Elegí decorado básico liso o decoración más desarrollada a cotizar por WhatsApp." },
+  { id: "alfajores_bocaditos_shots", title: "Alfajores, Bocaditos y Shots", icon: SKETCHES.alfajor, desc: "Alfajores de maicena, chocolate y vainilla, bandejas de 24 bocaditos y shots individuales (hasta 3 gustos)." },
+  { id: "cookies_muffins", title: "Cookies y Muffins", icon: SKETCHES.cookie, desc: "Cookies x12 de vainilla o chocolate (con opción de subir foto) y cupcakes por unidad." }
 ];
 
 const TORTA_FILLINGS = [
@@ -148,6 +148,7 @@ const PRODUCTS = [
   { id: "cupcakes_20", category: "cookies_muffins", icon: SKETCHES.muffin, name: "Cupcakes", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Elegí sin decoración (decorado básico liso) o decoración desarrollada a cotizar.", detail: "Cupcakes artesanales esponjosos por unidad.", type: "deco_toggle", adminProductId: "cupcakes_20" }
 ];
 
+let currentView = "hero"; // "hero" | "sections" | "catalog"
 let currentCat = "tortas";
 let cart = [];
 let activeProd = null;
@@ -181,28 +182,64 @@ let calViewYear = minDateObj.getFullYear();
 let calViewMonth = minDateObj.getMonth();
 let selectedShift = "TURNO MAÑANA (10 a 13 hs)";
 
-function renderSectionBoxes() {
-  const grid = document.getElementById("sections-grid");
-  if (!grid) return;
-  grid.innerHTML = "";
+function updateViewVisibility() {
+  const heroEl = document.getElementById("hero-landing");
+  const secEl = document.getElementById("sections-view");
+  const catEl = document.getElementById("catalog-view");
+
+  heroEl?.classList.toggle("hidden", currentView !== "hero");
+  secEl?.classList.toggle("hidden", currentView !== "sections");
+  catEl?.classList.toggle("hidden", currentView !== "catalog");
+}
+
+function showView(viewName) {
+  currentView = viewName;
+  updateViewVisibility();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("start-order-btn")?.addEventListener("click", () => {
+  renderSectionsList();
+  showView("sections");
+});
+
+document.getElementById("brand-home-btn")?.addEventListener("click", () => {
+  showView("hero");
+});
+
+document.getElementById("back-to-hero-btn")?.addEventListener("click", () => {
+  showView("hero");
+});
+
+document.getElementById("back-to-sections-btn")?.addEventListener("click", () => {
+  renderSectionsList();
+  showView("sections");
+});
+
+function renderSectionsList() {
+  const list = document.getElementById("sections-list");
+  if (!list) return;
+  list.innerHTML = "";
 
   SECTIONS.forEach(sec => {
     const card = document.createElement("button");
     card.type = "button";
-    card.className = `sec-box-card ${sec.id === currentCat ? "active" : ""}`;
+    card.className = "sec-list-card";
     card.innerHTML = `
-      <div class="sec-box-icon">${sec.icon}</div>
-      <div class="sec-box-text">
-        <strong>${sec.title}</strong>
-        <small>${sec.sub}</small>
+      <div class="sec-list-left">
+        <div class="sec-list-icon">${sec.icon}</div>
+        <span class="sec-list-name">${sec.title}</span>
       </div>
+      <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
     `;
     card.addEventListener("click", () => {
       currentCat = sec.id;
-      renderSectionBoxes();
       renderCatalog();
+      showView("catalog");
     });
-    grid.appendChild(card);
+    list.appendChild(card);
   });
 }
 
@@ -240,7 +277,7 @@ function renderCatalog() {
       </div>
       <div class="prod-block-foot">
         <span>Elegir opciones y cantidad</span>
-        <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
           <line x1="5" y1="12" x2="19" y2="12" />
           <polyline points="13 6 19 12 13 18" />
         </svg>
@@ -624,58 +661,34 @@ function renderOrderReview() {
   if (topCountEl) topCountEl.textContent = String(totalUnits);
   if (topTotalEl) topTotalEl.textContent = totalLabelText;
 
-  const emptyEl = document.getElementById("live-order-empty");
-  const listEl = document.getElementById("live-order-list");
-  const footEl = document.getElementById("live-order-footer");
-  const stickyBar = document.getElementById("sticky-bar");
-
   const drawerEmptyEl = document.getElementById("drawer-order-empty");
   const drawerListEl = document.getElementById("drawer-order-list");
   const drawerFootEl = document.getElementById("drawer-order-footer");
 
   if (cart.length === 0) {
-    emptyEl?.classList.remove("hidden");
-    listEl?.classList.add("hidden");
-    footEl?.classList.add("hidden");
-    stickyBar?.classList.add("hidden");
-
     drawerEmptyEl?.classList.remove("hidden");
     drawerListEl?.classList.add("hidden");
     drawerFootEl?.classList.add("hidden");
     return;
   }
 
-  emptyEl?.classList.add("hidden");
-  listEl?.classList.remove("hidden");
-  footEl?.classList.remove("hidden");
-  stickyBar?.classList.remove("hidden");
-
   drawerEmptyEl?.classList.add("hidden");
   drawerListEl?.classList.remove("hidden");
   drawerFootEl?.classList.remove("hidden");
 
-  document.getElementById("sticky-count").textContent = `${totalUnits} ${totalUnits === 1 ? "unidad" : "unidades"}`;
-  document.getElementById("sticky-total").textContent = totalLabelText;
-
   const subLabel = hasQuote
     ? "Incluye decoración desarrollada a cotizar por WhatsApp"
-    : "Subtotal (10% de descuento en efectivo al finalizar)";
-
-  document.getElementById("review-subtotal-label").textContent = subLabel;
-  document.getElementById("live-order-total").textContent = totalLabelText;
+    : "10% de descuento en efectivo · Precio normal en transferencia";
 
   const drawerSubLabel = document.getElementById("drawer-subtotal-label");
   const drawerTotalEl = document.getElementById("drawer-order-total");
   if (drawerSubLabel) drawerSubLabel.textContent = subLabel;
   if (drawerTotalEl) drawerTotalEl.textContent = totalLabelText;
 
-  listEl.innerHTML = "";
-  if (drawerListEl) drawerListEl.innerHTML = "";
-
-  cart.forEach(item => {
-    listEl.appendChild(buildCartItemRow(item));
-    if (drawerListEl) drawerListEl.appendChild(buildCartItemRow(item));
-  });
+  if (drawerListEl) {
+    drawerListEl.innerHTML = "";
+    cart.forEach(item => drawerListEl.appendChild(buildCartItemRow(item)));
+  }
 }
 
 function openMyOrderDrawer() {
@@ -780,14 +793,14 @@ function updateCheckoutTotals() {
     paySection?.classList.add("hidden");
     quoteBox?.classList.remove("hidden");
     if (titleEl) titleEl.textContent = "Enviar pedido y consultar cotización";
-    if (submitBtn) submitBtn.textContent = "Enviar pedido e ir a WhatsApp";
+    if (submitBtn) submitBtn.textContent = "Confirmar y enviar a WhatsApp";
     return;
   }
 
   paySection?.classList.remove("hidden");
   quoteBox?.classList.add("hidden");
-  if (titleEl) titleEl.textContent = "Ir a pagar y finalizar pedido";
-  if (submitBtn) submitBtn.textContent = "Confirmar y finalizar pedido";
+  if (titleEl) titleEl.textContent = "Completar encargo";
+  if (submitBtn) submitBtn.textContent = "Confirmar pedido";
 
   const listSum = cart.reduce((a, b) => a + b.totalPrice, 0);
   const method = getSelectedPaymentMethod();
@@ -831,13 +844,15 @@ function openCheckoutModal() {
   document.getElementById("checkout-modal")?.classList.remove("hidden");
 }
 
-document.getElementById("go-to-checkout-btn")?.addEventListener("click", openCheckoutModal);
-document.getElementById("drawer-go-pay-btn")?.addEventListener("click", openCheckoutModal);
-document.getElementById("sticky-pay-btn")?.addEventListener("click", openCheckoutModal);
+document.getElementById("drawer-encargar-btn")?.addEventListener("click", openCheckoutModal);
 
 document.getElementById("close-checkout-btn")?.addEventListener("click", () => document.getElementById("checkout-modal")?.classList.add("hidden"));
 document.getElementById("checkout-modal-bg")?.addEventListener("click", () => document.getElementById("checkout-modal")?.classList.add("hidden"));
-document.getElementById("done-close-btn")?.addEventListener("click", () => document.getElementById("checkout-modal")?.classList.add("hidden"));
+
+document.getElementById("done-finish-btn")?.addEventListener("click", () => {
+  document.getElementById("checkout-modal")?.classList.add("hidden");
+  showView("hero");
+});
 
 function saveLocalInboxBackup(orderObj) {
   try {
@@ -937,7 +952,7 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
   const syncedCloud = await sendOrderToSupabaseInbox(orderId, payloadOrder);
 
   submitBtn.disabled = false;
-  submitBtn.textContent = quoteOnly ? "Enviar pedido e ir a WhatsApp" : "Confirmar y finalizar pedido";
+  submitBtn.textContent = quoteOnly ? "Confirmar y enviar a WhatsApp" : "Confirmar pedido";
 
   const lines = cart.map(i => `- ${i.qty}x ${i.title} (${i.details || "Selección clásica"})`).join("\n");
   const waMessage = quoteOnly
@@ -954,7 +969,7 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
   if (isTransferWithReceipt) {
     transferPendingBanner?.classList.remove("hidden");
     if (transferPendingText) {
-      transferPendingText.textContent = `Tu pedido ${orderId} está PENDIENTE. Comprobante adjuntado (${receiptFile.name}). Una vez que a Amandes le llegue y verifique el pago, se comunicarán con vos al número ${clientPhone || "que ingresaste"}.`;
+      transferPendingText.textContent = `Tu pedido ${orderId} está pendiente. Comprobante subido (${receiptFile.name}). Amandes se comunicará al ${clientPhone || "número ingresado"} al verificar el pago.`;
     }
   } else {
     transferPendingBanner?.classList.add("hidden");
@@ -962,20 +977,10 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
 
   if (quoteOnly) {
     document.getElementById("done-summary-msg").textContent =
-      `Pedido ${orderId} enviado a Pedidos y Ventas de Amandes Gestión. Se abrirá WhatsApp para consultar la cotización con la decoración.`;
-    document.getElementById("done-contact-help").textContent =
-      "Si no se abrió WhatsApp automáticamente, tocá el botón de abajo para enviar tu consulta con la foto:";
-    window.open(directWaLink, "_blank", "noopener");
-  } else if (isTransferWithReceipt) {
-    document.getElementById("done-summary-msg").textContent =
-      `Pedido ${orderId} · Retiro el ${dateLabel} en ${selectedShift} · Total ${formatARS(finalTotal)} (Transferencia Bancaria · Estado: Pendiente).`;
-    document.getElementById("done-contact-help").textContent =
-      `Tu pedido ya fue enviado al sector de Pedidos y Ventas de Amandes Gestión (${syncedCloud ? "sincronizado en la nube" : "guardado para sincronizar"}). Te avisaremos al ${clientPhone} cuando impacte el pago.`;
+      `Pedido ${orderId} registrado en Amandes Gestión. Tocá "Ir a WhatsApp" para consultar la cotización con tu decoración.`;
   } else {
     document.getElementById("done-summary-msg").textContent =
-      `Pedido ${orderId} · Retiro el ${dateLabel} en ${selectedShift} · Total ${formatARS(finalTotal)} (${method}).`;
-    document.getElementById("done-contact-help").textContent =
-      `Tu pedido ya fue enviado y registrado en Pedidos y Ventas de Amandes Gestión. Podés comunicarte directamente al teléfono de Amandes:`;
+      `Pedido ${orderId} · Retiro el ${dateLabel} en ${selectedShift} · Total ${formatARS(finalTotal)} (${method})${syncedCloud ? " · Enviado a Amandes Gestión" : ""}.`;
   }
 
   cart = [];
@@ -984,6 +989,7 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
   document.getElementById("checkout-done")?.classList.remove("hidden");
 });
 
-renderSectionBoxes();
+renderSectionsList();
 renderCatalog();
 renderOrderReview();
+updateViewVisibility();
