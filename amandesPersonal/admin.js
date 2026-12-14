@@ -17,7 +17,7 @@ function formatARS(num) {
   return "$" + Math.round(Number(num) || 0).toLocaleString("es-AR");
 }
 
-function stripImagesFromOrders(ordersList, keepLatestCount = 3) {
+function stripImagesFromOrders(ordersList, keepLatestCount = 2) {
   return (Array.isArray(ordersList) ? ordersList : []).map((order, idxFromEnd) => {
     const isRecent = idxFromEnd >= Math.max(0, ordersList.length - keepLatestCount);
     if (isRecent) return order;
@@ -45,7 +45,7 @@ function safeLocalStorageSet(key, value) {
     if (key === STORAGE_ORDERS_KEY) {
       try {
         const parsed = JSON.parse(serialized);
-        const trimmed = stripImagesFromOrders(parsed, 3).slice(-25);
+        const trimmed = stripImagesFromOrders(parsed, 1).slice(-20);
         localStorage.setItem(key, JSON.stringify(trimmed));
         return true;
       } catch (_e2) {
@@ -582,6 +582,156 @@ const customizerModal = document.getElementById("customizer-modal");
 
 let currentSectionId = null;
 
+/* ================= MODAL UNIVERSAL CON BOTÓN LÁPIZ (✏️) ================= */
+let editOrderModal = null;
+let editOrderForm = null;
+
+function ensureEditOrderModal() {
+  if (editOrderModal && editOrderForm) return;
+
+  editOrderModal = document.createElement("div");
+  editOrderModal.id = "edit-any-order-modal";
+  editOrderModal.className = "modal hidden";
+  editOrderModal.innerHTML = `
+    <div class="modal-bg" id="edit-any-order-backdrop"></div>
+    <div class="modal-box">
+      <div class="modal-top">
+        <h2>✏️ Editar Pedido</h2>
+        <button type="button" id="close-edit-any-order-btn" class="btn-x" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="edit-any-order-form">
+        <input type="hidden" id="edit-any-order-id" />
+        <div class="field">
+          <label for="edit-any-client-name">Cliente</label>
+          <input type="text" id="edit-any-client-name" required />
+        </div>
+        <div class="field">
+          <label for="edit-any-client-phone">Teléfono</label>
+          <input type="text" id="edit-any-client-phone" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field">
+            <label for="edit-any-date">Fecha de entrega</label>
+            <input type="text" id="edit-any-date" placeholder="DD/MM/AAAA o AAAA-MM-DD" />
+          </div>
+          <div class="field">
+            <label for="edit-any-slot">Turno</label>
+            <input type="text" id="edit-any-slot" placeholder="TURNO MAÑANA (10 a 13 hs)" />
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="field">
+            <label for="edit-any-total">Precio / Total ($)</label>
+            <input type="number" id="edit-any-total" min="0" step="any" required />
+          </div>
+          <div class="field">
+            <label for="edit-any-payment">Método de pago</label>
+            <select id="edit-any-payment">
+              <option value="Efectivo">Efectivo</option>
+              <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+              <option value="A cotizar por WhatsApp">A cotizar por WhatsApp</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="edit-any-status">Estado</label>
+          <select id="edit-any-status">
+            <option value="Pendiente">Pendiente</option>
+            <option value="A cotizar">A cotizar</option>
+            <option value="En preparación">En preparación</option>
+            <option value="Listo">Listo</option>
+            <option value="Entregado">Entregado</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="edit-any-details">Detalle del producto / decoración / sabores</label>
+          <textarea id="edit-any-details" rows="3" style="width:100%; padding:10px; border-radius:10px; border:1.5px solid var(--border-card); background:var(--surface-white); color:var(--text-main);"></textarea>
+        </div>
+        <div class="field">
+          <label for="edit-any-notes">Aclaraciones / observaciones</label>
+          <input type="text" id="edit-any-notes" />
+        </div>
+        <button type="submit" class="btn-navy full">Guardar cambios del pedido</button>
+      </form>
+    </div>
+  `;
+
+  document.body.appendChild(editOrderModal);
+  editOrderForm = document.getElementById("edit-any-order-form");
+
+  const closeModal = () => editOrderModal?.classList.add("hidden");
+  document.getElementById("close-edit-any-order-btn")?.addEventListener("click", closeModal);
+  document.getElementById("edit-any-order-backdrop")?.addEventListener("click", closeModal);
+
+  editOrderForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const orderId = document.getElementById("edit-any-order-id")?.value || "";
+    if (!orderId) return;
+
+    const clientName = document.getElementById("edit-any-client-name")?.value.trim() || "";
+    const clientPhone = document.getElementById("edit-any-client-phone")?.value.trim() || "";
+    const deliveryDate = document.getElementById("edit-any-date")?.value.trim() || "";
+    const deliverySlot = document.getElementById("edit-any-slot")?.value.trim() || "";
+    const finalTotal = Number(document.getElementById("edit-any-total")?.value || 0);
+    const paymentMethod = document.getElementById("edit-any-payment")?.value || "Efectivo";
+    const status = document.getElementById("edit-any-status")?.value || "Pendiente";
+    const detailsText = document.getElementById("edit-any-details")?.value.trim() || "";
+    const notesText = document.getElementById("edit-any-notes")?.value.trim() || "";
+
+    const updated = getOrders().map(o => {
+      if (o.id !== orderId) return o;
+      const items = Array.isArray(o.items) && o.items.length > 0 ? o.items.slice() : [{ title: "Pedido", qty: 1, details: "", notes: "" }];
+      items[0] = {
+        ...items[0],
+        details: detailsText,
+        notes: notesText,
+        totalPrice: finalTotal
+      };
+
+      return {
+        ...o,
+        clientName,
+        clientPhone,
+        deliveryDateLabel: deliveryDate,
+        deliveryDateISO: deliveryDate,
+        deliverySlot,
+        finalTotal,
+        profitContribution: finalTotal,
+        requiresQuote: paymentMethod === "A cotizar por WhatsApp" && finalTotal === 0,
+        paymentMethod,
+        status,
+        notes: notesText,
+        items
+      };
+    });
+
+    safeLocalStorageSet(STORAGE_ORDERS_KEY, updated);
+    pushLocalStateToCloud();
+    closeModal();
+    renderOrdersList();
+    updateGlobalRevenue();
+  });
+}
+
+function openEditAnyOrderModal(order) {
+  ensureEditOrderModal();
+  const firstItem = order.items?.[0] || {};
+  const combinedNotes = firstItem.notes || order.notes || "";
+
+  document.getElementById("edit-any-order-id").value = order.id;
+  document.getElementById("edit-any-client-name").value = order.clientName || "";
+  document.getElementById("edit-any-client-phone").value = order.clientPhone || "";
+  document.getElementById("edit-any-date").value = order.deliveryDateLabel || order.deliveryDateISO || "";
+  document.getElementById("edit-any-slot").value = order.deliverySlot || "";
+  document.getElementById("edit-any-total").value = Number(order.finalTotal || 0);
+  document.getElementById("edit-any-payment").value = order.paymentMethod || (isCashMethod(order.paymentMethod) ? "Efectivo" : "Transferencia Bancaria");
+  document.getElementById("edit-any-status").value = order.status || "Pendiente";
+  document.getElementById("edit-any-details").value = firstItem.details || "";
+  document.getElementById("edit-any-notes").value = combinedNotes;
+
+  editOrderModal?.classList.remove("hidden");
+}
+
 function initAdminApp() {
   loadSettings();
   syncNewStoreOrdersStock();
@@ -812,61 +962,15 @@ function getOrderClarifications(order) {
   return list;
 }
 
-function getOrderUploadedFiles(order) {
-  const files = [];
-  const seen = new Set();
-
-  (order.items || []).forEach(item => {
-    const dataUrl = item.designImage || item.imageBase64 || item.designData || item.dataUrl || null;
-    if (dataUrl && !seen.has(dataUrl)) {
-      seen.add(dataUrl);
-      files.push({
-        itemTitle: item.title || "Producto",
-        fileName: item.designFileName || item.attachmentName || "inspo_decoracion",
-        fileType: item.designFileType || "",
-        dataUrl
-      });
-    }
-  });
-
-  if (Array.isArray(order.orderAttachments)) {
-    order.orderAttachments.forEach(att => {
-      const url = att?.dataUrl || att?.imageBase64 || att?.designImage || null;
-      if (url && !seen.has(url)) {
-        seen.add(url);
-        files.push({
-          itemTitle: att.itemTitle || "Producto",
-          fileName: att.fileName || "inspo_decoracion",
-          fileType: att.fileType || "",
-          dataUrl: url
-        });
-      }
-    });
-  }
-
-  if (Array.isArray(order.uploadedImages)) {
-    order.uploadedImages.forEach(img => {
-      const url = img?.imageBase64 || img?.dataUrl || img?.designImage || null;
-      if (url && !seen.has(url)) {
-        seen.add(url);
-        files.push({
-          itemTitle: img.itemTitle || "Producto",
-          fileName: img.fileName || "inspo_decoracion",
-          fileType: img.fileType || "",
-          dataUrl: url
-        });
-      }
-    });
-  }
-
-  return files;
-}
-
 function openOrderDetailModal(order) {
   if (!receiptModal || !receiptModalBody) return;
 
   const clarifications = getOrderClarifications(order);
-  const uploadedFiles = getOrderUploadedFiles(order);
+  const needsWhatsappMedia = Boolean(
+    order.requiresQuote ||
+    order.hasTheme ||
+    String(order.paymentMethod || "").toLowerCase().includes("transferencia")
+  );
 
   const itemsHtml = (order.items || []).map(i => `
     <div class="product-item-box">
@@ -884,33 +988,25 @@ function openOrderDetailModal(order) {
       `).join("")
     : `<p style="color:var(--text-muted); font-size:0.92rem;">Sin aclaraciones adicionales del cliente.</p>`;
 
-  const filesHtml = uploadedFiles.length > 0
-    ? uploadedFiles.map(f => {
-        const isImage = String(f.dataUrl).startsWith("data:image/") || String(f.fileType).startsWith("image/");
-        return `
-          <div class="product-item-box" style="margin-top:10px;">
-            <p style="margin-bottom:8px;"><strong>Inspiración de ${escapeHtml(f.itemTitle)}</strong> · <small>${escapeHtml(f.fileName)}</small></p>
-            ${isImage
-              ? `<img src="${f.dataUrl}" alt="${escapeHtml(f.fileName)}" style="max-width:100%; border-radius:10px; max-height:360px; display:block;" />`
-              : `<a href="${f.dataUrl}" download="${escapeHtml(f.fileName)}" class="btn-military" style="text-decoration:none; display:inline-block;">Descargar archivo (${escapeHtml(f.fileName)})</a>`
-            }
-          </div>
-        `;
-      }).join("")
-    : `<p style="color:var(--text-muted); font-size:0.92rem;">El cliente no subió ninguna foto o archivo en este pedido.</p>`;
+  const waMediaHtml = needsWhatsappMedia
+    ? `<div class="product-item-box">
+        <strong>Temática / Comprobante por WhatsApp</strong>
+        <p style="margin-top:4px; font-size:0.9rem;">Buscá en WhatsApp el número de pedido <strong>${escapeHtml(order.id)}</strong> (${escapeHtml(order.clientName || "Cliente")}) para ver la imagen de temática o comprobante enviado por el cliente.</p>
+      </div>`
+    : `<p style="color:var(--text-muted); font-size:0.92rem;">Este pedido no requiere imagen adicional por WhatsApp.</p>`;
 
   receiptModalBody.innerHTML = `
     <p><strong>Pedido:</strong> ${escapeHtml(order.id)}</p>
     <p><strong>Cliente:</strong> ${escapeHtml(order.clientName || "Cliente")} · <strong>Tel:</strong> ${escapeHtml(order.clientPhone || "-")}</p>
     <p><strong>Entrega:</strong> ${escapeHtml(order.deliveryDateLabel || order.deliveryDateISO || "A coordinar")} (${escapeHtml(order.deliverySlot || "")})</p>
-    <p><strong>Pago:</strong> ${escapeHtml(order.paymentMethod || "A convenir")} · <strong>Total:</strong> ${order.requiresQuote ? "A cotizar" : formatARS(order.finalTotal)}</p>
+    <p><strong>Pago:</strong> ${escapeHtml(order.paymentMethod || "A convenir")} · <strong>Total:</strong> ${order.requiresQuote && !Number(order.finalTotal) ? "A cotizar" : formatARS(order.finalTotal)}</p>
     <hr style="border:none; border-top:1.5px solid var(--border-card); margin:12px 0;" />
     <h4 style="color:var(--military-primary); margin-bottom:8px;">Productos del pedido</h4>
     ${itemsHtml || `<p style="color:var(--text-muted);">Sin ítems detallados.</p>`}
     <h4 style="color:var(--military-primary); margin:14px 0 8px;">Aclaraciones del cliente</h4>
     ${clarificationsHtml}
-    <h4 style="color:var(--military-primary); margin:14px 0 8px;">Foto / archivo de inspiración de decoración</h4>
-    ${filesHtml}
+    <h4 style="color:var(--military-primary); margin:14px 0 8px;">Referencia en WhatsApp</h4>
+    ${waMediaHtml}
   `;
 
   receiptModal.classList.remove("hidden");
@@ -929,22 +1025,9 @@ function renderOrdersList() {
   orders.slice().reverse().forEach(order => {
     const currentStatus = order.status || "Pendiente";
     const isHighlighted = currentStatus !== "Pendiente";
-    const isManual = String(order.id).startsWith("MAN-");
     const isWeb = order.source === "web_clientes" || String(order.id).startsWith("WEB-");
-    const uploadedFiles = getOrderUploadedFiles(order);
-    const hasFiles = uploadedFiles.length > 0;
     const hasNotes = getOrderClarifications(order).length > 0;
-
-    const previewThumbsHtml = hasFiles
-      ? `<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
-          ${uploadedFiles.map(f => {
-            const isImg = String(f.dataUrl).startsWith("data:image/") || String(f.fileType).startsWith("image/");
-            return isImg
-              ? `<img src="${f.dataUrl}" alt="${escapeHtml(f.fileName)}" title="${escapeHtml(f.itemTitle)}" style="width:68px; height:68px; object-fit:cover; border-radius:8px; border:1.5px solid var(--border-card); cursor:pointer;" />`
-              : `<span class="stock-ok">Archivo: ${escapeHtml(f.fileName)}</span>`;
-          }).join("")}
-        </div>`
-      : "";
+    const totalDisplay = order.requiresQuote && !Number(order.finalTotal) ? "A cotizar" : formatARS(order.finalTotal);
 
     const card = document.createElement("div");
     card.className = `admin-card ${isHighlighted ? "card-highlighted" : ""}`;
@@ -954,9 +1037,8 @@ function renderOrdersList() {
         <span class="card-subtitle">Entrega: ${escapeHtml(order.deliveryDateLabel || order.deliveryDateISO || "A coordinar")} (${escapeHtml(order.deliverySlot || "")})</span>
       </div>
       <div class="card-body">
-        <p><strong>Pago:</strong> ${escapeHtml(order.paymentMethod || "A convenir")} — <strong>Total / Venta: ${order.requiresQuote ? "A cotizar" : formatARS(order.finalTotal)}</strong> ${order.stockDeducted ? "· <small>Stock descontado</small>" : ""} ${hasFiles ? "· <small>Con inspo/foto</small>" : ""} ${hasNotes ? "· <small>Con aclaración</small>" : ""}</p>
+        <p><strong>Pago:</strong> ${escapeHtml(order.paymentMethod || "A convenir")} — <strong>Total / Venta: ${totalDisplay}</strong> ${order.stockDeducted ? "· <small>Stock descontado</small>" : ""} ${hasNotes ? "· <small>Con aclaración</small>" : ""}</p>
         ${(order.items || []).map(i => `<div class="product-item-box">• ${escapeHtml(i.qty || 1)}x ${escapeHtml(i.title || "Pedido")}<br>${escapeHtml(i.details || "").replace(/\n/g, "<br>")}</div>`).join("")}
-        ${previewThumbsHtml}
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:10px; border-top:1.5px solid var(--border-card); flex-wrap:wrap; gap:10px;">
         <div class="order-status-buttons-grid">
@@ -965,9 +1047,8 @@ function renderOrdersList() {
           ).join("")}
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gray btn-edit-pencil" title="Editar pedido" aria-label="Editar pedido">✏️</button>
           <button type="button" class="btn-military btn-order-detail">Detalle</button>
-          ${order.receiptData ? `<button type="button" class="btn-gray btn-receipt">Ver Comprobante</button>` : ""}
-          ${isManual ? `<button type="button" class="btn-military btn-edit-manual" data-id="${order.id}">Editar</button>` : ""}
           <button type="button" class="btn-danger btn-del-order" data-id="${order.id}">Eliminar</button>
         </div>
       </div>
@@ -982,51 +1063,13 @@ function renderOrdersList() {
       });
     });
 
+    card.querySelector(".btn-edit-pencil")?.addEventListener("click", () => {
+      openEditAnyOrderModal(order);
+    });
+
     card.querySelector(".btn-order-detail")?.addEventListener("click", () => {
       openOrderDetailModal(order);
     });
-
-    card.querySelectorAll(".card-body img").forEach(imgEl => {
-      imgEl.addEventListener("click", () => openOrderDetailModal(order));
-    });
-
-    const rBtn = card.querySelector(".btn-receipt");
-    if (rBtn && receiptModal && receiptModalBody) {
-      rBtn.addEventListener("click", () => {
-        receiptModalBody.innerHTML = `<p><strong>Pedido:</strong> ${escapeHtml(order.id)}</p><img src="${order.receiptData}" alt="Comprobante" />`;
-        receiptModal.classList.remove("hidden");
-      });
-    }
-
-    const eBtn = card.querySelector(".btn-edit-manual");
-    if (eBtn) {
-      eBtn.addEventListener("click", () => {
-        const firstItem = order.items?.[0] || {};
-        const editEl = document.getElementById("man-edit-id");
-        if (editEl) editEl.value = order.id;
-        const nameEl = document.getElementById("man-name");
-        if (nameEl) nameEl.value = order.clientName || "";
-        const phoneEl = document.getElementById("man-phone");
-        if (phoneEl) phoneEl.value = order.clientPhone || "";
-        if (manQtyInput) manQtyInput.value = firstItem.qty || 1;
-        populateManualProductSelect(firstItem.productId || "OTRO");
-        if (!firstItem.productId && manCustomDetails) {
-          manCustomDetails.value = firstItem.details || "";
-        }
-        const notesEl = document.getElementById("man-notes");
-        if (notesEl) notesEl.value = firstItem.notes || "";
-        if (manTotalInput) manTotalInput.value = order.finalTotal || 0;
-        const dateEl = document.getElementById("man-date");
-        if (dateEl) dateEl.value = order.deliveryDateISO || "";
-        const slotEl = document.getElementById("man-slot");
-        if (slotEl) slotEl.value = order.deliverySlot || "MAÑANA (10 a 13 hs)";
-        const payEl = document.getElementById("man-payment");
-        if (payEl) payEl.value = isCashMethod(order.paymentMethod) ? "Efectivo" : "Transferencia Bancaria";
-        const titleEl = document.getElementById("manual-order-modal-title");
-        if (titleEl) titleEl.textContent = "Editar Pedido Manual";
-        manualOrderModal?.classList.remove("hidden");
-      });
-    }
 
     card.querySelector(".btn-del-order")?.addEventListener("click", () => {
       if (confirm(`¿Eliminar pedido ${order.id}?`)) {
