@@ -8,7 +8,7 @@ const CAKE_QUOTE_WHATSAPP_TEXT = "Hola que tal, me gustaria saber la cotizacion 
 const THEME_WHATSAPP_TEXT = "Hola que tal, te envio la tematica para mi pedido";
 const RECEIPT_WHATSAPP_TEXT = "Hola que tal, te envio el comprobante de pago de mi pedido";
 const LOCAL_INBOX_KEY = "amandes_orders_inbox_local";
-const SHOT_UNIT_PRICE = 3000;
+let SHOT_UNIT_PRICE = 3000;
 
 let sbClient = null;
 try {
@@ -31,7 +31,7 @@ function waUrl(text) {
 const SKETCHES = {
   torta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 19v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M5 15c2.5 1.5 4.5-1.5 7 0s4.5-1.5 7 0"/><line x1="12" y1="11" x2="12" y2="7"/><circle cx="12" cy="5.5" r="1"/></svg>`,
   tarta: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18l-2 5H5l-2-5z"/><path d="M4 14c1.5-2.5 3.5-2.5 5 0 1.5-2.5 3.5-2.5 5 0 1.5-2.5 3.5-2.5 5 0"/></svg>`,
-  budin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M6 18l1-7a5 7 0 0 1 10 0l1 7"/><path d="M8.5 11.5c1.5 1.5 3-1 4.5.5s2.5-1 3.5 0"/></svg>`,
+  budin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M6 18l1-7a5 5 0 0 1 10 0l1 7"/><path d="M8.5 11.5c1.5 1.5 3-1 4.5.5s2.5-1 3.5 0"/></svg>`,
   candy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="5"/><line x1="12" y1="15" x2="12" y2="21"/><path d="M9.5 9.5c1-1.2 4-1.2 5 0"/></svg>`,
   bocadito: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="7" rx="2"/><path d="M6 11c1.5-3 10.5-3 12 0"/></svg>`,
   alfajor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="7" ry="3"/><path d="M5 9v3c0 1.6 3.1 3 7 3s7-1.4 7-3V9"/><path d="M5 12v3c0 1.6 3.1 3 7 3s7-1.4 7-3v-3"/></svg>`,
@@ -135,21 +135,83 @@ const PRODUCTS = [
 
   /* 4. CANDY BAR */
   { id: "cajita_trufas_15", category: "candybar", icon: SKETCHES.candy, name: "Cajita de Trufas x15", price: 9000, priceLabel: "$9.000", shortDesc: "15 trufas artesanales · Podés indicar temática o decoración en aclaraciones.", detail: "Cajita de 15 trufas artesanales.", type: "theme_note", adminProductId: "cajita_trufas_15" },
-  { id: "paleta_trufa", category: "candybar", icon: SKETCHES.candy, name: "Paleta Trufa", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Paleta de trufa por unidad · Podés indicar temática o decoración en aclaraciones.", detail: "Paleta de trufa artesanal por unidad.", type: "theme_note", adminProductId: "paleta_trufa" },
-  { id: "popcake", category: "candybar", icon: SKETCHES.candy, name: "Popcake", price: 1500, priceLabel: "$1.500 c/u", shortDesc: "Popcake artesanal por unidad · Podés indicar temática o decoración en aclaraciones.", detail: "Popcake artesanal por unidad.", type: "theme_note", adminProductId: "popcake" },
-  { id: "oreos_banadas", category: "candybar", icon: SKETCHES.candy, name: "Oreos Bañadas", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Oreos bañadas por unidad · Podés indicar temática o decoración en aclaraciones.", detail: "Galletitas Oreo bañadas en chocolate por unidad.", type: "theme_note", adminProductId: "oreos_banadas" },
+  { id: "paleta_trufa", category: "candybar", icon: SKETCHES.candy, name: "Paleta Trufa", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Paleta de trufa por unidad · Podés indicar temática o decoración en aclaraciones.", detail: "Paleta de trufa artesanal por unidad.", type: "theme_note", perUnitLabel: true, adminProductId: "paleta_trufa" },
+  { id: "popcake", category: "candybar", icon: SKETCHES.candy, name: "Popcake", price: 1500, priceLabel: "$1.500 c/u", shortDesc: "Popcake artesanal por unidad · Podés indicar temática o decoración en aclaraciones.", detail: "Popcake artesanal por unidad.", type: "theme_note", perUnitLabel: true, adminProductId: "popcake" },
+  { id: "oreos_banadas", category: "candybar", icon: SKETCHES.candy, name: "Oreos Bañadas", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Oreos bañadas por unidad · Podés indicar temática o decoración en aclaraciones.", detail: "Galletitas Oreo bañadas en chocolate por unidad.", type: "theme_note", perUnitLabel: true, adminProductId: "oreos_banadas" },
 
   /* 5. ALFAJORES, BOCADITOS Y SHOTS */
   { id: "alfa_maicena", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor de Maicena x24", price: 17000, priceLabel: "$17.000", shortDesc: "24 alfajorcitos tiernos de maicena con dulce de leche y coco.", detail: "Tapitas suaves de maicena rellenas con dulce de leche y coco.", type: "simple", adminProductId: "alfa_maicena" },
   { id: "alfa_chocolate", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor de Chocolate x12", price: 15000, priceLabel: "$15.000", shortDesc: "12 alfajorcitos de chocolate rellenos con dulce de leche y bañados en chocolate.", detail: "Tapitas de chocolate rellenas con dulce de leche y cubiertas de chocolate.", type: "simple", adminProductId: "alfa_chocolate" },
   { id: "alfa_vainilla_choco", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor Vainilla x12", price: 15000, priceLabel: "$15.000", shortDesc: "12 alfajorcitos de vainilla rellenos con dulce de leche y bañados en chocolate", detail: "Tapitas de vainilla rellenas con dulce de leche y cubiertas de chocolate ", type: "simple", adminProductId: "alfa_chocolate" },
   { id: "bocaditos_24", category: "alfajores_bocaditos_shots", icon: SKETCHES.bocadito, name: "Bocaditos x24", price: 30000, priceLabel: "$30.000", shortDesc: "Bandeja de 24 bocaditos · Elegí hasta 3 gustos.", detail: "Bandeja de 24 bocaditos artesanales. Elegí hasta 3 gustos por bandeja.", type: "bocaditos_multi", adminProductId: "bocaditos_24" },
-  { id: "shot_unidad", category: "alfajores_bocaditos_shots", icon: SKETCHES.shot, name: "Shots por unidad", price: 3000, priceLabel: "$3.000 c/u", shortDesc: "$3.000 cada unidad · Elegí cuántos querés de cada gusto.", detail: "Vasitos individuales a $3.000 c/u. Sumá o restá unidades en cada gusto según lo que quieras.", type: "shots_per_taste", adminProductId: "shot_unidad" },
+  { id: "shot_unidad", category: "alfajores_bocaditos_shots", icon: SKETCHES.shot, name: "Shots por unidad", price: 3000, priceLabel: "$3.000 c/u", shortDesc: "$3.000 cada unidad · Elegí cuántos querés de cada gusto.", detail: "Vasitos individuales a $3.000 c/u. Sumá o restá unidades en cada gusto según lo que quieras.", type: "shots_per_taste", perUnitLabel: true, adminProductId: "shot_unidad" },
 
   /* 6. COOKIES Y MUFFINS */
   { id: "galle_deco", category: "cookies_muffins", icon: SKETCHES.cookie, name: "Cookies x12", price: 30000, priceLabel: "$30.000", shortDesc: "12 cookies de vainilla o chocolate · Podés indicar temática o decoración en aclaraciones.", detail: "12 cookies artesanales de vainilla o chocolate.", type: "cookies_theme", adminProductId: "galle_deco" },
-  { id: "cupcakes_20", category: "cookies_muffins", icon: SKETCHES.muffin, name: "Muffins / Cupcakes", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "$2.000 c/u · Podés indicar temática o decoración en aclaraciones.", detail: "Muffins / cupcakes artesanales por unidad.", type: "theme_note", adminProductId: "cupcakes_20" }
+  { id: "cupcakes_20", category: "cookies_muffins", icon: SKETCHES.muffin, name: "Muffins / Cupcakes", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "$2.000 c/u · Podés indicar temática o decoración en aclaraciones.", detail: "Muffins / cupcakes artesanales por unidad.", type: "theme_note", perUnitLabel: true, adminProductId: "cupcakes_20" }
 ];
+
+/* ================= SINCRONIZACIÓN DE PRECIOS DESDE AMANDES GESTIÓN ================= */
+function applySyncedPricesFromAdmin(adminProducts) {
+  if (!Array.isArray(adminProducts) || adminProducts.length === 0) return;
+
+  const priceByAdminId = new Map();
+  adminProducts.forEach(ap => {
+    if (ap && ap.id && typeof ap.currentPrice !== "undefined") {
+      const parsed = Number(ap.currentPrice);
+      if (!Number.isNaN(parsed) && parsed >= 0) {
+        priceByAdminId.set(String(ap.id), parsed);
+      }
+    }
+  });
+
+  if (priceByAdminId.size === 0) return;
+
+  PRODUCTS.forEach(prod => {
+    const key = prod.adminProductId || prod.id;
+    if (priceByAdminId.has(key)) {
+      const newPrice = priceByAdminId.get(key);
+      prod.price = newPrice;
+      prod.priceLabel = prod.perUnitLabel ? `${formatARS(newPrice)} c/u` : formatARS(newPrice);
+    }
+  });
+
+  if (priceByAdminId.has("shot_unidad")) {
+    SHOT_UNIT_PRICE = priceByAdminId.get("shot_unidad");
+    const shotsSec = SECTIONS.find(s => s.id === "alfajores_bocaditos_shots");
+    if (shotsSec) {
+      shotsSec.desc = `Alfajores de maicena, chocolate y vainilla, bandejas de 24 bocaditos y shots por unidad (${formatARS(SHOT_UNIT_PRICE)} c/u).`;
+    }
+    const shotProd = PRODUCTS.find(p => p.id === "shot_unidad");
+    if (shotProd) {
+      shotProd.shortDesc = `${formatARS(SHOT_UNIT_PRICE)} cada unidad · Elegí cuántos querés de cada gusto.`;
+      shotProd.detail = `Vasitos individuales a ${formatARS(SHOT_UNIT_PRICE)} c/u. Sumá o restá unidades en cada gusto según lo que quieras.`;
+    }
+  }
+}
+
+async function syncPricesFromSupabase() {
+  if (!sbClient) return;
+  try {
+    const { data, error } = await sbClient
+      .from("amandes_state")
+      .select("payload")
+      .eq("id", "amandes_main")
+      .maybeSingle();
+
+    if (error || !data?.payload?.products) return;
+
+    applySyncedPricesFromAdmin(data.payload.products);
+    if (currentView === "catalog") renderCatalog();
+    if (activeProd && !document.getElementById("product-modal")?.classList.contains("hidden")) {
+      if (activeProd.type === "shots_per_taste") renderShotTasteCounters();
+      refreshModalPrice();
+    }
+    renderOrderReview();
+  } catch (_err) {
+    // Mantiene precios por defecto de PRODUCTS si no hay red o RLS restringe lectura pública
+  }
+}
 
 let currentView = "hero"; // "hero" | "sections" | "catalog"
 let currentCat = "tortas";
@@ -319,7 +381,7 @@ function refreshModalPrice() {
   if (activeProd.type === "shots_per_taste") {
     const totalShots = getShotsTotalUnits();
     if (qtyBox) qtyBox.classList.add("hidden");
-    if (label) label.textContent = `Total (${totalShots} ${totalShots === 1 ? "shot" : "shots"} · $3.000 c/u)`;
+    if (label) label.textContent = `Total (${totalShots} ${totalShots === 1 ? "shot" : "shots"} · ${formatARS(SHOT_UNIT_PRICE)} c/u)`;
     if (preview) preview.textContent = formatARS(totalShots * SHOT_UNIT_PRICE);
     return;
   }
@@ -535,7 +597,7 @@ function openProductModal(prod) {
   } else if (prod.type === "shots_per_taste") {
     opts.innerHTML = `
       <div class="field">
-        <label>Elegí cuántos shots querés de cada gusto ($3.000 c/u)</label>
+        <label>Elegí cuántos shots querés de cada gusto (${formatARS(SHOT_UNIT_PRICE)} c/u)</label>
         <div id="shots-counters-list" class="review-list" style="margin-bottom:0;"></div>
       </div>
     `;
@@ -576,7 +638,7 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", () => {
     }
 
     const breakdownText = chosenEntries.map(([taste, n]) => `${n}x ${taste}`).join(", ");
-    let details = `Por gusto ($3.000 c/u): ${breakdownText}`;
+    let details = `Por gusto (${formatARS(SHOT_UNIT_PRICE)} c/u): ${breakdownText}`;
     if (notes) details = `${details} · Aclaraciones / temática / dedicatoria: ${notes}`;
 
     cart.push({
@@ -1074,3 +1136,4 @@ renderSectionsList();
 renderCatalog();
 renderOrderReview();
 updateViewVisibility();
+syncPricesFromSupabase();
