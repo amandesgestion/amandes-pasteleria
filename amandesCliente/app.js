@@ -4,7 +4,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_41CWzPnVzhmP9_e_1VvAyg_t6cckxoy
 const AMANDES_WHATSAPP_NUMBER = "221 3606564";
 const AMANDES_PHONE_DISPLAY = "221 3606564";
 const AMANDES_ALIAS = "AMANDES.PASTELERIA";
-const QUOTE_WHATSAPP_TEXT = "Hola que tal, me gustaria saber la cotizacion de mi pedido con este tipo de decoracion/ tematica.";
+const QUOTE_WHATSAPP_TEXT = "Hola que tal, quisiera saber la cotizacion de mi pedido con este tipo de decoracion";
 const LOCAL_INBOX_KEY = "amandes_orders_inbox_local";
 const SHOT_UNIT_PRICE = 3000;
 
@@ -84,7 +84,7 @@ const SHOTS_TASTES_INFO = [
   { name: "Bon o Bon", desc: "Base crocante con dulce de leche, pasta Bon o Bon y ganache de chocolate." },
   { name: "Lemon Pie", desc: "Base crocante, crema de limón y copete de merengue italiano." },
   { name: "Banatofi", desc: "Base crocante con dulce de leche, banana, crema y chips de chocolate." },
-  { name: "Cata", desc: "Base crocante, dulce de leche con pizca de sal marina, queso crema, chocolinas y ganache de chocolate." },
+  { name: "Cata", desc: "Base crocante, dulce de leche con sal marina, queso crema, chocolinas y ganache de chocolate." },
   { name: "Frutilla", desc: "Base crocante con dulce de leche, crema y frutillas." },
   { name: "Durazno", desc: "Base crocante con dulce de leche, crema y duraznos." }
 ];
@@ -140,7 +140,7 @@ const PRODUCTS = [
   /* 5. ALFAJORES, BOCADITOS Y SHOTS */
   { id: "alfa_maicena", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor de Maicena x24", price: 17000, priceLabel: "$17.000", shortDesc: "24 alfajorcitos tiernos de maicena con dulce de leche y coco.", detail: "Tapitas suaves de maicena rellenas con dulce de leche y coco.", type: "simple", adminProductId: "alfa_maicena" },
   { id: "alfa_chocolate", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor de Chocolate x12", price: 15000, priceLabel: "$15.000", shortDesc: "12 alfajorcitos de chocolate rellenos con dulce de leche y bañados en chocolate.", detail: "Tapitas de chocolate rellenas con dulce de leche y cubiertas de chocolate.", type: "simple", adminProductId: "alfa_chocolate" },
-  { id: "alfa_vainilla_choco", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor de Vainilla x12", price: 15000, priceLabel: "$15.000", shortDesc: "12 alfajorcitos de vainilla rellenos con dulce de leche y bañados en chocolate", detail: "Tapitas de vainilla rellenas con dulce de leche y cubiertas de chocolate ", type: "simple", adminProductId: "alfa_chocolate" },
+  { id: "alfa_vainilla_choco", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor Vainilla x12", price: 15000, priceLabel: "$15.000", shortDesc: "12 alfajorcitos de vainilla rellenos con dulce de leche y bañados en chocolate", detail: "Tapitas de vainilla rellenas con dulce de leche y cubiertas de chocolate ", type: "simple", adminProductId: "alfa_chocolate" },
   { id: "bocaditos_24", category: "alfajores_bocaditos_shots", icon: SKETCHES.bocadito, name: "Bocaditos x24", price: 30000, priceLabel: "$30.000", shortDesc: "Bandeja de 24 bocaditos · Elegí hasta 3 gustos.", detail: "Bandeja de 24 bocaditos artesanales. Elegí hasta 3 gustos por bandeja.", type: "bocaditos_multi", adminProductId: "bocaditos_24" },
   { id: "shot_unidad", category: "alfajores_bocaditos_shots", icon: SKETCHES.shot, name: "Shots por unidad", price: 3000, priceLabel: "$3.000 c/u", shortDesc: "$3.000 cada unidad · Elegí cuántos querés de cada gusto.", detail: "Vasitos individuales a $3.000 c/u. Sumá o restá unidades en cada gusto según lo que quieras.", type: "shots_per_taste", adminProductId: "shot_unidad" },
 
@@ -568,8 +568,39 @@ document.getElementById("product-modal-bg")?.addEventListener("click", () => doc
 function fileToBase64(file) {
   return new Promise((resolve) => {
     if (!file) return resolve(null);
+    if (!file.type || !file.type.startsWith("image/")) {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+      return;
+    }
+
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX_SIDE = 900;
+        let { width, height } = img;
+        if (width > MAX_SIDE || height > MAX_SIDE) {
+          if (width > height) {
+            height = Math.round((height * MAX_SIDE) / width);
+            width = MAX_SIDE;
+          } else {
+            width = Math.round((width * MAX_SIDE) / height);
+            height = MAX_SIDE;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.onerror = () => resolve(ev.target.result);
+      img.src = ev.target.result;
+    };
     reader.onerror = () => resolve(null);
     reader.readAsDataURL(file);
   });
@@ -942,11 +973,24 @@ document.getElementById("done-finish-btn")?.addEventListener("click", () => {
 function saveLocalInboxBackup(orderObj) {
   try {
     const raw = localStorage.getItem(LOCAL_INBOX_KEY);
-    const list = raw ? JSON.parse(raw) : [];
+    let list = raw ? JSON.parse(raw) : [];
     const idx = list.findIndex(x => x.id === orderObj.id);
     if (idx >= 0) list[idx] = orderObj;
     else list.unshift(orderObj);
-    localStorage.setItem(LOCAL_INBOX_KEY, JSON.stringify(list));
+    try {
+      localStorage.setItem(LOCAL_INBOX_KEY, JSON.stringify(list));
+    } catch (_quotaErr) {
+      list = list.slice(0, 3).map((item, i) =>
+        i === 0
+          ? item
+          : {
+              ...item,
+              receiptData: null,
+              items: (item.items || []).map(it => ({ ...it, designImage: null }))
+            }
+      );
+      localStorage.setItem(LOCAL_INBOX_KEY, JSON.stringify(list));
+    }
   } catch (_e) {}
 }
 
@@ -1012,27 +1056,7 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
     notes: i.notes || "",
     designImage: i.designImage || null,
     designFileName: i.designFileName || null,
-    designFileType: i.designFileType || null,
-    imageBase64: i.designImage || null,
-    attachmentName: i.designFileName || null
-  }));
-
-  const uploadedImages = mappedItems
-    .filter(item => item.designImage)
-    .map(item => ({
-      itemTitle: item.title,
-      fileName: item.designFileName || "archivo_cliente",
-      fileType: item.designFileType || "",
-      imageBase64: item.designImage,
-      notes: item.notes || ""
-    }));
-
-  const orderAttachments = uploadedImages.map(img => ({
-    itemTitle: img.itemTitle,
-    fileName: img.fileName,
-    fileType: img.fileType,
-    dataUrl: img.imageBase64,
-    notes: img.notes
+    designFileType: i.designFileType || null
   }));
 
   const payloadOrder = {
@@ -1045,8 +1069,6 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
     clientName,
     clientPhone,
     items: mappedItems,
-    uploadedImages,
-    orderAttachments,
     listTotal: listSum,
     discount,
     finalTotal,
@@ -1087,9 +1109,13 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
     transferPendingBanner?.classList.add("hidden");
   }
 
+  if (!syncedCloud) {
+    alert("Aviso: el pedido se guardó localmente, pero no se pudo sincronizar con Supabase. Revisá la conexión o las políticas RLS de amandes_orders_inbox.");
+  }
+
   if (quoteOnly) {
     document.getElementById("done-summary-msg").textContent =
-      `Pedido ${orderId} enviado a Amandes Gestión. Te abrimos el chat de WhatsApp de Amandes para terminar de organizar el pedido.`;
+      `Pedido ${orderId} enviado a Amandes Gestión. Podés abrir el chat de WhatsApp de Amandes con el botón de abajo para terminar de organizarlo.`;
   } else {
     document.getElementById("done-summary-msg").textContent =
       `Pedido ${orderId} · Retiro el ${dateLabel} en ${selectedShift} · Total ${formatARS(finalTotal)} (${method})${syncedCloud ? " · Enviado a Amandes Gestión" : ""}.`;
@@ -1102,7 +1128,6 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
 
   if (quoteOnly) {
     window.open(directWaLink, "_blank", "noopener");
-    window.location.href = directWaLink;
   }
 });
 
