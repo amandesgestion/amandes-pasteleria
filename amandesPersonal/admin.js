@@ -17,6 +17,45 @@ function formatARS(num) {
   return "$" + Math.round(Number(num) || 0).toLocaleString("es-AR");
 }
 
+function stripImagesFromOrders(ordersList, keepLatestCount = 3) {
+  return (Array.isArray(ordersList) ? ordersList : []).map((order, idxFromEnd) => {
+    const isRecent = idxFromEnd >= Math.max(0, ordersList.length - keepLatestCount);
+    if (isRecent) return order;
+    return {
+      ...order,
+      receiptData: null,
+      orderAttachments: [],
+      uploadedImages: [],
+      items: (order.items || []).map(item => ({
+        ...item,
+        designImage: null,
+        imageBase64: null,
+        designData: null
+      }))
+    };
+  });
+}
+
+function safeLocalStorageSet(key, value) {
+  const serialized = typeof value === "string" ? value : JSON.stringify(value);
+  try {
+    localStorage.setItem(key, serialized);
+    return true;
+  } catch (_quotaErr) {
+    if (key === STORAGE_ORDERS_KEY) {
+      try {
+        const parsed = JSON.parse(serialized);
+        const trimmed = stripImagesFromOrders(parsed, 3).slice(-25);
+        localStorage.setItem(key, JSON.stringify(trimmed));
+        return true;
+      } catch (_e2) {
+        return false;
+      }
+    }
+    return false;
+  }
+}
+
 const adminIcons = {
   pedidos: `<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12H26V30H10Z"/><path d="M13 8H23V12H13Z"/><path d="M14 18H22"/><path d="M14 23H20"/></svg>`,
   materiaprima: `<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="24" height="18" rx="2"/><path d="M6 16H30"/><path d="M14 10V28"/></svg>`,
@@ -157,26 +196,26 @@ function getRawMaterials() {
   let raw = JSON.parse(localStorage.getItem(STORAGE_RAW_KEY));
   if (!raw) {
     raw = defaultRawMaterials;
-    localStorage.setItem(STORAGE_RAW_KEY, JSON.stringify(raw));
+    safeLocalStorageSet(STORAGE_RAW_KEY, raw);
   }
   return raw;
 }
 
 function saveRawMaterials(raw) {
-  localStorage.setItem(STORAGE_RAW_KEY, JSON.stringify(raw));
+  safeLocalStorageSet(STORAGE_RAW_KEY, raw);
 }
 
 function getProducts() {
   let prods = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS_KEY));
   if (!prods) {
     prods = defaultProducts;
-    localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(prods));
+    safeLocalStorageSet(STORAGE_PRODUCTS_KEY, prods);
   }
   return prods;
 }
 
 function saveProducts(prods) {
-  localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(prods));
+  safeLocalStorageSet(STORAGE_PRODUCTS_KEY, prods);
 }
 
 function getOrders() {
@@ -207,12 +246,12 @@ function escapeHtml(str) {
 /* ================= SINCRONIZACIÓN NUBE SUPABASE ================= */
 function applyPayloadToLocal(p) {
   if (!p || typeof p !== "object") return;
-  if (Array.isArray(p.orders)) localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(p.orders));
-  if (Array.isArray(p.raw)) localStorage.setItem(STORAGE_RAW_KEY, JSON.stringify(p.raw));
-  if (Array.isArray(p.products)) localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(p.products));
-  if (Array.isArray(p.expenses)) localStorage.setItem(STORAGE_EXPENSES_KEY, JSON.stringify(p.expenses));
+  if (Array.isArray(p.orders)) safeLocalStorageSet(STORAGE_ORDERS_KEY, p.orders);
+  if (Array.isArray(p.raw)) safeLocalStorageSet(STORAGE_RAW_KEY, p.raw);
+  if (Array.isArray(p.products)) safeLocalStorageSet(STORAGE_PRODUCTS_KEY, p.products);
+  if (Array.isArray(p.expenses)) safeLocalStorageSet(STORAGE_EXPENSES_KEY, p.expenses);
   if (p.settings && typeof p.settings === "object") {
-    localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(p.settings));
+    safeLocalStorageSet(STORAGE_SETTINGS_KEY, p.settings);
   }
 }
 
@@ -312,7 +351,7 @@ function clearImportedLocalInboxOrders(importedIds) {
   try {
     const setIds = new Set(importedIds);
     const remaining = getLocalClientInboxOrders().filter(o => !setIds.has(o.id));
-    localStorage.setItem(LOCAL_CLIENT_INBOX_KEY, JSON.stringify(remaining));
+    safeLocalStorageSet(LOCAL_CLIENT_INBOX_KEY, remaining);
   } catch (_e) {}
 }
 
@@ -372,7 +411,7 @@ async function pullIncomingClientOrders() {
     });
 
     if (addedCount > 0) {
-      localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(currentOrders));
+      safeLocalStorageSet(STORAGE_ORDERS_KEY, currentOrders);
       await pushLocalStateToCloud();
     }
 
@@ -474,7 +513,7 @@ function syncNewStoreOrdersStock() {
     return o;
   });
   if (changed) {
-    localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(updated));
+    safeLocalStorageSet(STORAGE_ORDERS_KEY, updated);
     pushLocalStateToCloud();
   }
 }
@@ -576,7 +615,7 @@ document.getElementById("toggle-theme-btn")?.addEventListener("click", () => {
   const isDark = document.body.classList.contains("dark-mode");
   const settings = JSON.parse(localStorage.getItem(STORAGE_SETTINGS_KEY) || "{}");
   settings.theme = isDark ? "dark" : "light";
-  localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+  safeLocalStorageSet(STORAGE_SETTINGS_KEY, settings);
   pushLocalStateToCloud();
 });
 
@@ -592,7 +631,7 @@ document.getElementById("close-customizer-modal")?.addEventListener("click", () 
   const settings = JSON.parse(localStorage.getItem(STORAGE_SETTINGS_KEY) || "{}");
   settings.primaryColor = primary;
   settings.bgColor = bg;
-  localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify(settings));
+  safeLocalStorageSet(STORAGE_SETTINGS_KEY, settings);
   customizerModal?.classList.add("hidden");
   pushLocalStateToCloud();
 });
@@ -778,7 +817,7 @@ function getOrderUploadedFiles(order) {
   const seen = new Set();
 
   (order.items || []).forEach(item => {
-    const dataUrl = item.designImage || item.imageBase64 || null;
+    const dataUrl = item.designImage || item.imageBase64 || item.designData || item.dataUrl || null;
     if (dataUrl && !seen.has(dataUrl)) {
       seen.add(dataUrl);
       files.push({
@@ -792,7 +831,7 @@ function getOrderUploadedFiles(order) {
 
   if (Array.isArray(order.orderAttachments)) {
     order.orderAttachments.forEach(att => {
-      const url = att?.dataUrl || att?.imageBase64 || null;
+      const url = att?.dataUrl || att?.imageBase64 || att?.designImage || null;
       if (url && !seen.has(url)) {
         seen.add(url);
         files.push({
@@ -807,7 +846,7 @@ function getOrderUploadedFiles(order) {
 
   if (Array.isArray(order.uploadedImages)) {
     order.uploadedImages.forEach(img => {
-      const url = img?.imageBase64 || img?.dataUrl || null;
+      const url = img?.imageBase64 || img?.dataUrl || img?.designImage || null;
       if (url && !seen.has(url)) {
         seen.add(url);
         files.push({
@@ -937,7 +976,7 @@ function renderOrdersList() {
     card.querySelectorAll(".status-pill-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const updated = getOrders().map(o => o.id === order.id ? { ...o, status: btn.dataset.status } : o);
-        localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(updated));
+        safeLocalStorageSet(STORAGE_ORDERS_KEY, updated);
         pushLocalStateToCloud();
         renderOrdersList();
       });
@@ -992,7 +1031,7 @@ function renderOrdersList() {
     card.querySelector(".btn-del-order")?.addEventListener("click", () => {
       if (confirm(`¿Eliminar pedido ${order.id}?`)) {
         const updated = getOrders().filter(o => o.id !== order.id);
-        localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(updated));
+        safeLocalStorageSet(STORAGE_ORDERS_KEY, updated);
         pushLocalStateToCloud();
         renderOrdersList();
         updateGlobalRevenue();
@@ -1068,7 +1107,7 @@ manualOrderForm?.addEventListener("submit", (e) => {
     orders.push(newOrder);
   }
 
-  localStorage.setItem(STORAGE_ORDERS_KEY, JSON.stringify(orders));
+  safeLocalStorageSet(STORAGE_ORDERS_KEY, orders);
   pushLocalStateToCloud();
   manualOrderModal?.classList.add("hidden");
   renderOrdersList();
@@ -1388,7 +1427,7 @@ restockForm?.addEventListener("submit", (e) => {
     paymentMethod,
     date
   });
-  localStorage.setItem(STORAGE_EXPENSES_KEY, JSON.stringify(expenses));
+  safeLocalStorageSet(STORAGE_EXPENSES_KEY, expenses);
   pushLocalStateToCloud();
 
   restockModal?.classList.add("hidden");
@@ -1477,7 +1516,7 @@ function renderGastosSection() {
     `;
     card.querySelector(".del-exp-btn")?.addEventListener("click", () => {
       const updated = getExpenses().filter(x => x.id !== exp.id);
-      localStorage.setItem(STORAGE_EXPENSES_KEY, JSON.stringify(updated));
+      safeLocalStorageSet(STORAGE_EXPENSES_KEY, updated);
       pushLocalStateToCloud();
       renderGastosSection();
     });
@@ -1503,7 +1542,7 @@ manualExpenseForm?.addEventListener("submit", (e) => {
     paymentMethod,
     date
   });
-  localStorage.setItem(STORAGE_EXPENSES_KEY, JSON.stringify(expenses));
+  safeLocalStorageSet(STORAGE_EXPENSES_KEY, expenses);
   pushLocalStateToCloud();
   manualExpenseModal?.classList.add("hidden");
   renderGastosSection();
