@@ -4,7 +4,9 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_41CWzPnVzhmP9_e_1VvAyg_t6cckxoy
 const AMANDES_WHATSAPP_NUMBER = "221 3606564";
 const AMANDES_PHONE_DISPLAY = "221 3606564";
 const AMANDES_ALIAS = "AMANDES.PASTELERIA";
-const QUOTE_WHATSAPP_TEXT = "Hola que tal, quisiera saber la cotizacion de mi pedido con este tipo de decoracion";
+const CAKE_QUOTE_WHATSAPP_TEXT = "Hola que tal, me gustaria saber la cotizacion de esta torta con esta tematica:";
+const THEME_WHATSAPP_TEXT = "Hola que tal, te envio la tematica para mi pedido";
+const RECEIPT_WHATSAPP_TEXT = "Hola que tal, te envio el comprobante de pago de mi pedido";
 const LOCAL_INBOX_KEY = "amandes_orders_inbox_local";
 const SHOT_UNIT_PRICE = 3000;
 
@@ -42,9 +44,9 @@ const SECTIONS = [
   { id: "tortas", title: "Tortas", icon: SKETCHES.torta, desc: "Elegí medida y rellenos, Budín Hamburgués, Rogel o Cheesecake. Podés pedir decorado básico liso o decoración a cotizar con la emprendedora." },
   { id: "tartas", title: "Tartas", icon: SKETCHES.tarta, desc: "Tartas artesanales con base crocante y relleno a elección." },
   { id: "budines", title: "Budines", icon: SKETCHES.budin, desc: "Budines caseros disponibles en formato redondo o lingote." },
-  { id: "candybar", title: "Candy Bar", icon: SKETCHES.candy, desc: "Podés subir la decoración o temática que querés en cada producto." },
+  { id: "candybar", title: "Candy Bar", icon: SKETCHES.candy, desc: "Podés enviar la decoración o temática que querés por WhatsApp con tu número de pedido." },
   { id: "alfajores_bocaditos_shots", title: "Alfajores, Bocaditos y Shots", icon: SKETCHES.alfajor, desc: "Alfajores de maicena, chocolate y vainilla, bandejas de 24 bocaditos y shots por unidad ($3.000 c/u)." },
-  { id: "cookies_muffins", title: "Cookies y Muffins", icon: SKETCHES.cookie, desc: "Cookies x12 de vainilla o chocolate y muffins/cupcakes por unidad. Podés subir la temática y decoración que querés." }
+  { id: "cookies_muffins", title: "Cookies y Muffins", icon: SKETCHES.cookie, desc: "Cookies x12 de vainilla o chocolate y muffins/cupcakes por unidad. Podés enviar la temática y decoración por WhatsApp con tu número de pedido." }
 ];
 
 const TORTA_FILLINGS = [
@@ -132,10 +134,10 @@ const PRODUCTS = [
   { id: "b_hamburg", category: "budines", icon: SKETCHES.budin, name: "Budín Hamburgués", price: 26000, priceLabel: "$26.000", shortDesc: "Budín húmedo con chocolate semiamargo, nueces y un toque de oporto.", detail: "Budín tradicional con chocolate semiamargo, nueces y un toque de oporto.", type: "budin_shape", adminProductId: "b_hamburg" },
 
   /* 4. CANDY BAR */
-  { id: "cajita_trufas_15", category: "candybar", icon: SKETCHES.candy, name: "Cajita de Trufas x15", price: 9000, priceLabel: "$9.000", shortDesc: "15 trufas artesanales · Podés subir la deco o temática que querés.", detail: "Cajita de 15 trufas artesanales. Podés subir la deco o temática que querés.", type: "theme_upload", adminProductId: "cajita_trufas_15" },
-  { id: "paleta_trufa", category: "candybar", icon: SKETCHES.candy, name: "Paleta Trufa", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Paleta de trufa por unidad · Podés subir la deco o temática que querés.", detail: "Paleta de trufa artesanal por unidad. Podés subir la deco o temática que querés.", type: "theme_upload", adminProductId: "paleta_trufa" },
-  { id: "popcake", category: "candybar", icon: SKETCHES.candy, name: "Popcake", price: 1500, priceLabel: "$1.500 c/u", shortDesc: "Popcake artesanal por unidad · Podés subir la deco o temática que querés.", detail: "Popcake artesanal por unidad. Podés subir la deco o temática que querés.", type: "theme_upload", adminProductId: "popcake" },
-  { id: "oreos_banadas", category: "candybar", icon: SKETCHES.candy, name: "Oreos Bañadas", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Oreos bañadas por unidad · Podés subir la deco o temática que querés.", detail: "Galletitas Oreo bañadas en chocolate por unidad. Podés subir la deco o temática que querés.", type: "theme_upload", adminProductId: "oreos_banadas" },
+  { id: "cajita_trufas_15", category: "candybar", icon: SKETCHES.candy, name: "Cajita de Trufas x15", price: 9000, priceLabel: "$9.000", shortDesc: "15 trufas artesanales · Enviá la deco o temática por WhatsApp con tu n° de pedido.", detail: "Cajita de 15 trufas artesanales. Al confirmar podrás enviar la deco o temática por WhatsApp.", type: "theme_note", adminProductId: "cajita_trufas_15" },
+  { id: "paleta_trufa", category: "candybar", icon: SKETCHES.candy, name: "Paleta Trufa", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Paleta de trufa por unidad · Enviá la deco o temática por WhatsApp con tu n° de pedido.", detail: "Paleta de trufa artesanal por unidad. Al confirmar podrás enviar la deco o temática por WhatsApp.", type: "theme_note", adminProductId: "paleta_trufa" },
+  { id: "popcake", category: "candybar", icon: SKETCHES.candy, name: "Popcake", price: 1500, priceLabel: "$1.500 c/u", shortDesc: "Popcake artesanal por unidad · Enviá la deco o temática por WhatsApp con tu n° de pedido.", detail: "Popcake artesanal por unidad. Al confirmar podrás enviar la deco o temática por WhatsApp.", type: "theme_note", adminProductId: "popcake" },
+  { id: "oreos_banadas", category: "candybar", icon: SKETCHES.candy, name: "Oreos Bañadas", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "Oreos bañadas por unidad · Enviá la deco o temática por WhatsApp con tu n° de pedido.", detail: "Galletitas Oreo bañadas en chocolate por unidad. Al confirmar podrás enviar la deco o temática por WhatsApp.", type: "theme_note", adminProductId: "oreos_banadas" },
 
   /* 5. ALFAJORES, BOCADITOS Y SHOTS */
   { id: "alfa_maicena", category: "alfajores_bocaditos_shots", icon: SKETCHES.alfajor, name: "Alfajor de Maicena x24", price: 17000, priceLabel: "$17.000", shortDesc: "24 alfajorcitos tiernos de maicena con dulce de leche y coco.", detail: "Tapitas suaves de maicena rellenas con dulce de leche y coco.", type: "simple", adminProductId: "alfa_maicena" },
@@ -145,8 +147,8 @@ const PRODUCTS = [
   { id: "shot_unidad", category: "alfajores_bocaditos_shots", icon: SKETCHES.shot, name: "Shots por unidad", price: 3000, priceLabel: "$3.000 c/u", shortDesc: "$3.000 cada unidad · Elegí cuántos querés de cada gusto.", detail: "Vasitos individuales a $3.000 c/u. Sumá o restá unidades en cada gusto según lo que quieras.", type: "shots_per_taste", adminProductId: "shot_unidad" },
 
   /* 6. COOKIES Y MUFFINS */
-  { id: "galle_deco", category: "cookies_muffins", icon: SKETCHES.cookie, name: "Cookies x12", price: 30000, priceLabel: "$30.000", shortDesc: "12 cookies de vainilla o chocolate · Podés subir la temática y decoración que querés.", detail: "12 cookies artesanales de vainilla o chocolate. Podés subir la temática y decoración que querés.", type: "cookies_upload", adminProductId: "galle_deco" },
-  { id: "cupcakes_20", category: "cookies_muffins", icon: SKETCHES.muffin, name: "Muffins / Cupcakes", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "$2.000 c/u · Podés subir la temática y decoración que querés.", detail: "Muffins / cupcakes artesanales por unidad. Podés subir la temática y decoración que querés.", type: "theme_upload", adminProductId: "cupcakes_20" }
+  { id: "galle_deco", category: "cookies_muffins", icon: SKETCHES.cookie, name: "Cookies x12", price: 30000, priceLabel: "$30.000", shortDesc: "12 cookies de vainilla o chocolate · Enviá la temática por WhatsApp con tu n° de pedido.", detail: "12 cookies artesanales de vainilla o chocolate. Al confirmar podrás enviar la temática y decoración por WhatsApp.", type: "cookies_theme", adminProductId: "galle_deco" },
+  { id: "cupcakes_20", category: "cookies_muffins", icon: SKETCHES.muffin, name: "Muffins / Cupcakes", price: 2000, priceLabel: "$2.000 c/u", shortDesc: "$2.000 c/u · Enviá la temática y decoración por WhatsApp con tu n° de pedido.", detail: "Muffins / cupcakes artesanales por unidad. Al confirmar podrás enviar la temática y decoración por WhatsApp.", type: "theme_note", adminProductId: "cupcakes_20" }
 ];
 
 let currentView = "hero"; // "hero" | "sections" | "catalog"
@@ -170,6 +172,10 @@ function getShotsTotalUnits() {
 
 function hasCakeDecorationQuoteItem() {
   return cart.some(item => item.needsQuote === true);
+}
+
+function hasThemeItem() {
+  return cart.some(item => item.hasTheme === true && item.needsQuote !== true);
 }
 
 function getMinPickupDate() {
@@ -363,25 +369,17 @@ function buildCakeDecoSelectorHtml() {
     <div id="deco-quote-fields" class="hidden">
       <div class="deco-quote-box">
         <strong>Cotización de decoración con la emprendedora</strong>
-        <p>Solo en la torta se debe hablar con la emprendedora para cotizar el precio de la decoración. Subí tu inspiración acá y se enviará a Amandes Gestión; al confirmar te llevaremos al chat de WhatsApp de Amandes para terminar de organizarlo.</p>
-      </div>
-      <div class="field">
-        <label for="opt-deco-upload">Subí la inspiración de la decoración o la temática que querés</label>
-        <input type="file" id="opt-deco-upload" accept="image/*,.pdf" />
+        <p>Solo en la torta se debe hablar con la emprendedora para cotizar el precio de la decoración. Al confirmar el pedido te llevaremos a WhatsApp con el mensaje listo para que adjuntes la imagen de la temática junto con tu número de pedido.</p>
       </div>
     </div>
   `;
 }
 
-function buildThemeIncludedUploadHtml(labelText) {
+function buildThemeWhatsappInfoHtml(titleText) {
   return `
     <div class="deco-quote-box">
-      <strong>Temática y decoración</strong>
-      <p>Podés subir un archivo o imagen con la temática y decoración que querés para que quede guardada en tu pedido.</p>
-    </div>
-    <div class="field">
-      <label for="opt-theme-upload">${labelText}</label>
-      <input type="file" id="opt-theme-upload" accept="image/*,.pdf" />
+      <strong>${titleText}</strong>
+      <p>Al confirmar el pedido podrás enviar la imagen o referencia de tu temática por WhatsApp junto con el número de pedido.</p>
     </div>
   `;
 }
@@ -463,8 +461,8 @@ function openProductModal(prod) {
     renderFillingsSelects(prod.fillingsCount || 2);
   } else if (prod.type === "torta_deco_simple") {
     opts.innerHTML = buildCakeDecoSelectorHtml();
-  } else if (prod.type === "theme_upload") {
-    opts.innerHTML = buildThemeIncludedUploadHtml("Subí un archivo o imagen con la decoración o temática que querés");
+  } else if (prod.type === "theme_note") {
+    opts.innerHTML = buildThemeWhatsappInfoHtml("Decoración o temática por WhatsApp");
   } else if (prod.type === "budin_shape") {
     opts.innerHTML = `
       <div class="field">
@@ -484,7 +482,7 @@ function openProductModal(prod) {
         </select>
       </div>
     `;
-  } else if (prod.type === "cookies_upload") {
+  } else if (prod.type === "cookies_theme") {
     opts.innerHTML = `
       <div class="field">
         <label for="opt-cookie-flavor">Sabor de las galletitas</label>
@@ -493,7 +491,7 @@ function openProductModal(prod) {
           <option value="Chocolate">Chocolate</option>
         </select>
       </div>
-      ${buildThemeIncludedUploadHtml("Subí un archivo o imagen con la temática y decoración que querés")}
+      ${buildThemeWhatsappInfoHtml("Temática y decoración por WhatsApp")}
     `;
   } else if (prod.type === "bocaditos_multi") {
     const guideHtml = BOCADITO_TASTES_INFO.map(t =>
@@ -565,48 +563,7 @@ document.getElementById("pm-qty")?.addEventListener("input", refreshModalPrice);
 document.getElementById("close-pm-btn")?.addEventListener("click", () => document.getElementById("product-modal")?.classList.add("hidden"));
 document.getElementById("product-modal-bg")?.addEventListener("click", () => document.getElementById("product-modal")?.classList.add("hidden"));
 
-function fileToBase64(file) {
-  return new Promise((resolve) => {
-    if (!file) return resolve(null);
-    if (!file.type || !file.type.startsWith("image/")) {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = () => resolve(null);
-      reader.readAsDataURL(file);
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      const img = new Image();
-      img.onload = () => {
-        const MAX_SIDE = 900;
-        let { width, height } = img;
-        if (width > MAX_SIDE || height > MAX_SIDE) {
-          if (width > height) {
-            height = Math.round((height * MAX_SIDE) / width);
-            width = MAX_SIDE;
-          } else {
-            width = Math.round((width * MAX_SIDE) / height);
-            height = MAX_SIDE;
-          }
-        }
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL("image/jpeg", 0.72));
-      };
-      img.onerror = () => resolve(ev.target.result);
-      img.src = ev.target.result;
-    };
-    reader.onerror = () => resolve(null);
-    reader.readAsDataURL(file);
-  });
-}
-
-document.getElementById("confirm-add-btn")?.addEventListener("click", async () => {
+document.getElementById("confirm-add-btn")?.addEventListener("click", () => {
   if (!activeProd) return;
   const notes = document.getElementById("pm-notes")?.value.trim() || "";
 
@@ -629,11 +586,9 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", async () =
       qty: totalShots,
       totalPrice: totalShots * SHOT_UNIT_PRICE,
       needsQuote: false,
+      hasTheme: false,
       details,
-      notes,
-      designImage: null,
-      designFileName: null,
-      designFileType: null
+      notes
     });
 
     document.getElementById("product-modal")?.classList.add("hidden");
@@ -645,10 +600,8 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", async () =
   let title = activeProd.name;
   let details = "";
   let adminProductId = activeProd.adminProductId || null;
-  let designImage = null;
-  let designFileName = null;
-  let designFileType = null;
   let needsQuote = false;
+  let hasTheme = false;
   let totalPrice = activeProd.price * qty;
 
   if (activeProd.type === "torta_deco_box") {
@@ -667,13 +620,7 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", async () =
     if (decoLevel === "developed") {
       needsQuote = true;
       totalPrice = 0;
-      const decoFile = document.getElementById("opt-deco-upload")?.files?.[0] || null;
-      if (decoFile) {
-        designImage = await fileToBase64(decoFile);
-        designFileName = decoFile.name;
-        designFileType = decoFile.type || "";
-      }
-      details = `${fc} rellenos: ${chosen.join(" + ")} · Decoración a cotizar con la emprendedora${decoFile ? ` · Archivo: ${decoFile.name}` : ""}`;
+      details = `${fc} rellenos: ${chosen.join(" + ")} · Decoración a cotizar (enviar temática por WhatsApp)`;
     } else {
       details = `${fc} rellenos: ${chosen.join(" + ")} · Decorado básico liso`;
     }
@@ -682,24 +629,13 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", async () =
     if (decoLevel === "developed") {
       needsQuote = true;
       totalPrice = 0;
-      const decoFile = document.getElementById("opt-deco-upload")?.files?.[0] || null;
-      if (decoFile) {
-        designImage = await fileToBase64(decoFile);
-        designFileName = decoFile.name;
-        designFileType = decoFile.type || "";
-      }
-      details = `Decoración a cotizar con la emprendedora${decoFile ? ` · Archivo: ${decoFile.name}` : ""}`;
+      details = "Decoración a cotizar (enviar temática por WhatsApp)";
     } else {
       details = "Decorado básico liso";
     }
-  } else if (activeProd.type === "theme_upload") {
-    const themeFile = document.getElementById("opt-theme-upload")?.files?.[0] || null;
-    if (themeFile) {
-      designImage = await fileToBase64(themeFile);
-      designFileName = themeFile.name;
-      designFileType = themeFile.type || "";
-    }
-    details = themeFile ? `Deco / temática: ${themeFile.name}` : "Deco o temática a elección";
+  } else if (activeProd.type === "theme_note") {
+    hasTheme = true;
+    details = "Temática / decoración a enviar por WhatsApp";
   } else if (activeProd.type === "budin_shape") {
     const shape = document.getElementById("opt-budin-shape")?.value || "Redondo";
     title = `${activeProd.name} (${shape})`;
@@ -707,17 +643,10 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", async () =
   } else if (activeProd.type === "choice") {
     const ch = document.getElementById("opt-choice")?.value || "";
     details = `${activeProd.choiceLabel || "Opción"}: ${ch}`;
-  } else if (activeProd.type === "cookies_upload") {
+  } else if (activeProd.type === "cookies_theme") {
+    hasTheme = true;
     const flavor = document.getElementById("opt-cookie-flavor")?.value || "Vainilla";
-    const file = document.getElementById("opt-theme-upload")?.files?.[0] || null;
-    const parts = [`Sabor: ${flavor}`];
-    if (file) {
-      designImage = await fileToBase64(file);
-      designFileName = file.name;
-      designFileType = file.type || "";
-      parts.push(`Temática y decoración: ${file.name}`);
-    }
-    details = parts.join(" · ");
+    details = `Sabor: ${flavor} · Temática por WhatsApp`;
   } else if (activeProd.type === "bocaditos_multi") {
     details = `Gustos (${selectedBocaditoTastes.length}/3): ${selectedBocaditoTastes.join(", ")}`;
   }
@@ -731,11 +660,9 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", async () =
     qty,
     totalPrice,
     needsQuote,
+    hasTheme,
     details,
-    notes,
-    designImage,
-    designFileName,
-    designFileType
+    notes
   });
 
   document.getElementById("product-modal")?.classList.add("hidden");
@@ -937,7 +864,6 @@ function updateCheckoutTotals() {
   document.getElementById("transfer-box")?.classList.toggle("hidden", isCash);
   document.getElementById("pay-card-transfer")?.classList.toggle("active", !isCash);
   document.getElementById("pay-card-cash")?.classList.toggle("active", isCash);
-  document.getElementById("receipt-error")?.classList.add("hidden");
 }
 
 document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
@@ -977,20 +903,8 @@ function saveLocalInboxBackup(orderObj) {
     const idx = list.findIndex(x => x.id === orderObj.id);
     if (idx >= 0) list[idx] = orderObj;
     else list.unshift(orderObj);
-    try {
-      localStorage.setItem(LOCAL_INBOX_KEY, JSON.stringify(list));
-    } catch (_quotaErr) {
-      list = list.slice(0, 3).map((item, i) =>
-        i === 0
-          ? item
-          : {
-              ...item,
-              receiptData: null,
-              items: (item.items || []).map(it => ({ ...it, designImage: null }))
-            }
-      );
-      localStorage.setItem(LOCAL_INBOX_KEY, JSON.stringify(list));
-    }
+    list = list.slice(0, 15);
+    localStorage.setItem(LOCAL_INBOX_KEY, JSON.stringify(list));
   } catch (_e) {}
 }
 
@@ -1015,22 +929,44 @@ async function sendOrderToSupabaseInbox(orderId, payloadOrder) {
   }
 }
 
+function buildWhatsappOrderMessage({ orderId, clientName, clientPhone, dateLabel, shift, lines, method, finalTotal, quoteOnly, hasTheme }) {
+  const headerLines = [];
+
+  if (quoteOnly) {
+    headerLines.push(CAKE_QUOTE_WHATSAPP_TEXT);
+  }
+  if (hasTheme) {
+    headerLines.push(THEME_WHATSAPP_TEXT);
+  }
+  if (!quoteOnly && method === "Transferencia Bancaria") {
+    headerLines.push(RECEIPT_WHATSAPP_TEXT);
+  }
+  if (headerLines.length === 0) {
+    headerLines.push(`Hola AMANDES, acabo de realizar mi pedido (${orderId}):`);
+  }
+
+  const totalText = quoteOnly ? "Decoración a cotizar" : formatARS(finalTotal);
+
+  return [
+    headerLines.join("\n"),
+    "",
+    `Pedido: ${orderId}`,
+    `Cliente: ${clientName} (${clientPhone})`,
+    `Retiro: ${dateLabel} · ${shift}`,
+    `Pago: ${method} · Total: ${totalText}`,
+    "Detalle:",
+    lines
+  ].join("\n");
+}
+
 document.getElementById("checkout-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (cart.length === 0) return;
 
   const quoteOnly = hasCakeDecorationQuoteItem();
+  const themePresent = hasThemeItem();
   const method = getSelectedPaymentMethod();
-  const isTransferWithReceipt = !quoteOnly && method === "Transferencia Bancaria";
-  const receiptFile = document.getElementById("receipt-file")?.files?.[0] || null;
-  const receiptError = document.getElementById("receipt-error");
-
-  if (isTransferWithReceipt && !receiptFile) {
-    receiptError?.classList.remove("hidden");
-    document.getElementById("receipt-file")?.focus();
-    return;
-  }
-  receiptError?.classList.add("hidden");
+  const isTransfer = !quoteOnly && method === "Transferencia Bancaria";
 
   const submitBtn = document.getElementById("submit-order-btn");
   submitBtn.disabled = true;
@@ -1043,7 +979,6 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
   const clientName = document.getElementById("client-name")?.value.trim() || "";
   const clientPhone = document.getElementById("client-phone")?.value.trim() || "";
   const dateLabel = formatDateAR(selectedDateISO);
-  const receiptData = isTransferWithReceipt ? await fileToBase64(receiptFile) : null;
   const orderId = "WEB-" + Date.now().toString().slice(-6);
 
   const mappedItems = cart.map(i => ({
@@ -1052,11 +987,9 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
     qty: i.qty,
     totalPrice: i.totalPrice,
     needsQuote: Boolean(i.needsQuote),
+    hasTheme: Boolean(i.hasTheme),
     details: i.details,
-    notes: i.notes || "",
-    designImage: i.designImage || null,
-    designFileName: i.designFileName || null,
-    designFileType: i.designFileType || null
+    notes: i.notes || ""
   }));
 
   const payloadOrder = {
@@ -1074,9 +1007,8 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
     finalTotal,
     profitContribution: quoteOnly ? 0 : finalTotal,
     requiresQuote: quoteOnly,
+    hasTheme: themePresent,
     paymentMethod: method,
-    receiptData,
-    receiptName: receiptFile ? receiptFile.name : null,
     status: quoteOnly ? "A cotizar" : "Pendiente",
     stockDeducted: false,
     saleRegistered: false
@@ -1089,9 +1021,18 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
   submitBtn.textContent = quoteOnly ? "Confirmar e ir a WhatsApp" : "Confirmar pedido";
 
   const lines = mappedItems.map(i => `- ${i.qty}x ${i.title} (${i.details || "Selección clásica"})`).join("\n");
-  const waMessage = quoteOnly
-    ? `${QUOTE_WHATSAPP_TEXT}\n\nPedido ${orderId} - ${clientName} (${clientPhone}):\n${lines}\nRetiro: ${dateLabel} · ${selectedShift}`
-    : `Hola AMANDES, acabo de realizar mi pedido (${orderId}):\n${lines}\nRetiro: ${dateLabel} · ${selectedShift}\nPago: ${method} · Total: ${formatARS(finalTotal)}\nSoy ${clientName}`;
+  const waMessage = buildWhatsappOrderMessage({
+    orderId,
+    clientName,
+    clientPhone,
+    dateLabel,
+    shift: selectedShift,
+    lines,
+    method,
+    finalTotal,
+    quoteOnly,
+    hasTheme: themePresent
+  });
 
   const directWaLink = waUrl(waMessage);
   document.getElementById("friend-phone-label").textContent = AMANDES_PHONE_DISPLAY;
@@ -1100,10 +1041,10 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
   const transferPendingBanner = document.getElementById("transfer-pending-banner");
   const transferPendingText = document.getElementById("transfer-pending-text");
 
-  if (isTransferWithReceipt) {
+  if (isTransfer) {
     transferPendingBanner?.classList.remove("hidden");
     if (transferPendingText) {
-      transferPendingText.textContent = `Tu pedido ${orderId} está pendiente. Comprobante subido (${receiptFile.name}). Amandes se comunicará al ${clientPhone || "número ingresado"} al verificar el pago.`;
+      transferPendingText.textContent = `Tu pedido ${orderId} está pendiente. Enviá el comprobante por WhatsApp indicando el número ${orderId}.`;
     }
   } else {
     transferPendingBanner?.classList.add("hidden");
@@ -1115,7 +1056,7 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
 
   if (quoteOnly) {
     document.getElementById("done-summary-msg").textContent =
-      `Pedido ${orderId} enviado a Amandes Gestión. Podés abrir el chat de WhatsApp de Amandes con el botón de abajo para terminar de organizarlo.`;
+      `Pedido ${orderId} enviado a Amandes Gestión. Se abrió WhatsApp con el mensaje listo para que adjuntes la imagen de la temática.`;
   } else {
     document.getElementById("done-summary-msg").textContent =
       `Pedido ${orderId} · Retiro el ${dateLabel} en ${selectedShift} · Total ${formatARS(finalTotal)} (${method})${syncedCloud ? " · Enviado a Amandes Gestión" : ""}.`;
@@ -1126,7 +1067,8 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
   document.getElementById("checkout-form")?.classList.add("hidden");
   document.getElementById("checkout-done")?.classList.remove("hidden");
 
-  if (quoteOnly) {
+  const shouldOpenWa = quoteOnly || themePresent || isTransfer;
+  if (shouldOpenWa) {
     window.open(directWaLink, "_blank", "noopener");
   }
 });
