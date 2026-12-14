@@ -582,6 +582,184 @@ const customizerModal = document.getElementById("customizer-modal");
 
 let currentSectionId = null;
 
+/* ================= MODAL PARA AGREGAR / EDITAR RECETA DE PRODUCTO ================= */
+let recipeModal = null;
+let activeRecipeProductId = null;
+let activeRecipeFilterCat = "all";
+
+function ensureRecipeModal() {
+  if (recipeModal) return;
+
+  recipeModal = document.createElement("div");
+  recipeModal.id = "product-recipe-modal";
+  recipeModal.className = "modal hidden";
+  recipeModal.style.cssText = "position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;";
+  recipeModal.innerHTML = `
+    <div id="recipe-modal-backdrop" style="position:fixed; inset:0; background:rgba(0,0,0,0.55); backdrop-filter:blur(2px);"></div>
+    <div style="position:relative; z-index:2; width:100%; max-width:580px; max-height:90vh; overflow-y:auto; background:var(--surface-white, #fff); color:var(--text-main, #1f2937); border:2px solid var(--border-card, #cbd5e1); border-radius:16px; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1.5px solid var(--border-card, #e5e7eb);">
+        <div>
+          <h2 id="recipe-modal-title" style="margin:0; font-size:1.15rem; color:var(--military-primary, #3b4d20);">Receta del producto</h2>
+          <p id="recipe-modal-subtitle" style="margin:2px 0 0; font-size:0.86rem; color:var(--text-muted, #6b7280);"></p>
+        </div>
+        <button type="button" id="close-recipe-modal-btn" aria-label="Cerrar" style="width:34px; height:34px; border-radius:8px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--bg-yellow-light, #fefbe8); color:var(--text-main, #111); font-weight:700; cursor:pointer;">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 120px auto; gap:8px; align-items:end; margin-bottom:14px;">
+        <div class="field" style="margin:0;">
+          <label for="recipe-raw-select" style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Insumo / Materia prima</label>
+          <select id="recipe-raw-select" style="width:100%; padding:9px 10px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);"></select>
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="recipe-raw-qty" style="display:block; font-weight:600; font-size:0.88rem; margin-bottom:4px;">Cantidad</label>
+          <input type="number" id="recipe-raw-qty" min="0.01" step="any" placeholder="Ej: 150" style="width:100%; padding:9px 10px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);" />
+        </div>
+        <button type="button" id="recipe-add-ing-btn" class="btn-military" style="padding:9px 14px; border-radius:10px; cursor:pointer; font-weight:600;">+ Agregar</button>
+      </div>
+
+      <div id="recipe-ingredients-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
+
+      <div id="recipe-live-summary" class="cost-badge-row" style="margin-bottom:14px;"></div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" id="recipe-cancel-btn" class="btn-gray" style="padding:9px 14px; border-radius:10px; cursor:pointer;">Cancelar</button>
+        <button type="button" id="recipe-save-btn" class="btn-military" style="padding:9px 16px; border-radius:10px; cursor:pointer; font-weight:600;">Guardar receta</button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(recipeModal);
+
+  const closeModal = () => {
+    recipeModal?.classList.add("hidden");
+    activeRecipeProductId = null;
+  };
+
+  document.getElementById("close-recipe-modal-btn")?.addEventListener("click", closeModal);
+  document.getElementById("recipe-cancel-btn")?.addEventListener("click", closeModal);
+  document.getElementById("recipe-modal-backdrop")?.addEventListener("click", closeModal);
+
+  document.getElementById("recipe-add-ing-btn")?.addEventListener("click", () => {
+    const rawSelect = document.getElementById("recipe-raw-select");
+    const qtyInput = document.getElementById("recipe-raw-qty");
+    const rawId = rawSelect?.value || "";
+    const qty = Number(qtyInput?.value || 0);
+    if (!rawId || qty <= 0) {
+      alert("Elegí un insumo y cargá una cantidad mayor a 0.");
+      return;
+    }
+
+    const currentDraft = recipeModal._draftIngredients || [];
+    const existing = currentDraft.find(item => item.rawId === rawId);
+    if (existing) {
+      existing.qty = Number(existing.qty || 0) + qty;
+    } else {
+      currentDraft.push({ rawId, qty });
+    }
+    recipeModal._draftIngredients = currentDraft;
+    if (qtyInput) qtyInput.value = "";
+    renderRecipeModalRows();
+  });
+
+  document.getElementById("recipe-save-btn")?.addEventListener("click", () => {
+    if (!activeRecipeProductId) return;
+    const draft = Array.isArray(recipeModal._draftIngredients) ? recipeModal._draftIngredients : [];
+    const updated = getProducts().map(p =>
+      p.id === activeRecipeProductId ? { ...p, ingredients: draft } : p
+    );
+    saveProducts(updated);
+    pushLocalStateToCloud();
+    closeModal();
+    renderProductsCostList(activeRecipeFilterCat);
+  });
+}
+
+function renderRecipeModalRows() {
+  if (!recipeModal || !activeRecipeProductId) return;
+  const rawList = getRawMaterials();
+  const prod = getProducts().find(p => p.id === activeRecipeProductId);
+  const draft = Array.isArray(recipeModal._draftIngredients) ? recipeModal._draftIngredients : [];
+  const listEl = document.getElementById("recipe-ingredients-list");
+  const summaryEl = document.getElementById("recipe-live-summary");
+  if (!listEl) return;
+
+  if (draft.length === 0) {
+    listEl.innerHTML = `<div class="product-item-box" style="color:var(--text-muted);">Este producto todavía no tiene ingredientes en su receta. Agregá uno arriba.</div>`;
+  } else {
+    listEl.innerHTML = "";
+    draft.forEach((ing, idx) => {
+      const raw = rawList.find(r => r.id === ing.rawId);
+      const unitLabel = raw?.unit || "g";
+      const rowCost = raw ? getUnitCost(raw) * Number(ing.qty || 0) : 0;
+
+      const row = document.createElement("div");
+      row.className = "product-item-box";
+      row.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;";
+      row.innerHTML = `
+        <div>
+          <strong>${escapeHtml(raw ? raw.name : ing.rawId)}</strong> · <span>${formatARS(rowCost)}</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <input type="number" class="rec-qty-inp" min="0.01" step="any" value="${Number(ing.qty || 0)}" style="width:90px; padding:5px 8px; border-radius:8px; border:1.5px solid var(--border-card);" />
+          <span style="font-size:0.85rem; color:var(--text-muted);">${escapeHtml(unitLabel)}</span>
+          <button type="button" class="btn-danger rec-del-btn" style="padding:5px 10px; font-size:0.8rem;">Quitar</button>
+        </div>
+      `;
+
+      row.querySelector(".rec-qty-inp")?.addEventListener("change", (ev) => {
+        const val = Math.max(0.01, Number(ev.target.value || 0.01));
+        recipeModal._draftIngredients[idx].qty = val;
+        renderRecipeModalRows();
+      });
+
+      row.querySelector(".rec-del-btn")?.addEventListener("click", () => {
+        recipeModal._draftIngredients.splice(idx, 1);
+        renderRecipeModalRows();
+      });
+
+      listEl.appendChild(row);
+    });
+  }
+
+  if (prod && summaryEl) {
+    const previewProd = { ...prod, ingredients: draft };
+    const calc = calculateProductCosts(previewProd, rawList);
+    summaryEl.innerHTML = `
+      <div class="cost-pill">Materia prima: <strong>${formatARS(calc.ingredientsCost)}</strong></div>
+      <div class="cost-pill">Empaque: <strong>${formatARS(calc.packaging)}</strong></div>
+      <div class="cost-pill">Costo total: <strong>${formatARS(calc.totalCost)}</strong></div>
+      <div class="cost-pill">Sugerido (×${prod.multiplier || 2.5}): <strong>${formatARS(calc.suggestedPrice)}</strong></div>
+    `;
+  }
+}
+
+function openProductRecipeModal(prod) {
+  ensureRecipeModal();
+  activeRecipeProductId = prod.id;
+  const rawList = getRawMaterials();
+  recipeModal._draftIngredients = (prod.ingredients || []).map(ing => ({
+    rawId: ing.rawId,
+    qty: Number(ing.qty || 0)
+  }));
+
+  const titleEl = document.getElementById("recipe-modal-title");
+  const subEl = document.getElementById("recipe-modal-subtitle");
+  const rawSel = document.getElementById("recipe-raw-select");
+  const qtyInp = document.getElementById("recipe-raw-qty");
+
+  if (titleEl) titleEl.textContent = `Receta: ${prod.name}`;
+  if (subEl) subEl.textContent = "Agregá, editá o quitá ingredientes y cantidades para recalcular el costo automáticamente.";
+  if (qtyInp) qtyInp.value = "";
+  if (rawSel) {
+    rawSel.innerHTML = rawList
+      .map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)} (${escapeHtml(r.unit || "g")} · ${formatARS(getUnitCost(r))}/${escapeHtml(r.unit || "g")})</option>`)
+      .join("");
+  }
+
+  renderRecipeModalRows();
+  recipeModal?.classList.remove("hidden");
+}
+
 /* ================= MODAL UNIVERSAL CON BOTÓN LÁPIZ (✏️) ================= */
 let editOrderModal = null;
 let editOrderForm = null;
@@ -1340,6 +1518,7 @@ rawForm?.addEventListener("submit", (e) => {
 /* ================= 3. PRODUCTOS Y COSTOS ================= */
 function renderProductosSection() {
   if (!detailAdminContent) return;
+  activeRecipeFilterCat = "all";
   detailAdminContent.innerHTML = `
     <div class="sub-tabs-row" id="prod-filter-tabs">
       <button type="button" class="sub-tab-btn active" data-cat="all">Todos</button>
@@ -1356,7 +1535,8 @@ function renderProductosSection() {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#prod-filter-tabs .sub-tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      renderProductsCostList(btn.dataset.cat);
+      activeRecipeFilterCat = btn.dataset.cat || "all";
+      renderProductsCostList(activeRecipeFilterCat);
     });
   });
 
@@ -1366,29 +1546,33 @@ function renderProductosSection() {
 function renderProductsCostList(catFilter) {
   const container = document.getElementById("products-cost-stack");
   if (!container) return;
+  activeRecipeFilterCat = catFilter || "all";
   const rawList = getRawMaterials();
-  const products = getProducts().filter(p => catFilter === "all" || p.category === catFilter);
+  const products = getProducts().filter(p => activeRecipeFilterCat === "all" || p.category === activeRecipeFilterCat);
 
   container.innerHTML = "";
   products.forEach(prod => {
     const calc = calculateProductCosts(prod, rawList);
-    const ingLines = (prod.ingredients || []).map(ing => {
-      const raw = rawList.find(r => r.id === ing.rawId);
-      const ingCost = raw ? getUnitCost(raw) * Number(ing.qty || 0) : 0;
-      return `• ${raw ? raw.name : ing.rawId}: <strong>${ing.qty}${raw?.unit || "g"}</strong> (${formatARS(ingCost)})`;
-    }).join("<br>");
+    const hasRecipe = Array.isArray(prod.ingredients) && prod.ingredients.length > 0;
+    const ingLines = hasRecipe
+      ? prod.ingredients.map(ing => {
+          const raw = rawList.find(r => r.id === ing.rawId);
+          const ingCost = raw ? getUnitCost(raw) * Number(ing.qty || 0) : 0;
+          return `• ${escapeHtml(raw ? raw.name : ing.rawId)}: <strong>${escapeHtml(ing.qty)}${escapeHtml(raw?.unit || "g")}</strong> (${formatARS(ingCost)})`;
+        }).join("<br>")
+      : "Sin receta cargada";
 
     const card = document.createElement("div");
     card.className = "admin-card";
     card.innerHTML = `
       <div class="card-header">
-        <span class="card-title">${prod.name}</span>
+        <span class="card-title">${escapeHtml(prod.name)}</span>
         <span>${calc.needsIncrease
           ? `<span class="stock-alert">Costo supera el precio de venta</span>`
           : `<span class="stock-ok">Ganancia neta: ${formatARS(calc.netProfit)}</span>`}</span>
       </div>
       <div class="card-body">
-        <div class="product-item-box">${ingLines || "Sin ingredientes cargados"}</div>
+        <div class="product-item-box">${ingLines}</div>
         <div class="cost-badge-row">
           <div class="cost-pill">Materia prima: <strong>${formatARS(calc.ingredientsCost)}</strong></div>
           <div class="cost-pill">Empaque: <strong>${formatARS(calc.packaging)}</strong></div>
@@ -1403,11 +1587,16 @@ function renderProductsCostList(catFilter) {
           <label style="font-size:0.9rem;">Precio venta ($):
             <input type="number" class="inp-price" value="${prod.currentPrice}" min="0" step="any" style="width:120px; padding:6px; border-radius:8px; border:1.5px solid var(--border-card);" />
           </label>
+          <button type="button" class="btn-gray btn-edit-recipe" style="padding:7px 14px; font-size:0.88rem;">${hasRecipe ? "Cambiar receta" : "+ Agregar receta"}</button>
           <button type="button" class="btn-military btn-save-prod" style="padding:7px 14px; font-size:0.88rem;">Guardar</button>
           <button type="button" class="btn-gray btn-apply-sug" style="padding:7px 14px; font-size:0.88rem;">Sugerido (×${prod.multiplier}: ${formatARS(calc.suggestedPrice)})</button>
         </div>
       </div>
     `;
+
+    card.querySelector(".btn-edit-recipe")?.addEventListener("click", () => {
+      openProductRecipeModal(prod);
+    });
 
     card.querySelector(".btn-save-prod")?.addEventListener("click", () => {
       const newPack = Number(card.querySelector(".inp-pack")?.value || 0);
@@ -1415,14 +1604,14 @@ function renderProductsCostList(catFilter) {
       const updated = getProducts().map(p => p.id === prod.id ? { ...p, packagingCost: newPack, currentPrice: newPrice } : p);
       saveProducts(updated);
       pushLocalStateToCloud();
-      renderProductsCostList(catFilter);
+      renderProductsCostList(activeRecipeFilterCat);
     });
 
     card.querySelector(".btn-apply-sug")?.addEventListener("click", () => {
       const updated = getProducts().map(p => p.id === prod.id ? { ...p, currentPrice: Math.round(calc.suggestedPrice) } : p);
       saveProducts(updated);
       pushLocalStateToCloud();
-      renderProductsCostList(catFilter);
+      renderProductsCostList(activeRecipeFilterCat);
     });
 
     container.appendChild(card);
