@@ -4,7 +4,7 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_41CWzPnVzhmP9_e_1VvAyg_t6cckxoy
 const AMANDES_WHATSAPP_NUMBER = "221 3606564";
 const AMANDES_PHONE_DISPLAY = "221 3606564";
 const AMANDES_ALIAS = "AMANDES.PASTELERIA";
-const QUOTE_WHATSAPP_TEXT = "Hola que tal, quisiera saber la cotizacion de mi pedido con este tipo de decoracion";
+const QUOTE_WHATSAPP_TEXT = "Hola que tal, me gustaria saber la cotizacion de mi pedido con este tipo de decoracion/ tematica.";
 const LOCAL_INBOX_KEY = "amandes_orders_inbox_local";
 const SHOT_UNIT_PRICE = 3000;
 
