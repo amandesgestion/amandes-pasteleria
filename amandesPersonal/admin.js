@@ -196,6 +196,14 @@ function isCashMethod(methodStr) {
   return String(methodStr || "").toLowerCase().includes("efectivo");
 }
 
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 /* ================= SINCRONIZACIÓN NUBE SUPABASE ================= */
 function applyPayloadToLocal(p) {
   if (!p || typeof p !== "object") return;
@@ -752,6 +760,101 @@ function renderPedidosSection() {
   renderOrdersList();
 }
 
+function getOrderClarifications(order) {
+  const list = [];
+  (order.items || []).forEach(item => {
+    if (item.notes && String(item.notes).trim()) {
+      list.push({ itemTitle: item.title || "Producto", text: String(item.notes).trim() });
+    }
+  });
+  if (order.notes && String(order.notes).trim() && list.length === 0) {
+    list.push({ itemTitle: "Pedido general", text: String(order.notes).trim() });
+  }
+  return list;
+}
+
+function getOrderUploadedFiles(order) {
+  const files = [];
+  (order.items || []).forEach(item => {
+    const dataUrl = item.designImage || item.imageBase64 || null;
+    if (dataUrl) {
+      files.push({
+        itemTitle: item.title || "Producto",
+        fileName: item.designFileName || item.attachmentName || "imagen_cliente",
+        fileType: item.designFileType || "",
+        dataUrl
+      });
+    }
+  });
+  if (files.length === 0 && Array.isArray(order.uploadedImages)) {
+    order.uploadedImages.forEach(img => {
+      if (img?.imageBase64) {
+        files.push({
+          itemTitle: img.itemTitle || "Producto",
+          fileName: img.fileName || "imagen_cliente",
+          fileType: img.fileType || "",
+          dataUrl: img.imageBase64
+        });
+      }
+    });
+  }
+  return files;
+}
+
+function openOrderDetailModal(order) {
+  if (!receiptModal || !receiptModalBody) return;
+
+  const clarifications = getOrderClarifications(order);
+  const uploadedFiles = getOrderUploadedFiles(order);
+
+  const itemsHtml = (order.items || []).map(i => `
+    <div class="product-item-box">
+      <strong>• ${escapeHtml(i.qty || 1)}x ${escapeHtml(i.title || "Pedido")}</strong><br>
+      <span>${escapeHtml(i.details || "Selección clásica").replace(/\n/g, "<br>")}</span>
+      ${i.notes ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border-card);"><strong>Aclaración:</strong> ${escapeHtml(i.notes)}</div>` : ""}
+    </div>
+  `).join("");
+
+  const clarificationsHtml = clarifications.length > 0
+    ? clarifications.map(c => `
+        <div class="product-item-box">
+          <strong>${escapeHtml(c.itemTitle)}:</strong> ${escapeHtml(c.text)}
+        </div>
+      `).join("")
+    : `<p style="color:var(--text-muted); font-size:0.92rem;">Sin aclaraciones adicionales del cliente.</p>`;
+
+  const filesHtml = uploadedFiles.length > 0
+    ? uploadedFiles.map(f => {
+        const isImage = String(f.dataUrl).startsWith("data:image/") || String(f.fileType).startsWith("image/");
+        return `
+          <div class="product-item-box" style="margin-top:10px;">
+            <p style="margin-bottom:8px;"><strong>Producto:</strong> ${escapeHtml(f.itemTitle)} · <small>${escapeHtml(f.fileName)}</small></p>
+            ${isImage
+              ? `<img src="${f.dataUrl}" alt="${escapeHtml(f.fileName)}" style="max-width:100%; border-radius:10px; max-height:340px; display:block;" />`
+              : `<a href="${f.dataUrl}" download="${escapeHtml(f.fileName)}" class="btn-military" style="text-decoration:none; display:inline-block;">Descargar archivo (${escapeHtml(f.fileName)})</a>`
+            }
+          </div>
+        `;
+      }).join("")
+    : `<p style="color:var(--text-muted); font-size:0.92rem;">El cliente no subió ninguna foto o archivo en este pedido.</p>`;
+
+  receiptModalBody.innerHTML = `
+    <p><strong>Pedido:</strong> ${escapeHtml(order.id)}</p>
+    <p><strong>Cliente:</strong> ${escapeHtml(order.clientName || "Cliente")} · <strong>Tel:</strong> ${escapeHtml(order.clientPhone || "-")}</p>
+    <p><strong>Entrega:</strong> ${escapeHtml(order.deliveryDateLabel || order.deliveryDateISO || "A coordinar")} (${escapeHtml(order.deliverySlot || "")})</p>
+    <p><strong>Pago:</strong> ${escapeHtml(order.paymentMethod || "A convenir")} · <strong>Total:</strong> ${order.requiresQuote ? "A cotizar" : formatARS(order.finalTotal)}</p>
+    <hr style="border:none; border-top:1.5px solid var(--border-card); margin:12px 0;" />
+    <h4 style="color:var(--military-primary); margin-bottom:8px;">Productos del pedido</h4>
+    ${itemsHtml || `<p style="color:var(--text-muted);">Sin ítems detallados.</p>`}
+    <h4 style="color:var(--military-primary); margin:14px 0 8px;">Aclaraciones del cliente</h4>
+    ${clarificationsHtml}
+    <h4 style="color:var(--military-primary); margin:14px 0 8px;">Foto / archivo subido por el cliente</h4>
+    ${filesHtml}
+  `;
+
+  receiptModal.classList.remove("hidden");
+}
+
 function renderOrdersList() {
   const container = document.getElementById("orders-container");
   if (!container) return;
@@ -767,18 +870,19 @@ function renderOrdersList() {
     const isHighlighted = currentStatus !== "Pendiente";
     const isManual = String(order.id).startsWith("MAN-");
     const isWeb = order.source === "web_clientes" || String(order.id).startsWith("WEB-");
-    const designItem = (order.items || []).find(i => i.designImage);
+    const hasFiles = getOrderUploadedFiles(order).length > 0;
+    const hasNotes = getOrderClarifications(order).length > 0;
 
     const card = document.createElement("div");
     card.className = `admin-card ${isHighlighted ? "card-highlighted" : ""}`;
     card.innerHTML = `
       <div class="card-header">
-        <span class="card-title">${order.id} — ${order.clientName || "Cliente"} (${order.clientPhone || ""}) ${isWeb ? `<span class="stock-ok" style="margin-left:6px;">Web Clientes</span>` : ""}</span>
-        <span class="card-subtitle">Entrega: ${order.deliveryDateLabel || order.deliveryDateISO || "A coordinar"} (${order.deliverySlot || ""})</span>
+        <span class="card-title">${escapeHtml(order.id)} — ${escapeHtml(order.clientName || "Cliente")} (${escapeHtml(order.clientPhone || "")}) ${isWeb ? `<span class="stock-ok" style="margin-left:6px;">Web Clientes</span>` : ""}</span>
+        <span class="card-subtitle">Entrega: ${escapeHtml(order.deliveryDateLabel || order.deliveryDateISO || "A coordinar")} (${escapeHtml(order.deliverySlot || "")})</span>
       </div>
       <div class="card-body">
-        <p><strong>Pago:</strong> ${order.paymentMethod || "A convenir"} — <strong>Total / Venta: ${order.requiresQuote ? "A cotizar" : formatARS(order.finalTotal)}</strong> ${order.stockDeducted ? "· <small>Stock descontado</small>" : ""}</p>
-        ${(order.items || []).map(i => `<div class="product-item-box">• ${i.qty || 1}x ${i.title || "Pedido"}<br>${String(i.details || "").replace(/\n/g, "<br>")}</div>`).join("")}
+        <p><strong>Pago:</strong> ${escapeHtml(order.paymentMethod || "A convenir")} — <strong>Total / Venta: ${order.requiresQuote ? "A cotizar" : formatARS(order.finalTotal)}</strong> ${order.stockDeducted ? "· <small>Stock descontado</small>" : ""} ${hasFiles ? "· <small>Con foto/archivo</small>" : ""} ${hasNotes ? "· <small>Con aclaración</small>" : ""}</p>
+        ${(order.items || []).map(i => `<div class="product-item-box">• ${escapeHtml(i.qty || 1)}x ${escapeHtml(i.title || "Pedido")}<br>${escapeHtml(i.details || "").replace(/\n/g, "<br>")}</div>`).join("")}
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:10px; border-top:1.5px solid var(--border-card); flex-wrap:wrap; gap:10px;">
         <div class="order-status-buttons-grid">
@@ -787,8 +891,8 @@ function renderOrdersList() {
           ).join("")}
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          ${designItem?.designImage ? `<button type="button" class="btn-gray btn-design-img">Ver Decoración</button>` : ""}
-          ${order.receiptData ? `<button type="button" class="btn-military btn-receipt">Ver Comprobante</button>` : ""}
+          <button type="button" class="btn-military btn-order-detail">Detalle</button>
+          ${order.receiptData ? `<button type="button" class="btn-gray btn-receipt">Ver Comprobante</button>` : ""}
           ${isManual ? `<button type="button" class="btn-military btn-edit-manual" data-id="${order.id}">Editar</button>` : ""}
           <button type="button" class="btn-danger btn-del-order" data-id="${order.id}">Eliminar</button>
         </div>
@@ -804,18 +908,14 @@ function renderOrdersList() {
       });
     });
 
-    const dBtn = card.querySelector(".btn-design-img");
-    if (dBtn && designItem?.designImage && receiptModal && receiptModalBody) {
-      dBtn.addEventListener("click", () => {
-        receiptModalBody.innerHTML = `<p><strong>Decoración — Pedido:</strong> ${order.id}</p><img src="${designItem.designImage}" alt="Decoración" />`;
-        receiptModal.classList.remove("hidden");
-      });
-    }
+    card.querySelector(".btn-order-detail")?.addEventListener("click", () => {
+      openOrderDetailModal(order);
+    });
 
     const rBtn = card.querySelector(".btn-receipt");
     if (rBtn && receiptModal && receiptModalBody) {
       rBtn.addEventListener("click", () => {
-        receiptModalBody.innerHTML = `<p><strong>Pedido:</strong> ${order.id}</p><img src="${order.receiptData}" alt="Comprobante" />`;
+        receiptModalBody.innerHTML = `<p><strong>Pedido:</strong> ${escapeHtml(order.id)}</p><img src="${order.receiptData}" alt="Comprobante" />`;
         receiptModal.classList.remove("hidden");
       });
     }
@@ -1328,11 +1428,11 @@ function renderGastosSection() {
     card.className = "admin-card";
     card.innerHTML = `
       <div class="card-header">
-        <span class="card-title">${exp.concept}</span>
+        <span class="card-title">${escapeHtml(exp.concept)}</span>
         <strong style="color:var(--danger-red);">-${formatARS(exp.amount)}</strong>
       </div>
       <div class="card-body" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <span style="color:var(--text-muted); font-size:0.92rem;">Fecha: ${exp.date} · <strong>${payLabel}</strong></span>
+        <span style="color:var(--text-muted); font-size:0.92rem;">Fecha: ${escapeHtml(exp.date)} · <strong>${payLabel}</strong></span>
         <button type="button" class="btn-danger del-exp-btn" data-id="${exp.id}">Borrar</button>
       </div>
     `;
