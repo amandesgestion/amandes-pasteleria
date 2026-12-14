@@ -592,41 +592,42 @@ function ensureEditOrderModal() {
   editOrderModal = document.createElement("div");
   editOrderModal.id = "edit-any-order-modal";
   editOrderModal.className = "modal hidden";
+  editOrderModal.style.cssText = "position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px;";
   editOrderModal.innerHTML = `
-    <div class="modal-bg" id="edit-any-order-backdrop"></div>
-    <div class="modal-box">
-      <div class="modal-top">
-        <h2>✏️ Editar Pedido</h2>
-        <button type="button" id="close-edit-any-order-btn" class="btn-x" aria-label="Cerrar">✕</button>
+    <div id="edit-any-order-backdrop" style="position:fixed; inset:0; background:rgba(0,0,0,0.55); backdrop-filter:blur(2px);"></div>
+    <div style="position:relative; z-index:2; width:100%; max-width:540px; max-height:90vh; overflow-y:auto; background:var(--surface-white, #fff); color:var(--text-main, #1f2937); border:2px solid var(--border-card, #cbd5e1); border-radius:16px; padding:20px; box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; padding-bottom:10px; border-bottom:1.5px solid var(--border-card, #e5e7eb);">
+        <h2 style="margin:0; font-size:1.2rem; color:var(--military-primary, #3b4d20);">✏️ Editar Pedido</h2>
+        <button type="button" id="close-edit-any-order-btn" aria-label="Cerrar" style="width:34px; height:34px; border-radius:8px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--bg-yellow-light, #fefbe8); color:var(--text-main, #111); font-weight:700; cursor:pointer;">✕</button>
       </div>
-      <form id="edit-any-order-form">
+      <form id="edit-any-order-form" style="display:flex; flex-direction:column; gap:12px;">
         <input type="hidden" id="edit-any-order-id" />
         <div class="field">
-          <label for="edit-any-client-name">Cliente</label>
-          <input type="text" id="edit-any-client-name" required />
+          <label for="edit-any-client-name" style="display:block; font-weight:600; margin-bottom:4px;">Cliente</label>
+          <input type="text" id="edit-any-client-name" required style="width:100%; padding:9px 11px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);" />
         </div>
         <div class="field">
-          <label for="edit-any-client-phone">Teléfono</label>
-          <input type="text" id="edit-any-client-phone" />
+          <label for="edit-any-client-phone" style="display:block; font-weight:600; margin-bottom:4px;">Teléfono</label>
+          <input type="text" id="edit-any-client-phone" style="width:100%; padding:9px 11px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);" />
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div class="field">
-            <label for="edit-any-date">Fecha de entrega</label>
-            <input type="text" id="edit-any-date" placeholder="DD/MM/AAAA o AAAA-MM-DD" />
+            <label for="edit-any-date" style="display:block; font-weight:600; margin-bottom:4px;">Fecha de entrega</label>
+            <input type="text" id="edit-any-date" placeholder="DD/MM/AAAA" style="width:100%; padding:9px 11px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);" />
           </div>
           <div class="field">
-            <label for="edit-any-slot">Turno</label>
-            <input type="text" id="edit-any-slot" placeholder="TURNO MAÑANA (10 a 13 hs)" />
+            <label for="edit-any-slot" style="display:block; font-weight:600; margin-bottom:4px;">Turno</label>
+            <input type="text" id="edit-any-slot" placeholder="TURNO MAÑANA (10 a 13 hs)" style="width:100%; padding:9px 11px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);" />
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
           <div class="field">
-            <label for="edit-any-total">Precio / Total ($)</label>
-            <input type="number" id="edit-any-total" min="0" step="any" required />
+            <label for="edit-any-total" style="display:block; font-weight:600; margin-bottom:4px;">Precio / Total ($)</label>
+            <input type="number" id="edit-any-total" min="0" step="any" required style="width:100%; padding:9px 11px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);" />
           </div>
           <div class="field">
-            <label for="edit-any-payment">Método de pago</label>
-            <select id="edit-any-payment">
+            <label for="edit-any-payment" style="display:block; font-weight:600; margin-bottom:4px;">Método de pago</label>
+            <select id="edit-any-payment" style="width:100%; padding:9px 11px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);">
               <option value="Efectivo">Efectivo</option>
               <option value="Transferencia Bancaria">Transferencia Bancaria</option>
               <option value="A cotizar por WhatsApp">A cotizar por WhatsApp</option>
@@ -634,8 +635,8 @@ function ensureEditOrderModal() {
           </div>
         </div>
         <div class="field">
-          <label for="edit-any-status">Estado</label>
-          <select id="edit-any-status">
+          <label for="edit-any-status" style="display:block; font-weight:600; margin-bottom:4px;">Estado</label>
+          <select id="edit-any-status" style="width:100%; padding:9px 11px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);">
             <option value="Pendiente">Pendiente</option>
             <option value="A cotizar">A cotizar</option>
             <option value="En preparación">En preparación</option>
@@ -644,14 +645,14 @@ function ensureEditOrderModal() {
           </select>
         </div>
         <div class="field">
-          <label for="edit-any-details">Detalle del producto / decoración / sabores</label>
-          <textarea id="edit-any-details" rows="3" style="width:100%; padding:10px; border-radius:10px; border:1.5px solid var(--border-card); background:var(--surface-white); color:var(--text-main);"></textarea>
+          <label for="edit-any-details" style="display:block; font-weight:600; margin-bottom:4px;">Detalle del producto / decoración / sabores</label>
+          <textarea id="edit-any-details" rows="3" style="width:100%; padding:10px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);"></textarea>
         </div>
         <div class="field">
-          <label for="edit-any-notes">Aclaraciones / observaciones</label>
-          <input type="text" id="edit-any-notes" />
+          <label for="edit-any-notes" style="display:block; font-weight:600; margin-bottom:4px;">Aclaraciones / observaciones</label>
+          <input type="text" id="edit-any-notes" style="width:100%; padding:9px 11px; border-radius:10px; border:1.5px solid var(--border-card, #cbd5e1); background:var(--surface-white, #fff); color:var(--text-main, #111);" />
         </div>
-        <button type="submit" class="btn-navy full">Guardar cambios del pedido</button>
+        <button type="submit" class="btn-navy full" style="margin-top:4px; padding:11px 16px; border-radius:10px; cursor:pointer; font-weight:600;">Guardar cambios del pedido</button>
       </form>
     </div>
   `;
@@ -680,7 +681,9 @@ function ensureEditOrderModal() {
 
     const updated = getOrders().map(o => {
       if (o.id !== orderId) return o;
-      const items = Array.isArray(o.items) && o.items.length > 0 ? o.items.slice() : [{ title: "Pedido", qty: 1, details: "", notes: "" }];
+      const items = Array.isArray(o.items) && o.items.length > 0
+        ? o.items.slice()
+        : [{ title: "Pedido", qty: 1, details: "", notes: "" }];
       items[0] = {
         ...items[0],
         details: detailsText,
