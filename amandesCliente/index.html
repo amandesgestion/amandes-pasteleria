@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMANDES · Pastelería Artesanal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23faf6ec' stroke='%23142746' stroke-width='3'/%3E%3Cpath d='M32 14L17 50h6.5l3.3-8.5h10.4L40.5 50H47L32 14zm-3.2 22.5L32 25.2l3.2 11.3h-6.4z' fill='%23142746'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="brand-home-btn" class="brand-home-btn" aria-label="Volver al inicio de AMANDES">
+        <span class="brand-top-name">AMANDES</span>
+      </button>
+
+      <div class="header-right-actions">
+        <a href="https://www.instagram.com/amandes.pasteleria/" target="_blank" rel="noopener" class="corner-ig-link">
+          @amandes.pasteleria
+        </a>
+
+        <button type="button" id="open-cart-top-btn" class="cart-pill-btn" aria-label="Abrir Mi pedido">
+          <svg class="amandes-ispo" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 22L15 10L24 18L4 22Z" />
+            <path d="M4 22L24 18V23L4 24.5V22Z" />
+            <path d="M12.5 11.5C13.8 8.5 17.5 8.5 18.8 11.5C20.2 10.2 22.2 11.2 21.8 13.4" />
+            <line x1="27.5" y1="8" x2="27.5" y2="23" />
+            <line x1="31" y1="10.5" x2="31" y2="23" />
+          </svg>
+          <span class="cart-pill-copy">
+            <small>Mi pedido (<strong id="top-cart-count">0</strong>)</small>
+            <strong id="top-cart-total">$0</strong>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- PORTADA PRINCIPAL AL ABRIR EL LINK -->
+    <section id="hero-landing" class="hero-landing">
+      <div class="hero-card">
+        <div class="hero-emblem" aria-hidden="true">
+          <svg class="amandes-ispo-lg" viewBox="0 0 44 34" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 27L18.5 12L29.5 22L5 27Z" />
+            <path d="M5 27L29.5 22V28.5L5 30.5V27Z" />
+            <path d="M15.5 14C17 10.2 21.5 10.2 23 14C24.7 12.4 27.2 13.6 26.7 16.3" />
+            <line x1="34" y1="9.5" x2="34" y2="28.5" />
+            <line x1="38.5" y1="12.5" x2="38.5" y2="28.5" />
+          </svg>
+        </div>
+        <h1 class="hero-title">AMANDES</h1>
+        <p class="hero-subtitle">pastelería artesanal</p>
+        <button type="button" id="start-order-btn" class="btn-navy hero-cta">
+          Encargar pedido
+        </button>
+      </div>
+    </section>
+
+    <!-- LISTA VERTICAL DE LOS 6 APARTADOS -->
+    <section id="sections-view" class="sections-block hidden" aria-label="Apartados de productos">
+      <div class="sections-top-row">
+        <div>
+          <h2>Elegí un apartado</h2>
+          <span>Tocá un recuadro para ver sus productos</span>
+        </div>
+        <button type="button" id="back-to-hero-btn" class="btn-sec-sm">Inicio</button>
+      </div>
+      <div id="sections-list" class="sections-vertical-list"></div>
+    </section>
+
+    <!-- PRODUCTOS DEL APARTADO ELEGIDO -->
+    <section id="catalog-view" class="catalog-section hidden">
+      <div class="catalog-nav-bar">
+        <button type="button" id="back-to-sections-btn" class="btn-sec-sm">
+          <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>Volver a los 6 apartados</span>
+        </button>
+      </div>
+      <div class="section-banner" id="section-banner"></div>
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
+  </main>
+
+  <!-- VENTANA "MI PEDIDO" AL TOCAR ARRIBA A LA DERECHA -->
+  <div id="my-order-drawer" class="modal hidden">
+    <div class="modal-bg" id="my-order-drawer-bg"></div>
+    <div class="modal-box modal-drawer">
+      <div class="modal-top">
+        <div class="modal-prod-title">
+          <div class="pm-icon-wrap" aria-hidden="true">
+            <svg class="amandes-ispo" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 22L15 10L24 18L4 22Z" />
+              <path d="M4 22L24 18V23L4 24.5V22Z" />
+              <path d="M12.5 11.5C13.8 8.5 17.5 8.5 18.8 11.5C20.2 10.2 22.2 11.2 21.8 13.4" />
+              <line x1="27.5" y1="8" x2="27.5" y2="23" />
+              <line x1="31" y1="10.5" x2="31" y2="23" />
+            </svg>
+          </div>
+          <div>
+            <h2>Mi pedido</h2>
+            <p class="modal-subtitle">Productos seleccionados</p>
+          </div>
+        </div>
+        <button type="button" id="close-drawer-btn" class="btn-x" aria-label="Cerrar">
+          <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="17" y1="7" x2="7" y2="17" />
+            <line x1="7" y1="7" x2="17" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="drawer-order-empty" class="empty-review">
+        Todavía no seleccionaste productos. Tocá "Encargar pedido" para elegir entre los 6 apartados.
+      </div>
+
+      <div id="drawer-order-list" class="review-list hidden"></div>
+
+      <div id="drawer-order-footer" class="review-footer hidden">
+        <div class="review-subtotal">
+          <span id="drawer-subtotal-label">Total estimado</span>
+          <strong id="drawer-order-total">$0</strong>
+        </div>
+        <button type="button" id="drawer-encargar-btn" class="btn-navy full">
+          ENCARGAR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DEL PRODUCTO SELECCIONADO -->
+  <div id="product-modal" class="modal hidden">
+    <div class="modal-bg" id="product-modal-bg"></div>
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-prod-title">
+          <div id="pm-icon" class="pm-icon-wrap"></div>
+          <div>
+            <h2 id="pm-name"></h2>
+            <p id="pm-subtitle" class="modal-subtitle"></p>
+          </div>
+        </div>
+        <button type="button" id="close-pm-btn" class="btn-x" aria-label="Cerrar">
+          <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="17" y1="7" x2="7" y2="17" />
+            <line x1="7" y1="7" x2="17" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="pm-detail-card" class="recipe-card">
+        <span class="recipe-label">¿Qué contiene?</span>
+        <p id="pm-detail"></p>
+      </div>
+
+      <div id="pm-options"></div>
+
+      <div class="field">
+        <label for="pm-notes">Aclaraciones o dedicatoria (opcional)</label>
+        <input type="text" id="pm-notes" placeholder="Ej: sin nuez, dedicatoria..." />
+      </div>
+
+      <div class="qty-price-box">
+        <div>
+          <label for="pm-qty">Cantidad</label>
+          <div class="qty-stepper">
+            <button type="button" id="qty-minus" class="step-btn" aria-label="Restar">-</button>
+            <input type="number" id="pm-qty" min="1" step="1" value="1" />
+            <button type="button" id="qty-plus" class="step-btn" aria-label="Sumar">+</button>
+          </div>
+        </div>
+        <div class="price-right">
+          <span id="pm-price-label">Precio</span>
+          <strong id="pm-price-preview">$0</strong>
+        </div>
+      </div>
+
+      <button type="button" id="confirm-add-btn" class="btn-navy full">Agregar al pedido</button>
+    </div>
+  </div>
+
+  <!-- VENTANA DE DATOS, RETIRO, PAGO Y CONFIRMACIÓN -->
+  <div id="checkout-modal" class="modal hidden">
+    <div class="modal-bg" id="checkout-modal-bg"></div>
+    <div class="modal-box modal-checkout">
+      <div class="modal-top">
+        <h2 id="checkout-title">Completar encargo</h2>
+        <button type="button" id="close-checkout-btn" class="btn-x" aria-label="Cerrar">
+          <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="17" y1="7" x2="7" y2="17" />
+            <line x1="7" y1="7" x2="17" y2="17" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="checkout-form">
+        <div class="form-section">
+          <h3>Nombre, apellido y teléfono</h3>
+          <div class="field">
+            <label for="client-name">Nombre y apellido</label>
+            <input type="text" id="client-name" required placeholder="Escribí tu nombre y apellido" />
+          </div>
+          <div class="field">
+            <label for="client-phone">Número de teléfono</label>
+            <input type="tel" id="client-phone" required placeholder="Ej: 2215551234" />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Día para retirarlo (7 días después de encargarlo)</h3>
+          <p class="section-help">Seleccioná una fecha disponible en el calendario:</p>
+
+          <div class="calendar-card">
+            <div class="cal-head">
+              <button type="button" id="cal-prev-btn" class="cal-nav-btn" aria-label="Mes anterior">
+                <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <strong id="cal-month-label">Mes Año</strong>
+              <button type="button" id="cal-next-btn" class="cal-nav-btn" aria-label="Mes siguiente">
+                <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+            <div class="cal-weekdays">
+              <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span>
+            </div>
+            <div id="cal-days-grid" class="cal-days-grid"></div>
+            <div class="cal-selected-bar">
+              <span>Día elegido:</span>
+              <strong id="selected-date-text"></strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Turno para pasar a retirarlo</h3>
+          <div class="shifts-grid">
+            <button type="button" class="shift-card active" data-shift="TURNO MAÑANA (10 a 13 hs)">
+              <strong>Turno Mañana</strong>
+              <span>10 a 13 hs</span>
+            </button>
+            <button type="button" class="shift-card" data-shift="TURNO TARDE (16 a 19 hs)">
+              <strong>Turno Tarde</strong>
+              <span>16 a 19 hs</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="payment-section" class="form-section">
+          <h3>Método de pago</h3>
+          <div class="pay-options">
+            <label class="pay-radio-card" id="pay-card-cash">
+              <input type="radio" name="paymentMethod" value="Efectivo" />
+              <div>
+                <strong>Efectivo (10% de descuento)</strong>
+                <span>10% menos sobre el total</span>
+              </div>
+            </label>
+            <label class="pay-radio-card active" id="pay-card-transfer">
+              <input type="radio" name="paymentMethod" value="Transferencia Bancaria" checked />
+              <div>
+                <strong>Transferencia (precio normal)</strong>
+                <span>Enviá el comprobante por WhatsApp al confirmar</span>
+              </div>
+            </label>
+          </div>
+
+          <div id="transfer-box" class="transfer-box">
+            <div class="alias-row">
+              <span>Alias:</span>
+              <strong id="alias-display">AMANDES.PASTELERIA</strong>
+            </div>
+            <p class="section-help" style="margin-top:8px; margin-bottom:0;">
+              Al confirmar el pedido te llevaremos a WhatsApp con el mensaje listo para que adjuntes tu comprobante junto con el número de pedido.
+            </p>
+          </div>
+
+          <div class="final-totals-box">
+            <div class="tot-line">
+              <span>Precio normal</span>
+              <span id="chk-list-total">$0</span>
+            </div>
+            <div class="tot-line discount hidden" id="chk-discount-line">
+              <span>Descuento efectivo (10%)</span>
+              <span id="chk-discount-val">-$0</span>
+            </div>
+            <div class="tot-line grand">
+              <span>Total</span>
+              <strong id="chk-final-total">$0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="quote-notice-box" class="quote-notice-box hidden">
+          <strong>Decoración desarrollada a cotizar</strong>
+          <p>Tu pedido incluye una decoración desarrollada a cotizar. Al confirmar se enviará a Amandes Gestión y se abrirá WhatsApp con el mensaje listo para que adjuntes la imagen de la temática.</p>
+        </div>
+
+        <button type="submit" id="submit-order-btn" class="btn-navy full">Confirmar pedido</button>
+      </form>
+
+      <div id="checkout-done" class="hidden done-box">
+        <svg class="done-circle" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="21" cy="21" r="17" />
+          <polyline points="14 21.5 18.8 26 28 16.5" />
+        </svg>
+        <h3>Tu pedido fue realizado con éxito</h3>
+        <p id="done-summary-msg" class="done-msg"></p>
+
+        <div id="transfer-pending-banner" class="transfer-pending-card hidden">
+          <span class="transfer-pending-badge">Estado: Pendiente de verificación</span>
+          <strong class="transfer-pending-title">Comprobante por WhatsApp</strong>
+          <p id="transfer-pending-text"></p>
+        </div>
+
+        <div class="contact-friend-card">
+          <span class="contact-kicker">WhatsApp de AMANDES</span>
+          <p id="done-contact-help">Usá el botón de abajo para abrir WhatsApp con el mensaje y el detalle de tu pedido listos para adjuntar tu imagen o comprobante:</p>
+          <div class="friend-phone-line">
+            <svg class="fine-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <strong id="friend-phone-label"></strong>
+          </div>
+          <a id="done-wa-btn" href="#" target="_blank" rel="noopener" class="btn-navy full">
+            Ir a WhatsApp
+          </a>
+        </div>
+
+        <button type="button" id="done-finish-btn" class="btn-sec full" style="margin-top:10px;">Finalizar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
