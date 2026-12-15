@@ -10,7 +10,7 @@
   --ink-muted: #4c5b73;
 }
 
-* {
+- {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -23,7 +23,10 @@ html {
 
 body {
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--cream);
+  background-color: var(--cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23142746' stroke-width='0.9' stroke-linecap='round' stroke-linejoin='round' opacity='0.11'%3E%3C!-- Porción de torta --%3E%3Cpath d='M22 44 L54 32 L54 58 L22 52 Z'/%3E%3Cpath d='M22 44 L54 46'/%3E%3Cpath d='M36 39 C38 35 42 35 44 37'/%3E%3C!-- Cookie con chispas --%3E%3Ccircle cx='112' cy='38' r='13'/%3E%3Ccircle cx='108' cy='34' r='1.1' fill='%23142746'/%3E%3Ccircle cx='116' cy='36' r='1.1' fill='%23142746'/%3E%3Ccircle cx='110' cy='42' r='1.1' fill='%23142746'/%3E%3Ccircle cx='116' cy='42' r='1.1' fill='%23142746'/%3E%3C!-- Ramita con hojas ultrafinas --%3E%3Cpath d='M168 24 C174 38 182 52 188 68'/%3E%3Cpath d='M172 34 C165 32 161 36 162 40 C166 41 170 38 172 34 Z'/%3E%3Cpath d='M178 46 C185 43 190 47 189 51 C185 52 180 50 178 46 Z'/%3E%3Cpath d='M183 56 C176 55 172 59 174 63 C178 63 182 60 183 56 Z'/%3E%3C!-- Flor delicada --%3E%3Ccircle cx='44' cy='116' r='2.2'/%3E%3Cellipse cx='44' cy='108' rx='3.2' ry='5'/%3E%3Cellipse cx='44' cy='124' rx='3.2' ry='5'/%3E%3Cellipse cx='36' cy='116' rx='5' ry='3.2'/%3E%3Cellipse cx='52' cy='116' rx='5' ry='3.2'/%3E%3C!-- Muffin / Cupcake --%3E%3Cpath d='M104 106 C103 99 110 95 115 98 C119 94 126 97 125 106 Z'/%3E%3Cpath d='M106 106 L109 124 L120 124 L123 106'/%3E%3Cpath d='M111 106 L112 124 M118 106 L117 124'/%3E%3C!-- Hoja suelta y flor pequeña --%3E%3Cpath d='M174 114 C182 106 194 108 196 116 C190 123 179 122 174 114 Z'/%3E%3Cpath d='M174 114 C182 114 188 115 196 116'/%3E%3Ccircle cx='164' cy='174' r='1.8'/%3E%3Ccircle cx='164' cy='168' rx='2.6' ry='4'/%3E%3Ccircle cx='164' cy='180' rx='2.6' ry='4'/%3E%3Ccircle cx='158' cy='174' rx='4' ry='2.6'/%3E%3Ccircle cx='170' cy='174' rx='4' ry='2.6'/%3E%3C!-- Mini cookie y porción --%3E%3Ccircle cx='42' cy='182' r='10.5'/%3E%3Ccircle cx='39' cy='179' r='0.9' fill='%23142746'/%3E%3Ccircle cx='45' cy='181' r='0.9' fill='%23142746'/%3E%3Ccircle cx='42' cy='185' r='0.9' fill='%23142746'/%3E%3Cpath d='M98 178 L124 168 L124 189 L98 184 Z'/%3E%3Cpath d='M98 178 L124 180'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
   color: var(--ink);
   font-size: 1rem;
   min-height: 100vh;
