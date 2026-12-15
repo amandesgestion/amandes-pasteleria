@@ -65,49 +65,56 @@ const adminIcons = {
 
 const adminSections = [
   { id: "pedidos", title: "Pedidos y Ventas", desc: "Descuenta materia prima al tomar el pedido, conecta con clientes y permite pedidos manuales." },
-  { id: "materiaprima", title: "Materia Prima y Stock", desc: "Mantené precio mayorista, cargá cantidad comprada y mirá el stock descontado automáticamente." },
-  { id: "productos", title: "Productos y Costos", desc: "Cálculo automático según gramos de materia prima + empaque para saber costo, precio y ganancia." },
+  { id: "materiaprima", title: "Materia Prima y Stock", desc: "Mantené precio mayorista, empaques, cantidad comprada y mirá el stock descontado automáticamente." },
+  { id: "productos", title: "Productos y Costos", desc: "Cálculo automático según gramos de materia prima + empaque vinculado para saber costo, precio y ganancia." },
   { id: "gastos", title: "Gastos y Reposiciones", desc: "Anotá gastos diarios/mensuales en efectivo o transferencia y controlá el balance neto." }
 ];
 
 const defaultRawMaterials = [
-  { id: "harina_0000", name: "Harina 0000 Pigue", price: 22500, baseQty: 25000, purchasedQty: 25000, unit: "g", stock: 25000 },
-  { id: "harina_leud", name: "Harina Leudante Cañuelas", price: 6800, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000 },
-  { id: "crema_leche", name: "Crema de Leche Remolac", price: 50000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000 },
-  { id: "crema_vainilla", name: "Crema de Vainilla Rich", price: 50000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000 },
-  { id: "nuez", name: "Nuez Partida", price: 17000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000 },
-  { id: "almendras", name: "Almendras", price: 18000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000 },
-  { id: "ddl", name: "Dulce de Leche Panadero Vacalin", price: 41000, baseQty: 10000, purchasedQty: 10000, unit: "g", stock: 10000 },
-  { id: "choco_semi", name: "Chocolate Semiamargo Alpino", price: 64800, baseQty: 6000, purchasedQty: 6000, unit: "g", stock: 6000 },
-  { id: "choco_blanco", name: "Chocolate Blanco Alpino", price: 65000, baseQty: 6000, purchasedQty: 6000, unit: "g", stock: 6000 },
-  { id: "cacao_alpino", name: "Cacao Alpino", price: 6000, baseQty: 180, purchasedQty: 180, unit: "g", stock: 180 },
-  { id: "azucar", name: "Azúcar Común Cañela", price: 12000, baseQty: 10000, purchasedQty: 10000, unit: "g", stock: 10000 },
-  { id: "azucar_imp", name: "Azúcar Impalpable", price: 13000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000 },
-  { id: "manteca", name: "Manteca", price: 60000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000 },
-  { id: "huevos", name: "Huevos (Maple 30u)", price: 5000, baseQty: 30, purchasedQty: 30, unit: "u", stock: 30 },
-  { id: "vainillin", name: "Vainillín", price: 1500, baseQty: 100, purchasedQty: 100, unit: "g", stock: 100 },
-  { id: "pasta_balina", name: "Pasta Balina", price: 4500, baseQty: 500, purchasedQty: 500, unit: "g", stock: 500 },
-  { id: "leche", name: "Leche", price: 2000, baseQty: 1000, purchasedQty: 2000, unit: "g", stock: 2000 },
-  { id: "oporto", name: "Oporto", price: 8000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000 },
-  { id: "maicena", name: "Maicena", price: 15000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000 },
-  { id: "aceite", name: "Aceite", price: 3000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000 },
-  { id: "limon", name: "Limón", price: 2500, baseQty: 10, purchasedQty: 10, unit: "u", stock: 10 },
-  { id: "naranja", name: "Naranja", price: 2500, baseQty: 10, purchasedQty: 10, unit: "u", stock: 10 },
-  { id: "manzana", name: "Manzana", price: 3500, baseQty: 10, purchasedQty: 10, unit: "u", stock: 10 },
-  { id: "banana", name: "Banana", price: 3000, baseQty: 10, purchasedQty: 10, unit: "u", stock: 10 },
-  { id: "coco", name: "Coco Rallado", price: 9000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000 },
-  { id: "oreos", name: "Galletitas Oreo (Paquete)", price: 1800, baseQty: 1, purchasedQty: 10, unit: "u", stock: 10 },
-  { id: "lincoln", name: "Galletitas Lincoln (Paquete)", price: 1600, baseQty: 1, purchasedQty: 6, unit: "u", stock: 6 },
-  { id: "chocolinas", name: "Galletitas Chocolinas (Paquete)", price: 3000, baseQty: 1, purchasedQty: 6, unit: "u", stock: 6 },
-  { id: "queso_crema", name: "Queso Crema", price: 4500, baseQty: 340, purchasedQty: 1020, unit: "g", stock: 1020 },
-  { id: "pasta_bonobon", name: "Pasta Bon o Bon (Pote 300g)", price: 7000, baseQty: 300, purchasedQty: 600, unit: "g", stock: 600 },
-  { id: "bombon_bonobon", name: "Bombón Bon o Bon (Unidad)", price: 900, baseQty: 1, purchasedQty: 12, unit: "u", stock: 12 },
-  { id: "membrillo_batata", name: "Dulce Membrillo / Batata", price: 4500, baseQty: 1000, purchasedQty: 2000, unit: "g", stock: 2000 },
-  { id: "salsa_frutos", name: "Salsa de Frutos Rojos", price: 3000, baseQty: 1, purchasedQty: 4, unit: "u", stock: 4 },
-  { id: "frutillas", name: "Frutillas Frescas", price: 10000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000 },
-  { id: "durazno_lata", name: "Duraznos en Lata", price: 4000, baseQty: 1, purchasedQty: 4, unit: "u", stock: 4 },
-  { id: "franui", name: "Franui (Pote)", price: 7000, baseQty: 1, purchasedQty: 3, unit: "u", stock: 3 },
-  { id: "rocklets", name: "Rocklets / Confites", price: 9000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000 }
+  { id: "harina_0000", name: "Harina 0000 Pigue", price: 22500, baseQty: 25000, purchasedQty: 25000, unit: "g", stock: 25000, isPackaging: false },
+  { id: "harina_leud", name: "Harina Leudante Cañuelas", price: 6800, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000, isPackaging: false },
+  { id: "crema_leche", name: "Crema de Leche Remolac", price: 50000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000, isPackaging: false },
+  { id: "crema_vainilla", name: "Crema de Vainilla Rich", price: 50000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000, isPackaging: false },
+  { id: "nuez", name: "Nuez Partida", price: 17000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000, isPackaging: false },
+  { id: "almendras", name: "Almendras", price: 18000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000, isPackaging: false },
+  { id: "ddl", name: "Dulce de Leche Panadero Vacalin", price: 41000, baseQty: 10000, purchasedQty: 10000, unit: "g", stock: 10000, isPackaging: false },
+  { id: "choco_semi", name: "Chocolate Semiamargo Alpino", price: 64800, baseQty: 6000, purchasedQty: 6000, unit: "g", stock: 6000, isPackaging: false },
+  { id: "choco_blanco", name: "Chocolate Blanco Alpino", price: 65000, baseQty: 6000, purchasedQty: 6000, unit: "g", stock: 6000, isPackaging: false },
+  { id: "cacao_alpino", name: "Cacao Alpino", price: 6000, baseQty: 180, purchasedQty: 180, unit: "g", stock: 180, isPackaging: false },
+  { id: "azucar", name: "Azúcar Común Cañela", price: 12000, baseQty: 10000, purchasedQty: 10000, unit: "g", stock: 10000, isPackaging: false },
+  { id: "azucar_imp", name: "Azúcar Impalpable", price: 13000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000, isPackaging: false },
+  { id: "manteca", name: "Manteca", price: 60000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000, isPackaging: false },
+  { id: "huevos", name: "Huevos (Maple 30u)", price: 5000, baseQty: 30, purchasedQty: 30, unit: "u", stock: 30, isPackaging: false },
+  { id: "vainillin", name: "Vainillín", price: 1500, baseQty: 100, purchasedQty: 100, unit: "g", stock: 100, isPackaging: false },
+  { id: "pasta_balina", name: "Pasta Balina", price: 4500, baseQty: 500, purchasedQty: 500, unit: "g", stock: 500, isPackaging: false },
+  { id: "leche", name: "Leche", price: 2000, baseQty: 1000, purchasedQty: 2000, unit: "g", stock: 2000, isPackaging: false },
+  { id: "oporto", name: "Oporto", price: 8000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000, isPackaging: false },
+  { id: "maicena", name: "Maicena", price: 15000, baseQty: 5000, purchasedQty: 5000, unit: "g", stock: 5000, isPackaging: false },
+  { id: "aceite", name: "Aceite", price: 3000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000, isPackaging: false },
+  { id: "limon", name: "Limón", price: 2500, baseQty: 10, purchasedQty: 10, unit: "u", stock: 10, isPackaging: false },
+  { id: "naranja", name: "Naranja", price: 2500, baseQty: 10, purchasedQty: 10, unit: "u", stock: 10, isPackaging: false },
+  { id: "manzana", name: "Manzana", price: 3500, baseQty: 10, purchasedQty: 10, unit: "u", stock: 10, isPackaging: false },
+  { id: "banana", name: "Banana", price: 3000, baseQty: 10, purchasedQty: 10, unit: "u", stock: 10, isPackaging: false },
+  { id: "coco", name: "Coco Rallado", price: 9000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000, isPackaging: false },
+  { id: "oreos", name: "Galletitas Oreo (Paquete)", price: 1800, baseQty: 1, purchasedQty: 10, unit: "u", stock: 10, isPackaging: false },
+  { id: "lincoln", name: "Galletitas Lincoln (Paquete)", price: 1600, baseQty: 1, purchasedQty: 6, unit: "u", stock: 6, isPackaging: false },
+  { id: "chocolinas", name: "Galletitas Chocolinas (Paquete)", price: 3000, baseQty: 1, purchasedQty: 6, unit: "u", stock: 6, isPackaging: false },
+  { id: "queso_crema", name: "Queso Crema", price: 4500, baseQty: 340, purchasedQty: 1020, unit: "g", stock: 1020, isPackaging: false },
+  { id: "pasta_bonobon", name: "Pasta Bon o Bon (Pote 300g)", price: 7000, baseQty: 300, purchasedQty: 600, unit: "g", stock: 600, isPackaging: false },
+  { id: "bombon_bonobon", name: "Bombón Bon o Bon (Unidad)", price: 900, baseQty: 1, purchasedQty: 12, unit: "u", stock: 12, isPackaging: false },
+  { id: "membrillo_batata", name: "Dulce Membrillo / Batata", price: 4500, baseQty: 1000, purchasedQty: 2000, unit: "g", stock: 2000, isPackaging: false },
+  { id: "salsa_frutos", name: "Salsa de Frutos Rojos", price: 3000, baseQty: 1, purchasedQty: 4, unit: "u", stock: 4, isPackaging: false },
+  { id: "frutillas", name: "Frutillas Frescas", price: 10000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000, isPackaging: false },
+  { id: "durazno_lata", name: "Duraznos en Lata", price: 4000, baseQty: 1, purchasedQty: 4, unit: "u", stock: 4, isPackaging: false },
+  { id: "franui", name: "Franui (Pote)", price: 7000, baseQty: 1, purchasedQty: 3, unit: "u", stock: 3, isPackaging: false },
+  { id: "rocklets", name: "Rocklets / Confites", price: 9000, baseQty: 1000, purchasedQty: 1000, unit: "g", stock: 1000, isPackaging: false },
+  // Empaques base (podés editar su precio o crear nuevos desde Materia Prima y Stock)
+  { id: "emp_budin", name: "Empaque Budín", price: 1000, baseQty: 1, purchasedQty: 50, unit: "u", stock: 50, isPackaging: true },
+  { id: "emp_torta", name: "Empaque Torta", price: 3900, baseQty: 1, purchasedQty: 30, unit: "u", stock: 30, isPackaging: true },
+  { id: "emp_tarta", name: "Empaque Tarta / Cheesecake", price: 1800, baseQty: 1, purchasedQty: 40, unit: "u", stock: 40, isPackaging: true },
+  { id: "emp_bocaditos_900", name: "Empaque Bocaditos / Caja Grande", price: 900, baseQty: 1, purchasedQty: 50, unit: "u", stock: 50, isPackaging: true },
+  { id: "emp_caja_300", name: "Empaque Caja Mediana / Shots / Trufas", price: 300, baseQty: 1, purchasedQty: 100, unit: "u", stock: 100, isPackaging: true },
+  { id: "emp_unidad_150", name: "Empaque Individual (Paleta / Popcake / Oreo)", price: 150, baseQty: 1, purchasedQty: 100, unit: "u", stock: 100, isPackaging: true }
 ];
 
 const MASA_SABLEE_VAINILLA = [
@@ -143,54 +150,101 @@ const BIZCOCHUELO_VAINILLA_16 = [
 ];
 
 const defaultProducts = [
-  { id: "b_limon", name: "Budín de Limón", category: "budines", specsLabel: "Terminación", specs: ["Glaseado Limón + Ralladura"], packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "limon", qty: 1 }, { rawId: "azucar_imp", qty: 150 }] },
-  { id: "b_naranja", name: "Budín de Naranja", category: "budines", specsLabel: "Terminación", specs: ["Glaseado Naranja + Ralladura"], packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "naranja", qty: 1 }, { rawId: "azucar_imp", qty: 150 }] },
-  { id: "b_vai_chips", name: "Budín Chips de Chocolate", category: "budines", specsLabel: "Topping", specs: ["Chips de chocolate semiamargo"], packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "choco_semi", qty: 200 }] },
-  { id: "b_marmola", name: "Budín Marmolado", category: "budines", specsLabel: "Terminación", specs: ["Baño de chocolate + Cacao Alpino"], packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "choco_semi", qty: 100 }, { rawId: "cacao_alpino", qty: 10 }] },
-  { id: "b_coco", name: "Budín de Coco", category: "budines", specsLabel: "Terminación", specs: ["Dulce de leche + Baño chocolate + Coco"], packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "ddl", qty: 100 }, { rawId: "choco_semi", qty: 100 }, { rawId: "coco", qty: 100 }] },
-  { id: "b_choco", name: "Budín de Chocolate", category: "budines", specsLabel: "Terminación", specs: ["Baño de chocolate + Cacao Alpino"], packagingCost: 1000, multiplier: 2.5, currentPrice: 26000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "choco_semi", qty: 100 }, { rawId: "cacao_alpino", qty: 20 }] },
-  { id: "b_oreo", name: "Budín Oreo", category: "budines", specsLabel: "Terminación", specs: ["Baño de chocolate + Oreo"], packagingCost: 1000, multiplier: 2.5, currentPrice: 26000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "choco_semi", qty: 100 }, { rawId: "oreos", qty: 1 }] },
-  { id: "b_manzana", name: "Budín de Manzana", category: "budines", specsLabel: "Terminación", specs: ["Manzana horneada"], packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "manzana", qty: 2 }] },
-  { id: "b_hamburg", name: "Budín Hamburgués (Formato Budín)", category: "budines", specsLabel: "Terminación", specs: ["Oporto, nuez y chocolate semiamargo"], packagingCost: 1000, multiplier: 2.5, currentPrice: 26000, ingredients: [{ rawId: "manteca", qty: 150 }, { rawId: "azucar", qty: 150 }, { rawId: "vainillin", qty: 10 }, { rawId: "huevos", qty: 3 }, { rawId: "harina_leud", qty: 225 }, { rawId: "oporto", qty: 100 }, { rawId: "choco_semi", qty: 150 }, { rawId: "nuez", qty: 150 }] },
-  { id: "torta_vai_16", name: "Torta Bizcochuelo Vainilla N° 16 (14/15 porc.)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos ($63.000)", "3 Rellenos ($70.000)"], packagingCost: 3900, multiplier: 2.5, currentPrice: 63000, ingredients: [...BIZCOCHUELO_VAINILLA_16, { rawId: "ddl", qty: 300 }, { rawId: "choco_semi", qty: 100 }, { rawId: "manteca", qty: 50 }] },
-  { id: "torta_vai_20", name: "Torta Bizcochuelo Vainilla N° 20 (20/21 porc. · Receta x2)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos ($78.000)", "3 Rellenos ($85.000)"], packagingCost: 3900, multiplier: 2.5, currentPrice: 78000, ingredients: [{ rawId: "huevos", qty: 8 }, { rawId: "azucar", qty: 320 }, { rawId: "leche", qty: 320 }, { rawId: "aceite", qty: 200 }, { rawId: "harina_leud", qty: 500 }, { rawId: "ddl", qty: 500 }, { rawId: "choco_semi", qty: 200 }] },
-  { id: "torta_vai_24", name: "Torta Bizcochuelo Vainilla N° 24 (40/60 porc. · Receta x2)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos - 40/45 porc. ($95.000)", "3 Rellenos - 55/60 porc. ($110.000)"], packagingCost: 3900, multiplier: 2.5, currentPrice: 95000, ingredients: [{ rawId: "huevos", qty: 8 }, { rawId: "azucar", qty: 320 }, { rawId: "leche", qty: 320 }, { rawId: "aceite", qty: 200 }, { rawId: "harina_leud", qty: 500 }, { rawId: "ddl", qty: 600 }, { rawId: "choco_semi", qty: 250 }] },
-  { id: "torta_choco_16", name: "Torta Bizcochuelo Chocolate N° 16 (14/15 porc.)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos ($63.000)", "3 Rellenos ($70.000)"], packagingCost: 3900, multiplier: 2.5, currentPrice: 63000, ingredients: [...BIZCOCHUELO_VAINILLA_16, { rawId: "cacao_alpino", qty: 100 }, { rawId: "ddl", qty: 300 }, { rawId: "choco_semi", qty: 100 }] },
-  { id: "torta_choco_20", name: "Torta Bizcochuelo Chocolate N° 20 (20/21 porc. · Receta x2)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos ($78.000)", "3 Rellenos ($85.000)"], packagingCost: 3900, multiplier: 2.5, currentPrice: 78000, ingredients: [{ rawId: "huevos", qty: 8 }, { rawId: "azucar", qty: 320 }, { rawId: "leche", qty: 320 }, { rawId: "aceite", qty: 200 }, { rawId: "harina_leud", qty: 500 }, { rawId: "cacao_alpino", qty: 200 }, { rawId: "ddl", qty: 500 }, { rawId: "choco_semi", qty: 200 }] },
-  { id: "torta_choco_24", name: "Torta Bizcochuelo Chocolate N° 24 (40/60 porc. · Receta x2)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos - 40/45 porc. ($95.000)", "3 Rellenos - 55/60 porc. ($110.000)"], packagingCost: 3900, multiplier: 2.5, currentPrice: 95000, ingredients: [{ rawId: "huevos", qty: 8 }, { rawId: "azucar", qty: 320 }, { rawId: "leche", qty: 320 }, { rawId: "aceite", qty: 200 }, { rawId: "harina_leud", qty: 500 }, { rawId: "cacao_alpino", qty: 200 }, { rawId: "ddl", qty: 600 }, { rawId: "choco_semi", qty: 250 }] },
-  { id: "torta_hamburg_16", name: "Torta Budín Hamburgués N° 16 (20 porc. · Sin relleno)", category: "tortas", specsLabel: "Medida", specs: ["N° 16 - 20 porciones ($68.000)"], packagingCost: 3900, multiplier: 2.5, currentPrice: 68000, ingredients: [{ rawId: "manteca", qty: 150 }, { rawId: "azucar", qty: 150 }, { rawId: "vainillin", qty: 10 }, { rawId: "huevos", qty: 3 }, { rawId: "harina_leud", qty: 225 }, { rawId: "oporto", qty: 100 }, { rawId: "choco_semi", qty: 150 }, { rawId: "nuez", qty: 150 }] },
-  { id: "torta_hamburg_20", name: "Torta Budín Hamburgués N° 20 (25 porc. · Receta x2)", category: "tortas", specsLabel: "Medida", specs: ["N° 20 - 25 porciones ($83.000)"], packagingCost: 3900, multiplier: 2.5, currentPrice: 83000, ingredients: [{ rawId: "manteca", qty: 300 }, { rawId: "azucar", qty: 300 }, { rawId: "vainillin", qty: 20 }, { rawId: "huevos", qty: 6 }, { rawId: "harina_leud", qty: 450 }, { rawId: "oporto", qty: 200 }, { rawId: "choco_semi", qty: 300 }, { rawId: "nuez", qty: 300 }] },
-  { id: "torta_hamburg_24", name: "Torta Budín Hamburgués N° 24 (60 porc. · Receta x2)", category: "tortas", specsLabel: "Medida", specs: ["N° 24 - 60 porciones ($100.000)"], packagingCost: 3900, multiplier: 2.5, currentPrice: 100000, ingredients: [{ rawId: "manteca", qty: 300 }, { rawId: "azucar", qty: 300 }, { rawId: "vainillin", qty: 20 }, { rawId: "huevos", qty: 6 }, { rawId: "harina_leud", qty: 450 }, { rawId: "oporto", qty: 200 }, { rawId: "choco_semi", qty: 300 }, { rawId: "nuez", qty: 300 }] },
-  { id: "rogel", name: "Torta Rogel", category: "tortas", specsLabel: "Terminación", specs: ["Dulce de leche + Merengue italiano"], packagingCost: 3900, multiplier: 2.5, currentPrice: 55000, ingredients: [{ rawId: "harina_0000", qty: 500 }, { rawId: "manteca", qty: 100 }, { rawId: "huevos", qty: 5 }, { rawId: "ddl", qty: 600 }, { rawId: "azucar", qty: 200 }] },
-  { id: "cheesecake", name: "Cheesecake", category: "tortas", specsLabel: "Topping", specs: ["Con salsa de frutos rojos"], packagingCost: 1800, multiplier: 2.5, currentPrice: 58000, ingredients: [{ rawId: "lincoln", qty: 1 }, { rawId: "manteca", qty: 80 }, { rawId: "queso_crema", qty: 340 }, { rawId: "azucar", qty: 200 }, { rawId: "huevos", qty: 3 }, { rawId: "crema_leche", qty: 110 }, { rawId: "salsa_frutos", qty: 1 }] },
-  { id: "pastaflora", name: "Pastaflora", category: "tartas", specsLabel: "Sabor", specs: ["Membrillo (500g)", "Batata (500g)"], packagingCost: 1800, multiplier: 2.5, currentPrice: 30000, ingredients: [{ rawId: "manteca", qty: 110 }, { rawId: "azucar", qty: 110 }, { rawId: "vainillin", qty: 10 }, { rawId: "limon", qty: 1 }, { rawId: "huevos", qty: 1 }, { rawId: "harina_leud", qty: 200 }, { rawId: "membrillo_batata", qty: 500 }] },
-  { id: "brownie", name: "Tarta Brownie", category: "tartas", specsLabel: "Agregados", specs: ["Clásico (DDL + Merengue)", "Con Rocklets (100g)", "Con Nueces (100g)", "Con Almendras (100g)"], packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [{ rawId: "choco_semi", qty: 150 }, { rawId: "manteca", qty: 110 }, { rawId: "azucar", qty: 400 }, { rawId: "huevos", qty: 5 }, { rawId: "harina_0000", qty: 200 }, { rawId: "ddl", qty: 200 }] },
-  { id: "tarta_lemon_pie", name: "Tarta Lemon Pie", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + Relleno Lemon + Merengue"], packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "limon", qty: 2 }, { rawId: "azucar", qty: 300 }, { rawId: "huevos", qty: 5 }, { rawId: "maicena", qty: 15 }, { rawId: "manteca", qty: 40 }] },
-  { id: "tarta_tofi", name: "Tarta Tofi", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Ganache"], packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 200 }, { rawId: "crema_leche", qty: 50 }, { rawId: "choco_semi", qty: 100 }] },
-  { id: "tarta_frutilla", name: "Tarta de Frutilla", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Crema Rich + Frutillas"], packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "crema_vainilla", qty: 250 }, { rawId: "frutillas", qty: 250 }] },
-  { id: "tarta_coco", name: "Tarta de Coco", category: "tartas", specsLabel: "Terminación", specs: ["DDL + Cubierta de coco"], packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [{ rawId: "manteca", qty: 75 }, { rawId: "azucar", qty: 100 }, { rawId: "huevos", qty: 2 }, { rawId: "limon", qty: 1 }, { rawId: "vainillin", qty: 10 }, { rawId: "harina_leud", qty: 200 }, { rawId: "leche", qty: 25 }, { rawId: "ddl", qty: 150 }, { rawId: "crema_leche", qty: 50 }, { rawId: "coco", qty: 100 }] },
-  { id: "tarta_durazno", name: "Tarta de Durazno", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Crema Rich + Duraznos"], packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "crema_vainilla", qty: 250 }, { rawId: "durazno_lata", qty: 1 }] },
-  { id: "tarta_mix_frutal", name: "Tarta Mix Frutal", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Crema Rich + Frutas varias"], packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "crema_vainilla", qty: 250 }, { rawId: "frutillas", qty: 150 }, { rawId: "banana", qty: 1 }] },
-  { id: "tarta_merengada", name: "Tarta Merengada", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Merengue italiano"], packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 200 }, { rawId: "azucar", qty: 200 }, { rawId: "huevos", qty: 3 }] },
-  { id: "tarta_oreo", name: "Tarta Oreo", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Oreo + Crema Rich"], packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "oreos", qty: 1 }, { rawId: "crema_vainilla", qty: 150 }] },
-  { id: "tarta_chocotorta", name: "Tarta Chocotorta", category: "tartas", specsLabel: "Terminación", specs: ["Queso crema + Dulce de leche + Chocolinas"], packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "queso_crema", qty: 300 }, { rawId: "ddl", qty: 300 }, { rawId: "chocolinas", qty: 1 }] },
-  { id: "tarta_bonobon", name: "Tarta Bon o Bon", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Pasta Bon o Bon + Ganache de chocolate"], packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "pasta_bonobon", qty: 150 }, { rawId: "choco_semi", qty: 100 }] },
-  { id: "tarta_banofi", name: "Tarta Banofi", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee chocolate + DDL + Banana + Chips + Crema Rich"], packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_CHOCOLATE, { rawId: "ddl", qty: 100 }, { rawId: "banana", qty: 1 }, { rawId: "choco_semi", qty: 50 }, { rawId: "crema_vainilla", qty: 150 }] },
-  { id: "tarta_cata", name: "Tarta Cata", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee chocolate + DDL + Queso crema + Chocolinas + Ganache de chocolate"], packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_CHOCOLATE, { rawId: "ddl", qty: 225 }, { rawId: "queso_crema", qty: 75 }, { rawId: "choco_semi", qty: 100 }] },
-  { id: "tarta_franui", name: "Tarta Franui", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee vainilla + DDL + Ganache Blanco y Negro + Franui"], packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "choco_blanco", qty: 150 }, { rawId: "choco_semi", qty: 150 }, { rawId: "franui", qty: 1 }] },
-  { id: "bocaditos_24", name: "Bocaditos x24 unidades", category: "bocaditos", specsLabel: "Sabor (hasta 3 gustos)", specs: ["Lemon Pie", "Oreo", "Chocotorta", "Bon o Bon", "Banatofi", "Cata", "Franui", "Coco", "Tofi", "Frutal", "Brownie chocolate", "Lemonie"], packagingCost: 900, multiplier: 2.5, currentPrice: 30000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 50 }] },
-  { id: "bocadito_brownie", name: "Bocaditos Brownie (x24)", category: "bocaditos", specsLabel: "Terminación", specs: ["Brownie con dulce de leche y merengue"], packagingCost: 900, multiplier: 2.5, currentPrice: 30000, ingredients: [{ rawId: "choco_semi", qty: 150 }, { rawId: "manteca", qty: 110 }, { rawId: "azucar", qty: 400 }, { rawId: "huevos", qty: 5 }, { rawId: "harina_0000", qty: 200 }, { rawId: "ddl", qty: 200 }] },
-  { id: "bocadito_brownie_limon", name: "Bocaditos Brownie Limón (x24)", category: "bocaditos", specsLabel: "Terminación", specs: ["Brownie cítrico de limón"], packagingCost: 900, multiplier: 2.5, currentPrice: 30000, ingredients: [{ rawId: "azucar", qty: 250 }, { rawId: "huevos", qty: 4 }, { rawId: "manteca", qty: 160 }, { rawId: "limon", qty: 2 }, { rawId: "harina_0000", qty: 150 }] },
-  { id: "alfa_maicena", name: "Alfajores de Maicena (x24 unidades)", category: "bocaditos", specsLabel: "Terminación", specs: ["DDL + Coco rallado"], packagingCost: 900, multiplier: 2.5, currentPrice: 17000, ingredients: [{ rawId: "manteca", qty: 160 }, { rawId: "azucar_imp", qty: 90 }, { rawId: "maicena", qty: 190 }, { rawId: "huevos", qty: 3 }, { rawId: "vainillin", qty: 10 }, { rawId: "limon", qty: 1 }, { rawId: "harina_leud", qty: 125 }, { rawId: "ddl", qty: 20 }, { rawId: "coco", qty: 2 }] },
-  { id: "alfa_chocolate", name: "Alfajores de Chocolate (x12 unidades)", category: "bocaditos", specsLabel: "Terminación", specs: ["Rellenos con DDL y bañados en chocolate"], packagingCost: 300, multiplier: 2.5, currentPrice: 15000, ingredients: [{ rawId: "manteca", qty: 150 }, { rawId: "azucar_imp", qty: 70 }, { rawId: "huevos", qty: 1 }, { rawId: "maicena", qty: 50 }, { rawId: "cacao_alpino", qty: 20 }, { rawId: "harina_leud", qty: 125 }, { rawId: "ddl", qty: 20 }, { rawId: "choco_semi", qty: 40 }] },
-  { id: "galle_deco", name: "Galletitas Decoradas (Por Docena)", category: "bocaditos", specsLabel: "Decoración", specs: ["Forradas con Pasta Balina (35g)"], packagingCost: 900, multiplier: 2.5, currentPrice: 30000, ingredients: [{ rawId: "manteca", qty: 250 }, { rawId: "azucar_imp", qty: 200 }, { rawId: "vainillin", qty: 10 }, { rawId: "huevos", qty: 1 }, { rawId: "harina_0000", qty: 500 }, { rawId: "pasta_balina", qty: 35 }] },
-  { id: "shot_unidad", name: "Shots (Unidad · 100g de relleno)", category: "candybar", specsLabel: "Sabor", specs: ["Chocotorta", "Oreo", "Lemon Pie", "Bon o Bon", "Tiramisú / Bariloche", "Frutos Rojos"], packagingCost: 300, multiplier: 2.5, currentPrice: 3000, ingredients: [{ rawId: "ddl", qty: 50 }, { rawId: "queso_crema", qty: 50 }] },
-  { id: "cupcakes_20", name: "Cupcakes (Receta x20 unidades · $2000 c/u)", category: "candybar", specsLabel: "Sabor / Decoración", specs: ["Vainilla / Chocolate con frosting"], packagingCost: 900, multiplier: 2.5, currentPrice: 40000, ingredients: [{ rawId: "huevos", qty: 4 }, { rawId: "azucar", qty: 225 }, { rawId: "vainillin", qty: 10 }, { rawId: "aceite", qty: 200 }, { rawId: "leche", qty: 100 }, { rawId: "harina_leud", qty: 300 }] },
-  { id: "cajita_trufas_15", name: "Cajita de Trufas x15", category: "candybar", specsLabel: "Sabor", specs: ["Bizcochuelo + Dulce de leche"], packagingCost: 300, multiplier: 2.5, currentPrice: 9000, ingredients: [{ rawId: "harina_leud", qty: 100 }, { rawId: "huevos", qty: 2 }, { rawId: "ddl", qty: 150 }, { rawId: "coco", qty: 30 }] },
-  { id: "paleta_trufa", name: "Paleta Trufa (Unidad)", category: "candybar", specsLabel: "Terminación", specs: ["Bizcochuelo y dulce de leche bañada"], packagingCost: 150, multiplier: 2.5, currentPrice: 2000, ingredients: [{ rawId: "harina_leud", qty: 25 }, { rawId: "ddl", qty: 30 }, { rawId: "choco_semi", qty: 25 }] },
-  { id: "popcake", name: "Popcake (Unidad)", category: "candybar", specsLabel: "Terminación", specs: ["Bizcochuelo y dulce de leche"], packagingCost: 150, multiplier: 2.5, currentPrice: 1500, ingredients: [{ rawId: "harina_leud", qty: 20 }, { rawId: "ddl", qty: 25 }, { rawId: "choco_semi", qty: 20 }] },
-  { id: "oreos_banadas", name: "Oreos Bañadas (Unidad)", category: "candybar", specsLabel: "Terminación", specs: ["Oreo bañada en chocolate"], packagingCost: 150, multiplier: 2.5, currentPrice: 2000, ingredients: [{ rawId: "choco_semi", qty: 25 }] }
+  { id: "b_limon", name: "Budín de Limón", category: "budines", specsLabel: "Terminación", specs: ["Glaseado Limón + Ralladura"], packagingMaterialId: "emp_budin", packagingQty: 1, packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "limon", qty: 1 }, { rawId: "azucar_imp", qty: 150 }] },
+  { id: "b_naranja", name: "Budín de Naranja", category: "budines", specsLabel: "Terminación", specs: ["Glaseado Naranja + Ralladura"], packagingMaterialId: "emp_budin", packagingQty: 1, packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "naranja", qty: 1 }, { rawId: "azucar_imp", qty: 150 }] },
+  { id: "b_vai_chips", name: "Budín Chips de Chocolate", category: "budines", specsLabel: "Topping", specs: ["Chips de chocolate semiamargo"], packagingMaterialId: "emp_budin", packagingQty: 1, packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "choco_semi", qty: 200 }] },
+  { id: "b_marmola", name: "Budín Marmolado", category: "budines", specsLabel: "Terminación", specs: ["Baño de chocolate + Cacao Alpino"], packagingMaterialId: "emp_budin", packagingQty: 1, packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "choco_semi", qty: 100 }, { rawId: "cacao_alpino", qty: 10 }] },
+  { id: "b_coco", name: "Budín de Coco", category: "budines", specsLabel: "Terminación", specs: ["Dulce de leche + Baño chocolate + Coco"], packagingMaterialId: "emp_budin", packagingQty: 1, packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "ddl", qty: 100 }, { rawId: "choco_semi", qty: 100 }, { rawId: "coco", qty: 100 }] },
+  { id: "b_choco", name: "Budín de Chocolate", category: "budines", specsLabel: "Terminación", specs: ["Baño de chocolate + Cacao Alpino"], packagingMaterialId: "emp_budin", packagingQty: 1, packagingCost: 1000, multiplier: 2.5, currentPrice: 26000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "choco_semi", qty: 100 }, { rawId: "cacao_alpino", qty: 20 }] },
+  { id: "b_oreo", name: "Budín Oreo", category: "budines", specsLabel: "Terminación", specs: ["Baño de chocolate + Oreo"], packagingMaterialId: "emp_budin", packagingQty: 1, packagingCost: 1000, multiplier: 2.5, currentPrice: 26000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "choco_semi", qty: 100 }, { rawId: "oreos", qty: 1 }] },
+  { id: "b_manzana", name: "Budín de Manzana", category: "budines", specsLabel: "Terminación", specs: ["Manzana horneada"], packagingMaterialId: "emp_budin", packagingQty: 1, packagingCost: 1000, multiplier: 2.5, currentPrice: 24000, ingredients: [...BASE_BUDIN_COMUN, { rawId: "manzana", qty: 2 }] },
+  { id: "b_hamburg", name: "Budín Hamburgués (Formato Budín)", category: "budines", specsLabel: "Terminación", specs: ["Oporto, nuez y chocolate semiamargo"], packagingMaterialId: "emp_budin", packagingQty: 1, packagingCost: 1000, multiplier: 2.5, currentPrice: 26000, ingredients: [{ rawId: "manteca", qty: 150 }, { rawId: "azucar", qty: 150 }, { rawId: "vainillin", qty: 10 }, { rawId: "huevos", qty: 3 }, { rawId: "harina_leud", qty: 225 }, { rawId: "oporto", qty: 100 }, { rawId: "choco_semi", qty: 150 }, { rawId: "nuez", qty: 150 }] },
+  { id: "torta_vai_16", name: "Torta Bizcochuelo Vainilla N° 16 (14/15 porc.)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos ($63.000)", "3 Rellenos ($70.000)"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 63000, ingredients: [...BIZCOCHUELO_VAINILLA_16, { rawId: "ddl", qty: 300 }, { rawId: "choco_semi", qty: 100 }, { rawId: "manteca", qty: 50 }] },
+  { id: "torta_vai_20", name: "Torta Bizcochuelo Vainilla N° 20 (20/21 porc. · Receta x2)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos ($78.000)", "3 Rellenos ($85.000)"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 78000, ingredients: [{ rawId: "huevos", qty: 8 }, { rawId: "azucar", qty: 320 }, { rawId: "leche", qty: 320 }, { rawId: "aceite", qty: 200 }, { rawId: "harina_leud", qty: 500 }, { rawId: "ddl", qty: 500 }, { rawId: "choco_semi", qty: 200 }] },
+  { id: "torta_vai_24", name: "Torta Bizcochuelo Vainilla N° 24 (40/60 porc. · Receta x2)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos - 40/45 porc. ($95.000)", "3 Rellenos - 55/60 porc. ($110.000)"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 95000, ingredients: [{ rawId: "huevos", qty: 8 }, { rawId: "azucar", qty: 320 }, { rawId: "leche", qty: 320 }, { rawId: "aceite", qty: 200 }, { rawId: "harina_leud", qty: 500 }, { rawId: "ddl", qty: 600 }, { rawId: "choco_semi", qty: 250 }] },
+  { id: "torta_choco_16", name: "Torta Bizcochuelo Chocolate N° 16 (14/15 porc.)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos ($63.000)", "3 Rellenos ($70.000)"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 63000, ingredients: [...BIZCOCHUELO_VAINILLA_16, { rawId: "cacao_alpino", qty: 100 }, { rawId: "ddl", qty: 300 }, { rawId: "choco_semi", qty: 100 }] },
+  { id: "torta_choco_20", name: "Torta Bizcochuelo Chocolate N° 20 (20/21 porc. · Receta x2)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos ($78.000)", "3 Rellenos ($85.000)"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 78000, ingredients: [{ rawId: "huevos", qty: 8 }, { rawId: "azucar", qty: 320 }, { rawId: "leche", qty: 320 }, { rawId: "aceite", qty: 200 }, { rawId: "harina_leud", qty: 500 }, { rawId: "cacao_alpino", qty: 200 }, { rawId: "ddl", qty: 500 }, { rawId: "choco_semi", qty: 200 }] },
+  { id: "torta_choco_24", name: "Torta Bizcochuelo Chocolate N° 24 (40/60 porc. · Receta x2)", category: "tortas", specsLabel: "Rellenos", specs: ["2 Rellenos - 40/45 porc. ($95.000)", "3 Rellenos - 55/60 porc. ($110.000)"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 95000, ingredients: [{ rawId: "huevos", qty: 8 }, { rawId: "azucar", qty: 320 }, { rawId: "leche", qty: 320 }, { rawId: "aceite", qty: 200 }, { rawId: "harina_leud", qty: 500 }, { rawId: "cacao_alpino", qty: 200 }, { rawId: "ddl", qty: 600 }, { rawId: "choco_semi", qty: 250 }] },
+  { id: "torta_hamburg_16", name: "Torta Budín Hamburgués N° 16 (20 porc. · Sin relleno)", category: "tortas", specsLabel: "Medida", specs: ["N° 16 - 20 porciones ($68.000)"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 68000, ingredients: [{ rawId: "manteca", qty: 150 }, { rawId: "azucar", qty: 150 }, { rawId: "vainillin", qty: 10 }, { rawId: "huevos", qty: 3 }, { rawId: "harina_leud", qty: 225 }, { rawId: "oporto", qty: 100 }, { rawId: "choco_semi", qty: 150 }, { rawId: "nuez", qty: 150 }] },
+  { id: "torta_hamburg_20", name: "Torta Budín Hamburgués N° 20 (25 porc. · Receta x2)", category: "tortas", specsLabel: "Medida", specs: ["N° 20 - 25 porciones ($83.000)"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 83000, ingredients: [{ rawId: "manteca", qty: 300 }, { rawId: "azucar", qty: 300 }, { rawId: "vainillin", qty: 20 }, { rawId: "huevos", qty: 6 }, { rawId: "harina_leud", qty: 450 }, { rawId: "oporto", qty: 200 }, { rawId: "choco_semi", qty: 300 }, { rawId: "nuez", qty: 300 }] },
+  { id: "torta_hamburg_24", name: "Torta Budín Hamburgués N° 24 (60 porc. · Receta x2)", category: "tortas", specsLabel: "Medida", specs: ["N° 24 - 60 porciones ($100.000)"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 100000, ingredients: [{ rawId: "manteca", qty: 300 }, { rawId: "azucar", qty: 300 }, { rawId: "vainillin", qty: 20 }, { rawId: "huevos", qty: 6 }, { rawId: "harina_leud", qty: 450 }, { rawId: "oporto", qty: 200 }, { rawId: "choco_semi", qty: 300 }, { rawId: "nuez", qty: 300 }] },
+  { id: "rogel", name: "Torta Rogel", category: "tortas", specsLabel: "Terminación", specs: ["Dulce de leche + Merengue italiano"], packagingMaterialId: "emp_torta", packagingQty: 1, packagingCost: 3900, multiplier: 2.5, currentPrice: 55000, ingredients: [{ rawId: "harina_0000", qty: 500 }, { rawId: "manteca", qty: 100 }, { rawId: "huevos", qty: 5 }, { rawId: "ddl", qty: 600 }, { rawId: "azucar", qty: 200 }] },
+  { id: "cheesecake", name: "Cheesecake", category: "tortas", specsLabel: "Topping", specs: ["Con salsa de frutos rojos"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 58000, ingredients: [{ rawId: "lincoln", qty: 1 }, { rawId: "manteca", qty: 80 }, { rawId: "queso_crema", qty: 340 }, { rawId: "azucar", qty: 200 }, { rawId: "huevos", qty: 3 }, { rawId: "crema_leche", qty: 110 }, { rawId: "salsa_frutos", qty: 1 }] },
+  { id: "pastaflora", name: "Pastaflora", category: "tartas", specsLabel: "Sabor", specs: ["Membrillo (500g)", "Batata (500g)"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 30000, ingredients: [{ rawId: "manteca", qty: 110 }, { rawId: "azucar", qty: 110 }, { rawId: "vainillin", qty: 10 }, { rawId: "limon", qty: 1 }, { rawId: "huevos", qty: 1 }, { rawId: "harina_leud", qty: 200 }, { rawId: "membrillo_batata", qty: 500 }] },
+  { id: "brownie", name: "Tarta Brownie", category: "tartas", specsLabel: "Agregados", specs: ["Clásico (DDL + Merengue)", "Con Rocklets (100g)", "Con Nueces (100g)", "Con Almendras (100g)"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [{ rawId: "choco_semi", qty: 150 }, { rawId: "manteca", qty: 110 }, { rawId: "azucar", qty: 400 }, { rawId: "huevos", qty: 5 }, { rawId: "harina_0000", qty: 200 }, { rawId: "ddl", qty: 200 }] },
+  { id: "tarta_lemon_pie", name: "Tarta Lemon Pie", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + Relleno Lemon + Merengue"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "limon", qty: 2 }, { rawId: "azucar", qty: 300 }, { rawId: "huevos", qty: 5 }, { rawId: "maicena", qty: 15 }, { rawId: "manteca", qty: 40 }] },
+  { id: "tarta_tofi", name: "Tarta Tofi", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Ganache"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 200 }, { rawId: "crema_leche", qty: 50 }, { rawId: "choco_semi", qty: 100 }] },
+  { id: "tarta_frutilla", name: "Tarta de Frutilla", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Crema Rich + Frutillas"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "crema_vainilla", qty: 250 }, { rawId: "frutillas", qty: 250 }] },
+  { id: "tarta_coco", name: "Tarta de Coco", category: "tartas", specsLabel: "Terminación", specs: ["DDL + Cubierta de coco"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [{ rawId: "manteca", qty: 75 }, { rawId: "azucar", qty: 100 }, { rawId: "huevos", qty: 2 }, { rawId: "limon", qty: 1 }, { rawId: "vainillin", qty: 10 }, { rawId: "harina_leud", qty: 200 }, { rawId: "leche", qty: 25 }, { rawId: "ddl", qty: 150 }, { rawId: "crema_leche", qty: 50 }, { rawId: "coco", qty: 100 }] },
+  { id: "tarta_durazno", name: "Tarta de Durazno", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Crema Rich + Duraznos"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "crema_vainilla", qty: 250 }, { rawId: "durazno_lata", qty: 1 }] },
+  { id: "tarta_mix_frutal", name: "Tarta Mix Frutal", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Crema Rich + Frutas varias"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "crema_vainilla", qty: 250 }, { rawId: "frutillas", qty: 150 }, { rawId: "banana", qty: 1 }] },
+  { id: "tarta_merengada", name: "Tarta Merengada", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Merengue italiano"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 29000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 200 }, { rawId: "azucar", qty: 200 }, { rawId: "huevos", qty: 3 }] },
+  { id: "tarta_oreo", name: "Tarta Oreo", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Oreo + Crema Rich"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "oreos", qty: 1 }, { rawId: "crema_vainilla", qty: 150 }] },
+  { id: "tarta_chocotorta", name: "Tarta Chocotorta", category: "tartas", specsLabel: "Terminación", specs: ["Queso crema + Dulce de leche + Chocolinas"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "queso_crema", qty: 300 }, { rawId: "ddl", qty: 300 }, { rawId: "chocolinas", qty: 1 }] },
+  { id: "tarta_bonobon", name: "Tarta Bon o Bon", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee + DDL + Pasta Bon o Bon + Ganache de chocolate"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "pasta_bonobon", qty: 150 }, { rawId: "choco_semi", qty: 100 }] },
+  { id: "tarta_banofi", name: "Tarta Banofi", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee chocolate + DDL + Banana + Chips + Crema Rich"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_CHOCOLATE, { rawId: "ddl", qty: 100 }, { rawId: "banana", qty: 1 }, { rawId: "choco_semi", qty: 50 }, { rawId: "crema_vainilla", qty: 150 }] },
+  { id: "tarta_cata", name: "Tarta Cata", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee chocolate + DDL + Queso crema + Chocolinas + Ganache de chocolate"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_CHOCOLATE, { rawId: "ddl", qty: 225 }, { rawId: "queso_crema", qty: 75 }, { rawId: "choco_semi", qty: 100 }] },
+  { id: "tarta_franui", name: "Tarta Franui", category: "tartas", specsLabel: "Terminación", specs: ["Masa sablee vainilla + DDL + Ganache Blanco y Negro + Franui"], packagingMaterialId: "emp_tarta", packagingQty: 1, packagingCost: 1800, multiplier: 2.5, currentPrice: 35000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 100 }, { rawId: "choco_blanco", qty: 150 }, { rawId: "choco_semi", qty: 150 }, { rawId: "franui", qty: 1 }] },
+  { id: "bocaditos_24", name: "Bocaditos x24 unidades", category: "bocaditos", specsLabel: "Sabor (hasta 3 gustos)", specs: ["Lemon Pie", "Oreo", "Chocotorta", "Bon o Bon", "Banatofi", "Cata", "Franui", "Coco", "Tofi", "Frutal", "Brownie chocolate", "Lemonie"], packagingMaterialId: "emp_bocaditos_900", packagingQty: 1, packagingCost: 900, multiplier: 2.5, currentPrice: 30000, ingredients: [...MASA_SABLEE_VAINILLA, { rawId: "ddl", qty: 50 }] },
+  { id: "bocadito_brownie", name: "Bocaditos Brownie (x24)", category: "bocaditos", specsLabel: "Terminación", specs: ["Brownie con dulce de leche y merengue"], packagingMaterialId: "emp_bocaditos_900", packagingQty: 1, packagingCost: 900, multiplier: 2.5, currentPrice: 30000, ingredients: [{ rawId: "choco_semi", qty: 150 }, { rawId: "manteca", qty: 110 }, { rawId: "azucar", qty: 400 }, { rawId: "huevos", qty: 5 }, { rawId: "harina_0000", qty: 200 }, { rawId: "ddl", qty: 200 }] },
+  { id: "bocadito_brownie_limon", name: "Bocaditos Brownie Limón (x24)", category: "bocaditos", specsLabel: "Terminación", specs: ["Brownie cítrico de limón"], packagingMaterialId: "emp_bocaditos_900", packagingQty: 1, packagingCost: 900, multiplier: 2.5, currentPrice: 30000, ingredients: [{ rawId: "azucar", qty: 250 }, { rawId: "huevos", qty: 4 }, { rawId: "manteca", qty: 160 }, { rawId: "limon", qty: 2 }, { rawId: "harina_0000", qty: 150 }] },
+  { id: "alfa_maicena", name: "Alfajores de Maicena (x24 unidades)", category: "bocaditos", specsLabel: "Terminación", specs: ["DDL + Coco rallado"], packagingMaterialId: "emp_bocaditos_900", packagingQty: 1, packagingCost: 900, multiplier: 2.5, currentPrice: 17000, ingredients: [{ rawId: "manteca", qty: 160 }, { rawId: "azucar_imp", qty: 90 }, { rawId: "maicena", qty: 190 }, { rawId: "huevos", qty: 3 }, { rawId: "vainillin", qty: 10 }, { rawId: "limon", qty: 1 }, { rawId: "harina_leud", qty: 125 }, { rawId: "ddl", qty: 20 }, { rawId: "coco", qty: 2 }] },
+  { id: "alfa_chocolate", name: "Alfajores de Chocolate (x12 unidades)", category: "bocaditos", specsLabel: "Terminación", specs: ["Rellenos con DDL y bañados en chocolate"], packagingMaterialId: "emp_caja_300", packagingQty: 1, packagingCost: 300, multiplier: 2.5, currentPrice: 15000, ingredients: [{ rawId: "manteca", qty: 150 }, { rawId: "azucar_imp", qty: 70 }, { rawId: "huevos", qty: 1 }, { rawId: "maicena", qty: 50 }, { rawId: "cacao_alpino", qty: 20 }, { rawId: "harina_leud", qty: 125 }, { rawId: "ddl", qty: 20 }, { rawId: "choco_semi", qty: 40 }] },
+  { id: "galle_deco", name: "Galletitas Decoradas (Por Docena)", category: "bocaditos", specsLabel: "Decoración", specs: ["Forradas con Pasta Balina (35g)"], packagingMaterialId: "emp_bocaditos_900", packagingQty: 1, packagingCost: 900, multiplier: 2.5, currentPrice: 30000, ingredients: [{ rawId: "manteca", qty: 250 }, { rawId: "azucar_imp", qty: 200 }, { rawId: "vainillin", qty: 10 }, { rawId: "huevos", qty: 1 }, { rawId: "harina_0000", qty: 500 }, { rawId: "pasta_balina", qty: 35 }] },
+  { id: "shot_unidad", name: "Shots (Unidad · 100g de relleno)", category: "candybar", specsLabel: "Sabor", specs: ["Chocotorta", "Oreo", "Lemon Pie", "Bon o Bon", "Tiramisú / Bariloche", "Frutos Rojos"], packagingMaterialId: "emp_caja_300", packagingQty: 1, packagingCost: 300, multiplier: 2.5, currentPrice: 3000, ingredients: [{ rawId: "ddl", qty: 50 }, { rawId: "queso_crema", qty: 50 }] },
+  { id: "cupcakes_20", name: "Cupcakes (Receta x20 unidades · $2000 c/u)", category: "candybar", specsLabel: "Sabor / Decoración", specs: ["Vainilla / Chocolate con frosting"], packagingMaterialId: "emp_bocaditos_900", packagingQty: 1, packagingCost: 900, multiplier: 2.5, currentPrice: 40000, ingredients: [{ rawId: "huevos", qty: 4 }, { rawId: "azucar", qty: 225 }, { rawId: "vainillin", qty: 10 }, { rawId: "aceite", qty: 200 }, { rawId: "leche", qty: 100 }, { rawId: "harina_leud", qty: 300 }] },
+  { id: "cajita_trufas_15", name: "Cajita de Trufas x15", category: "candybar", specsLabel: "Sabor", specs: ["Bizcochuelo + Dulce de leche"], packagingMaterialId: "emp_caja_300", packagingQty: 1, packagingCost: 300, multiplier: 2.5, currentPrice: 9000, ingredients: [{ rawId: "harina_leud", qty: 100 }, { rawId: "huevos", qty: 2 }, { rawId: "ddl", qty: 150 }, { rawId: "coco", qty: 30 }] },
+  { id: "paleta_trufa", name: "Paleta Trufa (Unidad)", category: "candybar", specsLabel: "Terminación", specs: ["Bizcochuelo y dulce de leche bañada"], packagingMaterialId: "emp_unidad_150", packagingQty: 1, packagingCost: 150, multiplier: 2.5, currentPrice: 2000, ingredients: [{ rawId: "harina_leud", qty: 25 }, { rawId: "ddl", qty: 30 }, { rawId: "choco_semi", qty: 25 }] },
+  { id: "popcake", name: "Popcake (Unidad)", category: "candybar", specsLabel: "Terminación", specs: ["Bizcochuelo y dulce de leche"], packagingMaterialId: "emp_unidad_150", packagingQty: 1, packagingCost: 150, multiplier: 2.5, currentPrice: 1500, ingredients: [{ rawId: "harina_leud", qty: 20 }, { rawId: "ddl", qty: 25 }, { rawId: "choco_semi", qty: 20 }] },
+  { id: "oreos_banadas", name: "Oreos Bañadas (Unidad)", category: "candybar", specsLabel: "Terminación", specs: ["Oreo bañada en chocolate"], packagingMaterialId: "emp_unidad_150", packagingQty: 1, packagingCost: 150, multiplier: 2.5, currentPrice: 2000, ingredients: [{ rawId: "choco_semi", qty: 25 }] }
 ];
+
+function isPackagingItem(item) {
+  if (!item) return false;
+  if (typeof item.isPackaging === "boolean") return item.isPackaging;
+  return String(item.id || "").startsWith("emp_") || String(item.name || "").toLowerCase().includes("empaque");
+}
+
+function getPackagingItems(rawList = null) {
+  const list = Array.isArray(rawList) ? rawList : getRawMaterials();
+  return list.filter(isPackagingItem);
+}
+
+function getEffectivePackagingCost(product, rawList = null) {
+  const list = Array.isArray(rawList) ? rawList : getRawMaterials();
+  const packQty = Number(product?.packagingQty ?? 1) || 1;
+  if (product?.packagingMaterialId) {
+    const pkgItem = list.find(r => r.id === product.packagingMaterialId);
+    if (pkgItem) {
+      return getUnitCost(pkgItem) * packQty;
+    }
+  }
+  return Number(product?.packagingCost || 0);
+}
+
+function syncProductsPackagingCosts(rawList = null, persist = true) {
+  const list = Array.isArray(rawList) ? rawList : getRawMaterials();
+  const products = getProducts();
+  let changed = false;
+
+  const updated = products.map(prod => {
+    if (!prod.packagingMaterialId) return prod;
+    const pkgItem = list.find(r => r.id === prod.packagingMaterialId);
+    if (!pkgItem) return prod;
+    const packQty = Number(prod.packagingQty ?? 1) || 1;
+    const computedCost = getUnitCost(pkgItem) * packQty;
+    if (Number(prod.packagingCost || 0) !== computedCost) {
+      changed = true;
+      return { ...prod, packagingCost: computedCost, packagingQty: packQty };
+    }
+    return prod;
+  });
+
+  if (changed && persist) {
+    saveProducts(updated);
+  }
+  return { products: updated, changed };
+}
 
 function getRawMaterials() {
   let raw = JSON.parse(localStorage.getItem(STORAGE_RAW_KEY));
@@ -203,6 +257,7 @@ function getRawMaterials() {
 
 function saveRawMaterials(raw) {
   safeLocalStorageSet(STORAGE_RAW_KEY, raw);
+  syncProductsPackagingCosts(raw, true);
 }
 
 function getProducts() {
@@ -253,6 +308,7 @@ function applyPayloadToLocal(p) {
   if (p.settings && typeof p.settings === "object") {
     safeLocalStorageSet(STORAGE_SETTINGS_KEY, p.settings);
   }
+  syncProductsPackagingCosts(null, true);
 }
 
 async function syncCloudStateToLocal(userId) {
@@ -273,6 +329,7 @@ async function syncCloudStateToLocal(userId) {
   } else {
     getRawMaterials();
     getProducts();
+    syncProductsPackagingCosts(null, true);
     await pushLocalStateToCloud(userId);
   }
 }
@@ -437,18 +494,26 @@ function deductStockForProduct(productId, qty) {
   if (!productId) return false;
   const products = getProducts();
   const matched = products.find(p => p.id === productId);
-  if (!matched || !Array.isArray(matched.ingredients)) return false;
+  if (!matched) return false;
 
   const rawList = getRawMaterials();
   const multiplierQty = Number(qty || 1);
 
-  matched.ingredients.forEach(ing => {
+  (matched.ingredients || []).forEach(ing => {
     const raw = rawList.find(r => r.id === ing.rawId);
     if (raw) {
       const used = Number(ing.qty || 0) * multiplierQty;
       raw.stock = Math.max(0, Number(raw.stock || 0) - used);
     }
   });
+
+  if (matched.packagingMaterialId) {
+    const pkgRaw = rawList.find(r => r.id === matched.packagingMaterialId);
+    if (pkgRaw) {
+      const usedPkg = (Number(matched.packagingQty ?? 1) || 1) * multiplierQty;
+      pkgRaw.stock = Math.max(0, Number(pkgRaw.stock || 0) - usedPkg);
+    }
+  }
 
   saveRawMaterials(rawList);
   return true;
@@ -519,14 +584,15 @@ function syncNewStoreOrdersStock() {
 }
 
 function calculateProductCosts(product, rawList) {
+  const list = Array.isArray(rawList) ? rawList : getRawMaterials();
   let ingredientsCost = 0;
   (product.ingredients || []).forEach(ing => {
-    const raw = rawList.find(r => r.id === ing.rawId);
+    const raw = list.find(r => r.id === ing.rawId);
     if (raw) {
       ingredientsCost += getUnitCost(raw) * Number(ing.qty || 0);
     }
   });
-  const packaging = Number(product.packagingCost || 0);
+  const packaging = getEffectivePackagingCost(product, list);
   const totalCost = ingredientsCost + packaging;
   const currentPrice = Number(product.currentPrice || 0);
   const netProfit = currentPrice - totalCost;
@@ -736,7 +802,7 @@ function renderRecipeModalRows() {
 function openProductRecipeModal(prod) {
   ensureRecipeModal();
   activeRecipeProductId = prod.id;
-  const rawList = getRawMaterials();
+  const rawList = getRawMaterials().filter(r => !isPackagingItem(r));
   recipeModal._draftIngredients = (prod.ingredients || []).map(ing => ({
     rawId: ing.rawId,
     qty: Number(ing.qty || 0)
@@ -915,6 +981,7 @@ function openEditAnyOrderModal(order) {
 
 function initAdminApp() {
   loadSettings();
+  syncProductsPackagingCosts(null, true);
   syncNewStoreOrdersStock();
   renderHomeSections();
   updateGlobalRevenue();
@@ -1341,7 +1408,9 @@ manualOrderForm?.addEventListener("submit", (e) => {
 document.getElementById("close-receipt-modal")?.addEventListener("click", () => receiptModal?.classList.add("hidden"));
 document.getElementById("receipt-backdrop-el")?.addEventListener("click", () => receiptModal?.classList.add("hidden"));
 
-/* ================= 2. MATERIA PRIMA ================= */
+/* ================= 2. MATERIA PRIMA Y EMPAQUES ================= */
+let activeRawFilterType = "all";
+
 function renderStockBadge(item) {
   const stockNum = Number(item.stock || 0);
   const purchasedQty = Number(item.purchasedQty ?? item.baseQty ?? 0);
@@ -1357,11 +1426,18 @@ function renderStockBadge(item) {
 function renderMateriaPrimaSection() {
   if (!detailAdminContent) return;
   const rawList = getRawMaterials();
+  activeRawFilterType = "all";
 
   detailAdminContent.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-      <h3 style="color:var(--military-primary); font-size:1.25rem;">Listado de Materia Prima</h3>
-      <button type="button" id="open-add-raw-btn" class="btn-military">+ Nueva Materia Prima</button>
+      <h3 style="color:var(--military-primary); font-size:1.25rem;">Listado de Materia Prima y Empaques</h3>
+      <button type="button" id="open-add-raw-btn" class="btn-military">+ Nueva Materia Prima / Empaque</button>
+    </div>
+
+    <div class="sub-tabs-row" id="raw-type-tabs" style="margin-top:12px;">
+      <button type="button" class="sub-tab-btn active" data-type="all">Todos</button>
+      <button type="button" class="sub-tab-btn" data-type="raw">Solo Materia Prima</button>
+      <button type="button" class="sub-tab-btn" data-type="pkg">Solo Empaques</button>
     </div>
 
     <div style="display:flex; align-items:center; gap:8px; margin-top:12px; margin-bottom:14px;">
@@ -1370,7 +1446,7 @@ function renderMateriaPrimaSection() {
         <input
           type="search"
           id="raw-search-input"
-          placeholder="Buscar insumo o producto en stock..."
+          placeholder="Buscar insumo, empaque o producto en stock..."
           aria-label="Buscar insumo en stock"
           style="width:100%; padding:10px 12px 10px 38px; border-radius:10px; border:1.5px solid var(--border-card); background:var(--surface-white); color:var(--text-main); font-size:0.95rem;"
         />
@@ -1382,7 +1458,7 @@ function renderMateriaPrimaSection() {
       <table class="stock-table">
         <thead>
           <tr>
-            <th>Insumo</th>
+            <th>Insumo / Empaque</th>
             <th>Precio por Mayor</th>
             <th>Peso / Cant. Base</th>
             <th>Costo por g / u</th>
@@ -1399,10 +1475,12 @@ function renderMateriaPrimaSection() {
     rawForm?.reset();
     const editEl = document.getElementById("raw-edit-id");
     if (editEl) editEl.value = "";
+    const pkgChk = document.getElementById("raw-is-packaging");
+    if (pkgChk) pkgChk.checked = activeRawFilterType === "pkg";
     const unitEl = document.getElementById("raw-unit");
-    if (unitEl) unitEl.value = "g";
+    if (unitEl) unitEl.value = activeRawFilterType === "pkg" ? "u" : "g";
     const titleEl = document.getElementById("raw-modal-title");
-    if (titleEl) titleEl.textContent = "Nueva Materia Prima";
+    if (titleEl) titleEl.textContent = activeRawFilterType === "pkg" ? "Nuevo Empaque" : "Nueva Materia Prima";
     rawModal?.classList.remove("hidden");
   });
 
@@ -1413,9 +1491,13 @@ function renderMateriaPrimaSection() {
   function drawRawRows(filterText = "") {
     if (!tbody) return;
     const query = String(filterText || "").trim().toLowerCase();
-    const filtered = query
-      ? rawList.filter(item => String(item.name || "").toLowerCase().includes(query))
-      : rawList;
+    const filtered = rawList.filter(item => {
+      const isPkg = isPackagingItem(item);
+      if (activeRawFilterType === "raw" && isPkg) return false;
+      if (activeRawFilterType === "pkg" && !isPkg) return false;
+      if (!query) return true;
+      return String(item.name || "").toLowerCase().includes(query);
+    });
 
     tbody.innerHTML = "";
 
@@ -1423,7 +1505,7 @@ function renderMateriaPrimaSection() {
       tbody.innerHTML = `
         <tr>
           <td colspan="6" style="text-align:center; padding:18px; color:var(--text-muted);">
-            No se encontraron insumos que coincidan con "${filterText}".
+            No se encontraron insumos o empaques que coincidan con "${escapeHtml(filterText)}".
           </td>
         </tr>
       `;
@@ -1432,9 +1514,13 @@ function renderMateriaPrimaSection() {
 
     filtered.forEach(item => {
       const unitCost = getUnitCost(item);
+      const isPkg = isPackagingItem(item);
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td><strong>${item.name}</strong></td>
+        <td>
+          <strong>${escapeHtml(item.name)}</strong>
+          ${isPkg ? `<span class="stock-ok" style="margin-left:6px; font-size:0.78rem;">Empaque</span>` : ""}
+        </td>
         <td>${formatARS(item.price)}</td>
         <td>${item.baseQty} ${item.unit}</td>
         <td>${formatARS(unitCost)} / ${item.unit}</td>
@@ -1448,6 +1534,8 @@ function renderMateriaPrimaSection() {
       tr.querySelector(".edit-raw-btn")?.addEventListener("click", () => {
         const editEl = document.getElementById("raw-edit-id");
         if (editEl) editEl.value = item.id;
+        const pkgChk = document.getElementById("raw-is-packaging");
+        if (pkgChk) pkgChk.checked = isPkg;
         const nameEl = document.getElementById("raw-name");
         if (nameEl) nameEl.value = item.name;
         const priceEl = document.getElementById("raw-price");
@@ -1459,7 +1547,7 @@ function renderMateriaPrimaSection() {
         const stockEl = document.getElementById("raw-stock");
         if (stockEl) stockEl.value = item.stock ?? 0;
         const titleEl = document.getElementById("raw-modal-title");
-        if (titleEl) titleEl.textContent = "Editar Materia Prima";
+        if (titleEl) titleEl.textContent = isPkg ? "Editar Empaque" : "Editar Materia Prima";
         rawModal?.classList.remove("hidden");
       });
 
@@ -1470,6 +1558,15 @@ function renderMateriaPrimaSection() {
       tbody.appendChild(tr);
     });
   }
+
+  document.querySelectorAll("#raw-type-tabs .sub-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#raw-type-tabs .sub-tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeRawFilterType = btn.dataset.type || "all";
+      drawRawRows(searchInput?.value || "");
+    });
+  });
 
   searchInput?.addEventListener("input", () => {
     const val = searchInput.value;
@@ -1497,6 +1594,7 @@ document.getElementById("raw-backdrop")?.addEventListener("click", () => rawModa
 rawForm?.addEventListener("submit", (e) => {
   e.preventDefault();
   const editId = document.getElementById("raw-edit-id")?.value || "";
+  const isPkg = Boolean(document.getElementById("raw-is-packaging")?.checked);
   const name = document.getElementById("raw-name")?.value.trim() || "";
   const price = Number(document.getElementById("raw-price")?.value || 0);
   const baseQty = Number(document.getElementById("raw-base-qty")?.value || 1);
@@ -1505,9 +1603,27 @@ rawForm?.addEventListener("submit", (e) => {
 
   let rawList = getRawMaterials();
   if (editId) {
-    rawList = rawList.map(r => r.id === editId ? { ...r, name, price, baseQty, purchasedQty: stock > (r.purchasedQty || 0) ? stock : (r.purchasedQty || baseQty), unit, stock } : r);
+    rawList = rawList.map(r => r.id === editId ? {
+      ...r,
+      name,
+      price,
+      baseQty,
+      purchasedQty: stock > (r.purchasedQty || 0) ? stock : (r.purchasedQty || baseQty),
+      unit,
+      stock,
+      isPackaging: isPkg
+    } : r);
   } else {
-    rawList.push({ id: "raw_" + Date.now(), name, price, baseQty, purchasedQty: stock || baseQty, unit, stock });
+    rawList.push({
+      id: (isPkg ? "emp_" : "raw_") + Date.now(),
+      name,
+      price,
+      baseQty,
+      purchasedQty: stock || baseQty,
+      unit,
+      stock,
+      isPackaging: isPkg
+    });
   }
   saveRawMaterials(rawList);
   pushLocalStateToCloud();
@@ -1518,6 +1634,7 @@ rawForm?.addEventListener("submit", (e) => {
 /* ================= 3. PRODUCTOS Y COSTOS ================= */
 function renderProductosSection() {
   if (!detailAdminContent) return;
+  syncProductsPackagingCosts(null, true);
   activeRecipeFilterCat = "all";
   detailAdminContent.innerHTML = `
     <div class="sub-tabs-row" id="prod-filter-tabs">
@@ -1548,6 +1665,7 @@ function renderProductsCostList(catFilter) {
   if (!container) return;
   activeRecipeFilterCat = catFilter || "all";
   const rawList = getRawMaterials();
+  const pkgList = getPackagingItems(rawList);
   const products = getProducts().filter(p => activeRecipeFilterCat === "all" || p.category === activeRecipeFilterCat);
 
   container.innerHTML = "";
@@ -1561,6 +1679,19 @@ function renderProductsCostList(catFilter) {
           return `• ${escapeHtml(raw ? raw.name : ing.rawId)}: <strong>${escapeHtml(ing.qty)}${escapeHtml(raw?.unit || "g")}</strong> (${formatARS(ingCost)})`;
         }).join("<br>")
       : "Sin receta cargada";
+
+    const selectedPkgId = prod.packagingMaterialId || "";
+    const pkgQtyVal = Number(prod.packagingQty ?? 1) || 1;
+    const isLinked = Boolean(selectedPkgId && pkgList.some(pk => pk.id === selectedPkgId));
+
+    const pkgOptionsHtml = [
+      `<option value="">Manual / Sin vincular (${formatARS(prod.packagingCost || 0)})</option>`,
+      ...pkgList.map(pk => {
+        const unitPkgCost = getUnitCost(pk);
+        const selAttr = pk.id === selectedPkgId ? "selected" : "";
+        return `<option value="${escapeHtml(pk.id)}" ${selAttr}>${escapeHtml(pk.name)} (${formatARS(unitPkgCost)}/u)</option>`;
+      })
+    ].join("");
 
     const card = document.createElement("div");
     card.className = "admin-card";
@@ -1581,8 +1712,16 @@ function renderProductsCostList(catFilter) {
           <div class="cost-pill">Ganancia: <strong style="color:var(--success-green);">${formatARS(calc.netProfit)}</strong></div>
         </div>
         <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; align-items:center;">
-          <label style="font-size:0.9rem;">Empaque ($):
-            <input type="number" class="inp-pack" value="${prod.packagingCost}" min="0" step="any" style="width:100px; padding:6px; border-radius:8px; border:1.5px solid var(--border-card);" />
+          <label style="font-size:0.9rem;">Empaque:
+            <select class="sel-pkg" style="padding:6px 8px; border-radius:8px; border:1.5px solid var(--border-card); background:var(--surface-white); color:var(--text-main);">
+              ${pkgOptionsHtml}
+            </select>
+          </label>
+          <label class="pkg-qty-wrap ${isLinked ? "" : "hidden"}" style="font-size:0.9rem;">Cant. empaque:
+            <input type="number" class="inp-pkg-qty" value="${pkgQtyVal}" min="0.1" step="any" style="width:72px; padding:6px; border-radius:8px; border:1.5px solid var(--border-card);" />
+          </label>
+          <label class="pkg-manual-wrap ${isLinked ? "hidden" : ""}" style="font-size:0.9rem;">Empaque ($):
+            <input type="number" class="inp-pack" value="${Math.round(Number(prod.packagingCost || 0))}" min="0" step="any" style="width:100px; padding:6px; border-radius:8px; border:1.5px solid var(--border-card);" />
           </label>
           <label style="font-size:0.9rem;">Precio venta ($):
             <input type="number" class="inp-price" value="${prod.currentPrice}" min="0" step="any" style="width:120px; padding:6px; border-radius:8px; border:1.5px solid var(--border-card);" />
@@ -1594,14 +1733,52 @@ function renderProductsCostList(catFilter) {
       </div>
     `;
 
+    const selPkgEl = card.querySelector(".sel-pkg");
+    const pkgQtyWrapEl = card.querySelector(".pkg-qty-wrap");
+    const pkgManualWrapEl = card.querySelector(".pkg-manual-wrap");
+    const inpPackEl = card.querySelector(".inp-pack");
+    const inpPkgQtyEl = card.querySelector(".inp-pkg-qty");
+
+    selPkgEl?.addEventListener("change", () => {
+      const chosenId = selPkgEl.value;
+      if (chosenId) {
+        pkgQtyWrapEl?.classList.remove("hidden");
+        pkgManualWrapEl?.classList.add("hidden");
+        const foundPkg = pkgList.find(pk => pk.id === chosenId);
+        const q = Number(inpPkgQtyEl?.value || 1) || 1;
+        if (foundPkg && inpPackEl) {
+          inpPackEl.value = getUnitCost(foundPkg) * q;
+        }
+      } else {
+        pkgQtyWrapEl?.classList.add("hidden");
+        pkgManualWrapEl?.classList.remove("hidden");
+      }
+    });
+
     card.querySelector(".btn-edit-recipe")?.addEventListener("click", () => {
       openProductRecipeModal(prod);
     });
 
     card.querySelector(".btn-save-prod")?.addEventListener("click", () => {
-      const newPack = Number(card.querySelector(".inp-pack")?.value || 0);
+      const chosenPkgId = selPkgEl?.value || "";
+      const chosenPkgQty = Math.max(0.1, Number(inpPkgQtyEl?.value || 1) || 1);
       const newPrice = Number(card.querySelector(".inp-price")?.value || 0);
-      const updated = getProducts().map(p => p.id === prod.id ? { ...p, packagingCost: newPack, currentPrice: newPrice } : p);
+
+      let newPack = Number(inpPackEl?.value || 0);
+      if (chosenPkgId) {
+        const foundPkg = pkgList.find(pk => pk.id === chosenPkgId);
+        if (foundPkg) {
+          newPack = getUnitCost(foundPkg) * chosenPkgQty;
+        }
+      }
+
+      const updated = getProducts().map(p => p.id === prod.id ? {
+        ...p,
+        packagingMaterialId: chosenPkgId || null,
+        packagingQty: chosenPkgQty,
+        packagingCost: newPack,
+        currentPrice: newPrice
+      } : p);
       saveProducts(updated);
       pushLocalStateToCloud();
       renderProductsCostList(activeRecipeFilterCat);
@@ -1667,6 +1844,7 @@ restockForm?.addEventListener("submit", (e) => {
 
   restockModal?.classList.add("hidden");
   if (currentSectionId === "materiaprima") renderMateriaPrimaSection();
+  if (currentSectionId === "productos") renderProductosSection();
   if (currentSectionId === "gastos") renderGastosSection();
 });
 
