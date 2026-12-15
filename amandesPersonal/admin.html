@@ -55,7 +55,7 @@
     <section id="home-admin-view" class="admin-view">
       <div class="admin-welcome-box">
         <h2>Panel de Gestión Interna</h2>
-        <p>Administrá materias primas, recetas con gramajes y empaques, stock, gastos y pedidos sincronizados desde Amandes Clientes.</p>
+        <p>Administrá materias primas, empaques, recetas con gramajes, stock, gastos y pedidos sincronizados desde Amandes Clientes.</p>
       </div>
       <div class="categories-grid-2x2" id="admin-sections-grid"></div>
     </section>
@@ -140,7 +140,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Materia Prima -->
+  <!-- MODAL: Materia Prima / Empaque -->
   <div id="raw-modal" class="modal hidden">
     <div class="modal-backdrop" id="raw-backdrop"></div>
     <div class="modal-content">
@@ -148,16 +148,20 @@
       <form id="raw-form">
         <input type="hidden" id="raw-edit-id" />
         <div class="form-group">
-          <label>Nombre del Insumo:</label>
-          <input type="text" id="raw-name" required placeholder="Ej: Harina 0000" />
+          <label>Nombre del Insumo o Empaque:</label>
+          <input type="text" id="raw-name" required placeholder="Ej: Harina 0000 o Caja Torta N° 16" />
+        </div>
+        <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+          <input type="checkbox" id="raw-is-packaging" style="width:auto; cursor:pointer;" />
+          <label for="raw-is-packaging" style="margin:0; cursor:pointer; font-weight:600;">Es un empaque (para vincular y actualizar costos de productos)</label>
         </div>
         <div class="form-group">
-          <label>Precio por Mayor ($):</label>
+          <label>Precio por Mayor / Pack ($):</label>
           <input type="number" id="raw-price" min="0" step="any" required placeholder="Ej: 22500" />
         </div>
         <div class="form-group">
-          <label>Peso o Cantidad Base (en gramos 'g' o unidades 'u'):</label>
-          <input type="number" id="raw-base-qty" min="1" step="any" required placeholder="Ej: 25000 para 25kg o 30 para maple" />
+          <label>Peso o Cantidad Base (en 'g', 'ml' o 'u'):</label>
+          <input type="number" id="raw-base-qty" min="1" step="any" required placeholder="Ej: 25000 para 25kg, 30 para maple o 10 para pack de 10 cajas" />
         </div>
         <div class="form-group">
           <label>Unidad de Medida:</label>
@@ -202,7 +206,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label>Actualizar Precio por Mayor ($) (opcional):</label>
+          <label>Actualizar Precio por Mayor / Pack ($) (opcional):</label>
           <input type="number" id="restock-new-unit-price" min="0" step="any" placeholder="Dejar vacío si no cambió" />
         </div>
         <div class="form-group">
