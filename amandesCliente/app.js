@@ -244,6 +244,10 @@ function getMinPickupDate() {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
   d.setDate(d.getDate() + 7);
+  // Domingos sin entregas (0 = domingo): pasa al lunes siguiente
+  if (d.getDay() === 0) {
+    d.setDate(d.getDate() + 1);
+  }
   return d;
 }
 
@@ -255,6 +259,12 @@ function formatDateAR(iso) {
   if (!iso) return "";
   const [y, m, d] = iso.split("-");
   return `${d}/${m}/${y}`;
+}
+
+function isSundayISO(iso) {
+  if (!iso) return false;
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).getDay() === 0;
 }
 
 let minDateObj = getMinPickupDate();
@@ -839,13 +849,17 @@ function renderPickupCalendar() {
     const dObj = new Date(calViewYear, calViewMonth, day);
     dObj.setHours(0, 0, 0, 0);
     const iso = toISO(dObj);
-    const isDisabled = dObj < minDateObj;
+    const isSunday = dObj.getDay() === 0;
+    const isDisabled = dObj < minDateObj || isSunday;
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `cal-day-btn ${iso === selectedDateISO ? "selected" : ""}`;
+    btn.className = `cal-day-btn ${!isSunday && iso === selectedDateISO ? "selected" : ""} ${isSunday ? "cal-day-sunday" : ""}`;
     btn.textContent = String(day);
     btn.disabled = isDisabled;
+    if (isSunday) {
+      btn.title = "Domingos sin entregas (lunes a sábado)";
+    }
 
     if (!isDisabled) {
       btn.addEventListener("click", () => {
@@ -1021,6 +1035,11 @@ function buildWhatsappOrderMessage({ orderId, clientName, clientPhone, dateLabel
 document.getElementById("checkout-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (cart.length === 0) return;
+
+  if (isSundayISO(selectedDateISO)) {
+    alert("Los domingos no hay entregas (solo de lunes a sábado). Elegí otro día en el calendario.");
+    return;
+  }
 
   const quoteOnly = hasCakeDecorationQuoteItem();
   const themePresent = hasThemeItem();
