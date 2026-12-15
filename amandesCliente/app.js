@@ -42,11 +42,11 @@ const SKETCHES = {
 
 const SECTIONS = [
   { id: "tortas", title: "Tortas", icon: SKETCHES.torta, desc: "Elegí medida y rellenos, Budín Hamburgués, Rogel o Cheesecake. Podés pedir decorado básico liso o decoración a cotizar con la emprendedora." },
-  { id: "tartas", title: "Tartas", icon: SKETCHES.tarta, desc: "Tartas artesanales con base crocante y relleno a elección." },
-  { id: "budines", title: "Budines", icon: SKETCHES.budin, desc: "Budines caseros disponibles en formato redondo o lingote." },
-  { id: "candybar", title: "Candy Bar", icon: SKETCHES.candy, desc: "Trufas, paletas de trufa, popcakes y Oreos bañadas. Podés indicar la temática o decoración en aclaraciones." },
+  { id: "tartas", title: "Tartas", icon: SKETCHES.tarta, desc: "Tartas artesanales con base crocante y relleno a elección (número 22)." },
+  { id: "budines", title: "Budines", icon: SKETCHES.budin, desc: "Budines caseros disponibles en formato redondo o lingote (número 22)." },
+  { id: "candybar", title: "Candy Bar", icon: SKETCHES.candy, desc: "Trufas, paletas de trufa, popcakes y Oreos bañadas. Podés indicar la temática/ decoración en aclaraciones o por nuestro whatsapp." },
   { id: "alfajores_bocaditos_shots", title: "Alfajores, Bocaditos y Shots", icon: SKETCHES.alfajor, desc: "Alfajores de maicena, chocolate y vainilla, bandejas de 24 bocaditos y shots por unidad ($3.000 c/u)." },
-  { id: "cookies_muffins", title: "Cookies y Muffins", icon: SKETCHES.cookie, desc: "Cookies x12 de vainilla o chocolate y muffins/cupcakes por unidad. Podés indicar la temática o decoración en aclaraciones." }
+  { id: "cookies_muffins", title: "Cookies y Muffins", icon: SKETCHES.cookie, desc: "Cookies x12 de vainilla o chocolate y muffins/cupcakes por unidad. Podés indicar la temática/ decoración en aclaraciones o por nuestro whatsapp." }
 ];
 
 const TORTA_FILLINGS = [
