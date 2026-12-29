@@ -271,7 +271,7 @@ function syncPickupHeadingAndDate() {
   }
   if (helpEl) {
     helpEl.textContent = leadDays === 7
-      ? "Tu pedido incluye productos del apartado de Tortas (mínimo 7 días de anticipación, lunes a sábado):"
+      ? "Mínimo 7 dias de anticipación (lunes a sábado):"
       : "Mínimo 3 días de anticipación (lunes a sábado):";
   }
 
