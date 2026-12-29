@@ -11,14 +11,7 @@ const LOCAL_INBOX_KEY = "amandes_orders_inbox_local";
 let SHOT_UNIT_PRICE = 3000;
 
 const SEVEN_DAY_CATEGORIES = new Set([
-  "tortas",
-  "candybar",
-  "cookies_muffins"
-]);
-
-const SEVEN_DAY_PRODUCT_IDS = new Set([
-  "shot_unidad",
-  "bocaditos_24"
+  "tortas"
 ]);
 
 let sbClient = null;
@@ -253,12 +246,7 @@ function hasThemeItem() {
 
 function getRequiredLeadDays() {
   if (cart.length === 0) return 3;
-  const needsSevenDays = cart.some(item => {
-    if (item.needsQuote === true) return true;
-    if (SEVEN_DAY_CATEGORIES.has(item.category)) return true;
-    if (SEVEN_DAY_PRODUCT_IDS.has(item.productId)) return true;
-    return false;
-  });
+  const needsSevenDays = cart.some(item => SEVEN_DAY_CATEGORIES.has(item.category));
   return needsSevenDays ? 7 : 3;
 }
 
@@ -283,8 +271,8 @@ function syncPickupHeadingAndDate() {
   }
   if (helpEl) {
     helpEl.textContent = leadDays === 7
-      ? "Tu pedido incluye productos con elaboración/decoración (mínimo 7 días de anticipación, lunes a sábado):"
-      : "Tu pedido es de productos simples sin decoración (mínimo 3 días de anticipación, lunes a sábado):";
+      ? "Tu pedido incluye productos del apartado de Tortas (mínimo 7 días de anticipación, lunes a sábado):"
+      : "Mínimo 3 días de anticipación (lunes a sábado):";
   }
 
   minDateObj = getMinPickupDate();
