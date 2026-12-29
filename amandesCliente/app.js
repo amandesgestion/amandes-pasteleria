@@ -10,6 +10,17 @@ const RECEIPT_WHATSAPP_TEXT = "Hola que tal, te envio el comprobante de pago de 
 const LOCAL_INBOX_KEY = "amandes_orders_inbox_local";
 let SHOT_UNIT_PRICE = 3000;
 
+const SEVEN_DAY_CATEGORIES = new Set([
+  "tortas",
+  "candybar",
+  "cookies_muffins"
+]);
+
+const SEVEN_DAY_PRODUCT_IDS = new Set([
+  "shot_unidad",
+  "bocaditos_24"
+]);
+
 let sbClient = null;
 try {
   if (window.supabase && typeof window.supabase.createClient === "function") {
@@ -240,15 +251,49 @@ function hasThemeItem() {
   return cart.some(item => item.hasTheme === true && item.needsQuote !== true);
 }
 
+function getRequiredLeadDays() {
+  if (cart.length === 0) return 3;
+  const needsSevenDays = cart.some(item => {
+    if (item.needsQuote === true) return true;
+    if (SEVEN_DAY_CATEGORIES.has(item.category)) return true;
+    if (SEVEN_DAY_PRODUCT_IDS.has(item.productId)) return true;
+    return false;
+  });
+  return needsSevenDays ? 7 : 3;
+}
+
 function getMinPickupDate() {
+  const leadDays = getRequiredLeadDays();
   const d = new Date();
   d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() + 7);
+  d.setDate(d.getDate() + leadDays);
   // Domingos sin entregas (0 = domingo): pasa al lunes siguiente
   if (d.getDay() === 0) {
     d.setDate(d.getDate() + 1);
   }
   return d;
+}
+
+function syncPickupHeadingAndDate() {
+  const leadDays = getRequiredLeadDays();
+  const headingEl = document.getElementById("pickup-days-heading");
+  const helpEl = document.getElementById("pickup-days-help");
+  if (headingEl) {
+    headingEl.textContent = `Día para retirarlo (${leadDays} días después de encargarlo)`;
+  }
+  if (helpEl) {
+    helpEl.textContent = leadDays === 7
+      ? "Tu pedido incluye productos con elaboración/decoración (mínimo 7 días de anticipación, lunes a sábado):"
+      : "Tu pedido es de productos simples sin decoración (mínimo 3 días de anticipación, lunes a sábado):";
+  }
+
+  minDateObj = getMinPickupDate();
+  const minISO = toISO(minDateObj);
+  if (!selectedDateISO || selectedDateISO < minISO || isSundayISO(selectedDateISO)) {
+    selectedDateISO = minISO;
+  }
+  calViewYear = minDateObj.getFullYear();
+  calViewMonth = minDateObj.getMonth();
 }
 
 function toISO(dateObj) {
@@ -654,6 +699,7 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", () => {
     cart.push({
       rowId: "ROW-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
       productId: activeProd.adminProductId || "shot_unidad",
+      category: activeProd.category,
       title: `Shots (${totalShots} ${totalShots === 1 ? "unidad" : "unidades"})`,
       qty: totalShots,
       totalPrice: totalShots * SHOT_UNIT_PRICE,
@@ -730,6 +776,7 @@ document.getElementById("confirm-add-btn")?.addEventListener("click", () => {
   cart.push({
     rowId: "ROW-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
     productId: adminProductId,
+    category: activeProd.category,
     title,
     qty,
     totalPrice,
@@ -793,9 +840,10 @@ function renderOrderReview() {
   drawerListEl?.classList.remove("hidden");
   drawerFootEl?.classList.remove("hidden");
 
+  const leadDays = getRequiredLeadDays();
   const subLabel = hasQuote
-    ? "Incluye torta con decoración a cotizar con la emprendedora por WhatsApp"
-    : "10% de descuento en efectivo · Precio normal en transferencia";
+    ? `Incluye torta a cotizar · Mínimo ${leadDays} días de anticipación`
+    : `Mínimo ${leadDays} días de anticipación · 10% off efectivo`;
 
   const drawerSubLabel = document.getElementById("drawer-subtotal-label");
   const drawerTotalEl = document.getElementById("drawer-order-total");
@@ -951,10 +999,8 @@ document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
 function openCheckoutModal() {
   if (cart.length === 0) return;
   closeMyOrderDrawer();
-  minDateObj = getMinPickupDate();
-  selectedDateISO = toISO(minDateObj);
-  calViewYear = minDateObj.getFullYear();
-  calViewMonth = minDateObj.getMonth();
+  selectedDateISO = "";
+  syncPickupHeadingAndDate();
   renderPickupCalendar();
 
   document.getElementById("alias-display").textContent = AMANDES_ALIAS;
@@ -1036,8 +1082,10 @@ document.getElementById("checkout-form")?.addEventListener("submit", async (e) =
   e.preventDefault();
   if (cart.length === 0) return;
 
-  if (isSundayISO(selectedDateISO)) {
-    alert("Los domingos no hay entregas (solo de lunes a sábado). Elegí otro día en el calendario.");
+  const minAllowedISO = toISO(getMinPickupDate());
+  if (isSundayISO(selectedDateISO) || selectedDateISO < minAllowedISO) {
+    const leadDays = getRequiredLeadDays();
+    alert(`Seleccioná una fecha válida de lunes a sábado con al menos ${leadDays} días de anticipación.`);
     return;
   }
 
